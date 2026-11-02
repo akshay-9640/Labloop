@@ -1,0 +1,102 @@
+{
+  "kind": "s10_claude_reference_controls",
+  "label": "Claude-written oracle-feasibility patches. NOT model output; never sent to the model; not counted as repairs.",
+  "patches": {
+    "N01": {
+      "edits": [
+        {
+          "new": "                        elif i + 1 < len_l and l[i + 1] == ':':\n                            # -03:00[:00]\n                            offset = int(l[i]) * 3600 + int(l[i + 2]) * 60\n                            if i + 3 < len_l and l[i + 3] == ':':\n                                offset += int(l[i + 4])\n                                used_idxs.append(i)\n                                i += 2\n                            setattr(res, offattr, offset * signal)\n                            used_idxs.append(i)\n                            i += 2\n",
+          "old": "                        elif i + 1 < len_l and l[i + 1] == ':':\n                            # -03:00\n                            setattr(res, offattr,\n                                    (int(l[i]) * 3600 +\n                                     int(l[i + 2]) * 60) * signal)\n                            used_idxs.append(i)\n                            i += 2\n",
+          "path": "src/dateutil/parser/_parser.py"
+        }
+      ],
+      "hypothesis": "Accept an optional :ss after hh:mm in tz offsets."
+    },
+    "N02": {
+      "edits": [
+        {
+          "new": "re.findall('TZID=(?P<name>[^:;]+)[:;]', s)",
+          "old": "re.findall('TZID=(?P<name>[^:]+):', s)",
+          "path": "src/dateutil/rrule.py"
+        }
+      ],
+      "hypothesis": "Stop the TZID name capture at a parameter separator."
+    },
+    "N03": {
+      "edits": [
+        {
+          "new": "elif i > 0 and line[0] in \" \\t\":",
+          "old": "elif i > 0 and line[0] == \" \":",
+          "path": "src/dateutil/rrule.py"
+        }
+      ],
+      "hypothesis": "Treat HTAB like SPACE as a fold continuation."
+    },
+    "N04": {
+      "edits": [
+        {
+          "new": "        if interval == 0:\n            raise ValueError('interval must not be zero')\n        self._interval = interval\n",
+          "old": "        self._interval = interval\n",
+          "path": "src/dateutil/rrule.py"
+        }
+      ],
+      "hypothesis": "Reject a zero interval at construction."
+    },
+    "N05": {
+      "edits": [
+        {
+          "new": "                    ((byweekday or ii.nwdaymask) and\n                     not (byweekday and ii.wdaymask[i] in byweekday) and\n                     not (ii.nwdaymask and ii.nwdaymask[i])) or\n",
+          "old": "                    (byweekday and ii.wdaymask[i] not in byweekday) or\n                    (ii.nwdaymask and not ii.nwdaymask[i]) or\n",
+          "path": "src/dateutil/rrule.py"
+        }
+      ],
+      "hypothesis": "A day matches BYDAY if it matches the plain or the ordinal list."
+    },
+    "N06": {
+      "edits": [
+        {
+          "new": "            if is_null_or_none(self.get(PG.ANNOTS, None)):\n                self[NameObject(PG.ANNOTS)] = ArrayObject()\n            annots = cast(ArrayObject, self[PG.ANNOTS].get_object())",
+          "old": "            if PG.ANNOTS not in self:\n                self[NameObject(PG.ANNOTS)] = ArrayObject()\n            annots = cast(ArrayObject, self[PG.ANNOTS].get_object())",
+          "path": "pypdf/_page.py"
+        }
+      ],
+      "hypothesis": "Treat a null /Annots on the target like a missing entry."
+    },
+    "N08": {
+      "edits": [
+        {
+          "new": "    if last_filter in (FT.FLATE_DECODE, FT.RUN_LENGTH_DECODE) or (\n        is_null_or_none(last_filter) and isinstance(color_space, ArrayObject) and color_space[0] == \"/Indexed\"\n    ):",
+          "old": "    if last_filter in (FT.FLATE_DECODE, FT.RUN_LENGTH_DECODE):",
+          "path": "pypdf/generic/_image_xobject.py"
+        }
+      ],
+      "hypothesis": "Route unfiltered /Indexed images through the lookup-applying path."
+    },
+    "N09": {
+      "edits": [
+        {
+          "new": "    gray_levels = {\"2bits\": 3, \"4bits\": 15}.get(mode, 0) if color_space == \"/DeviceGray\" else 0\n    mode, data = _expand_low_bit_samples(mode, size, data, color_space)\n    img = _image_from_bytes(mode, size, data)\n    if gray_levels:\n        img.putpalette(bytes(v * 255 // gray_levels for v in range(gray_levels + 1) for _ in range(3)))\n    if color_space == \"/Indexed\":",
+          "old": "    mode, data = _expand_low_bit_samples(mode, size, data, color_space)\n    img = _image_from_bytes(mode, size, data)\n    if color_space == \"/Indexed\":",
+          "path": "pypdf/generic/_image_xobject.py"
+        },
+        {
+          "new": "    if last_filter in (FT.FLATE_DECODE, FT.RUN_LENGTH_DECODE) or (\n        is_null_or_none(last_filter) and mode in (\"2bits\", \"4bits\")\n    ):",
+          "old": "    if last_filter in (FT.FLATE_DECODE, FT.RUN_LENGTH_DECODE):",
+          "path": "pypdf/generic/_image_xobject.py"
+        }
+      ],
+      "hypothesis": "Give low-bit DeviceGray palette images a gray ramp; route unfiltered low-bit images through the same handler."
+    },
+    "N10": {
+      "edits": [
+        {
+          "new": "                    # Direct objects are not part of the writer's object list.\n                    continue\n                if any(\n                    page.indirect_reference != self.indirect_reference\n                    and isinstance(page.get(PG.CONTENTS, NullObject()).get_object(), ArrayObject)\n                    and reference in page[PG.CONTENTS].get_object()\n                    for page in writer.pages\n                ):\n                    continue\n                writer._replace_object(indirect_reference=reference, obj=NullObject())",
+          "old": "                    # Direct objects are not part of the writer's object list.\n                    continue\n                writer._replace_object(indirect_reference=reference, obj=NullObject())",
+          "path": "pypdf/_page.py"
+        }
+      ],
+      "hypothesis": "Do not release a content-array element another page still references."
+    }
+  },
+  "provenance": "Written by Claude on 2026-11-02 from the pinned source and public issue text. N05 mirrors the fix suggested in the public issue body; N02 follows the issue body hint. No PR/fork patch diff was read. N09 reference replaced before any model call: the first version (mode L) regressed upstream test_low_bit_devicergb_image_mode, which requires palette mode."
+}

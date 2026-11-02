@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "labloop"
+version = "0.1.0"
+description = "An evidence-tracked autonomous experiment loop"
+requires-python = ">=3.9"
+dependencies = []
+
+[project.scripts]
+labloop = "labloop.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["labloop*"]

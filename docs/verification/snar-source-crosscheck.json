@@ -1,0 +1,153 @@
+{
+  "kind": "pinned_source_equation_crosscheck",
+  "source_url": "https://raw.githubusercontent.com/sustainable-processes/summit/1de682d05e97adcfb96cd8376e876cef2d6160d3/summit/benchmarks/snar.py",
+  "source_commit": "1de682d05e97adcfb96cd8376e876cef2d6160d3",
+  "source_sha256": "b0afc0b6db89146ecf8ec51252c4e58c0b7e6ad5e1bdb1a8bb3958a0f2c1dd4e",
+  "source_downloaded_from_pinned_url": true,
+  "python": "3.11.15",
+  "numpy": "1.26.4",
+  "scipy": "1.13.1",
+  "solver": "scipy.integrate.solve_ivp with upstream default tolerances",
+  "scope": "Only upstream _integrate_equations/_integrand; full Summit package and PyPI equality unverified.",
+  "all_cases_within_one_percent": true,
+  "cases": [
+    {
+      "name": "doc_example_10pct",
+      "point": {
+        "tau": 0.65,
+        "equiv_pldn": 1.4,
+        "conc_dfnb": 0.14,
+        "temperature": 39.0
+      },
+      "upstream_equation_result": {
+        "sty": 1196.820347733811,
+        "e_factor": 62.54665104950903
+      },
+      "independent_rk4_result": {
+        "sty": 1197.3009187879518,
+        "e_factor": 62.52110595223963
+      },
+      "relative_error": {
+        "sty": 0.0004013786731469084,
+        "e_factor": 0.000408583579582146
+      },
+      "upstream_wall_ms": 0.6466249978984706,
+      "within_one_percent": true
+    },
+    {
+      "name": "lower_corner",
+      "point": {
+        "tau": 0.5,
+        "equiv_pldn": 1.0,
+        "conc_dfnb": 0.1,
+        "temperature": 30.0
+      },
+      "upstream_equation_result": {
+        "sty": 412.3495839287658,
+        "e_factor": 235.21123319702656
+      },
+      "independent_rk4_result": {
+        "sty": 412.3500218002576,
+        "e_factor": 235.21098226272198
+      },
+      "relative_error": {
+        "sty": 1.061892733439774e-06,
+        "e_factor": 1.0668477388278276e-06
+      },
+      "upstream_wall_ms": 0.31437500001629815,
+      "within_one_percent": true
+    },
+    {
+      "name": "center",
+      "point": {
+        "tau": 1.25,
+        "equiv_pldn": 3.0,
+        "conc_dfnb": 0.3,
+        "temperature": 75.0
+      },
+      "upstream_equation_result": {
+        "sty": 2358.857908671188,
+        "e_factor": 17.183572395645587
+      },
+      "independent_rk4_result": {
+        "sty": 2358.865455826305,
+        "e_factor": 17.183514151738077
+      },
+      "relative_error": {
+        "sty": 3.1994852010602923e-06,
+        "e_factor": 3.3895224804415957e-06
+      },
+      "upstream_wall_ms": 0.8715420044609345,
+      "within_one_percent": true
+    },
+    {
+      "name": "upper_corner",
+      "point": {
+        "tau": 2.0,
+        "equiv_pldn": 5.0,
+        "conc_dfnb": 0.5,
+        "temperature": 120.0
+      },
+      "upstream_equation_result": {
+        "sty": 36.30414180511853,
+        "e_factor": 847.2174912257493
+      },
+      "independent_rk4_result": {
+        "sty": 36.28844845584826,
+        "e_factor": 847.5841858219982
+      },
+      "relative_error": {
+        "sty": 0.0004324612910735468,
+        "e_factor": 0.00043263501417648253
+      },
+      "upstream_wall_ms": 1.153000004705973,
+      "within_one_percent": true
+    },
+    {
+      "name": "short_hot_rich",
+      "point": {
+        "tau": 0.5,
+        "equiv_pldn": 2.0,
+        "conc_dfnb": 0.5,
+        "temperature": 120.0
+      },
+      "upstream_equation_result": {
+        "sty": 8984.829233169306,
+        "e_factor": 11.381357106442474
+      },
+      "independent_rk4_result": {
+        "sty": 8984.807599871787,
+        "e_factor": 11.381380918773726
+      },
+      "relative_error": {
+        "sty": 2.4077641373161054e-06,
+        "e_factor": 2.092218107947336e-06
+      },
+      "upstream_wall_ms": 0.8336249957210384,
+      "within_one_percent": true
+    },
+    {
+      "name": "long_cold_lean",
+      "point": {
+        "tau": 2.0,
+        "equiv_pldn": 1.0,
+        "conc_dfnb": 0.1,
+        "temperature": 30.0
+      },
+      "upstream_equation_result": {
+        "sty": 272.00891793363934,
+        "e_factor": 88.45851207532696
+      },
+      "independent_rk4_result": {
+        "sty": 272.1420246370194,
+        "e_factor": 88.41471000509972
+      },
+      "relative_error": {
+        "sty": 0.0004891074928894262,
+        "e_factor": 0.0004954160933708592
+      },
+      "upstream_wall_ms": 0.22966699907556176,
+      "within_one_percent": true
+    }
+  ]
+}

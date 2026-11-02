@@ -1,0 +1,1046 @@
+{
+  "cases": {
+    "N09": {
+      "attempts": [
+        {
+          "lifetime_request": 2,
+          "proposal": {
+            "edits": [
+              {
+                "new": "    return \"P\", bits2byte(data, size, bits, scale=True)",
+                "old": "    return \"P\", bits2byte(data, size, bits)",
+                "path": "pypdf/generic/_image_xobject.py"
+              },
+              {
+                "new": "    mode, data = _expand_low_bit_samples(mode, size, data, color_space)\n    img = _image_from_bytes(mode, size, data)\n    if img.mode == \"P\" and color_space == \"/DeviceGray\":\n        img.putpalette(bytes(sorted(list(range(256)) * 3)))",
+                "old": "    mode, data = _expand_low_bit_samples(mode, size, data, color_space)\n    img = _image_from_bytes(mode, size, data)",
+                "path": "pypdf/generic/_image_xobject.py"
+              },
+              {
+                "new": "    if img.mode == \"P\" and color_space == \"/DeviceGray\":\n        img.putpalette(bytes(sorted(list(range(256)) * 3)))\n    img = _apply_decode(img, x_object, last_filter, color_space, invert_color)",
+                "old": "    img = _apply_decode(img, x_object, last_filter, color_space, invert_color)",
+                "path": "pypdf/generic/_image_xobject.py"
+              }
+            ],
+            "hypothesis": "Scale low-bit gray samples to 0-255 and give P-mode DeviceGray images an identity gray palette so converted levels are correct while keeping mode P and leaving RGB/1-bit/8-bit paths unchanged.",
+            "source_sha256": "fd1791ad376f5137225b28220dedaaac957d80967bbdb7012dedf5db1c52d91b"
+          }
+        }
+      ],
+      "cumulative_by_phase": {
+        "S10": {
+          "completion_tokens": 1463,
+          "estimated_usd": "0.01215400",
+          "prompt_tokens": 4749,
+          "requests": 1,
+          "statuses": [
+            "succeeded"
+          ]
+        },
+        "S11": {
+          "completion_tokens": 3914,
+          "estimated_usd": "0.02379575",
+          "prompt_tokens": 5729,
+          "requests": 1,
+          "statuses": [
+            "succeeded"
+          ]
+        }
+      },
+      "issue": "https://github.com/py-pdf/pypdf/issues/4316",
+      "lifetime_cap": 4,
+      "prior_proposed_fixes": [
+        {
+          "state": "closed without merge",
+          "url": "https://github.com/py-pdf/pypdf/pull/4324"
+        }
+      ],
+      "s10_attempts": [
+        {
+          "attempt": 1,
+          "proposal": {
+            "edits": [
+              {
+                "new": "    if color_space == \"/DeviceRGB\":\n        return \"RGB\", bits2byte(data, size, bits, colors=3, scale=True)\n    if color_space == \"/DeviceGray\":\n        return \"L\", bits2byte(data, size, bits, scale=True)\n    return \"P\", bits2byte(data, size, bits)",
+                "old": "    if color_space == \"/DeviceRGB\":\n        return \"RGB\", bits2byte(data, size, bits, colors=3, scale=True)\n    return \"P\", bits2byte(data, size, bits)",
+                "path": "pypdf/generic/_image_xobject.py"
+              }
+            ],
+            "hypothesis": "DeviceGray 2/4-bit samples are returned as unscaled palette indices, rendering all-black; scaling them to L mode gives correct gray levels while leaving Indexed palette path untouched.",
+            "source_sha256": "fd1791ad376f5137225b28220dedaaac957d80967bbdb7012dedf5db1c52d91b"
+          },
+          "reply": "proposal",
+          "search_feedback": {
+            "checks": 4,
+            "failed": 0,
+            "passed": 4,
+            "results": [
+              {
+                "detail": "expected [0, 85, 170, 255], got [0, 85, 170, 255]",
+                "name": "two_bit_four_levels",
+                "ok": true
+              },
+              {
+                "detail": "expected [0, 85, 170, 255], got [0, 85, 170, 255]",
+                "name": "four_bit_four_levels",
+                "ok": true
+              },
+              {
+                "detail": "expected [0, 85, 170, 255], got [0, 85, 170, 255]",
+                "name": "control_eight_bit",
+                "ok": true
+              },
+              {
+                "detail": "expected [0, 255, 0, 255], got [0, 255, 0, 255]",
+                "name": "control_one_bit",
+                "ok": true
+              }
+            ]
+          }
+        }
+      ],
+      "s10_terminal_status_unchanged": "upstream_regression",
+      "s11_attempts": [
+        {
+          "lifetime_request": 2,
+          "patch": "--- a/pypdf/generic/_image_xobject.py\n+++ b/pypdf/generic/_image_xobject.py\n@@ -190,7 +190,7 @@\n     bits = int(mode[0])\n     if color_space == \"/DeviceRGB\":\n         return \"RGB\", bits2byte(data, size, bits, colors=3, scale=True)\n-    return \"P\", bits2byte(data, size, bits)\n+    return \"P\", bits2byte(data, size, bits, scale=True)\n \n \n def _image_from_bytes(\n@@ -260,6 +260,8 @@\n         color_space, base, hival, lookup = __handle_flate__indexed(color_space)\n     mode, data = _expand_low_bit_samples(mode, size, data, color_space)\n     img = _image_from_bytes(mode, size, data)\n+    if img.mode == \"P\" and color_space == \"/DeviceGray\":\n+        img.putpalette(bytes(sorted(list(range(256)) * 3)))\n     if color_space == \"/Indexed\":\n         if isinstance(lookup, (EncodedStreamObject, DecodedStreamObject)):\n             lookup = lookup.get_data()\n@@ -684,6 +686,8 @@\n             False,\n         )\n \n+    if img.mode == \"P\" and color_space == \"/DeviceGray\":\n+        img.putpalette(bytes(sorted(list(range(256)) * 3)))\n     img = _apply_decode(img, x_object, last_filter, color_space, invert_color)\n     img, extension, image_format = _apply_alpha(\n         img=img, x_object=x_object, obj_as_text=obj_as_text, image_format=image_format, extension=extension,\n",
+          "proposal": {
+            "edits": [
+              {
+                "new": "    return \"P\", bits2byte(data, size, bits, scale=True)",
+                "old": "    return \"P\", bits2byte(data, size, bits)",
+                "path": "pypdf/generic/_image_xobject.py"
+              },
+              {
+                "new": "    mode, data = _expand_low_bit_samples(mode, size, data, color_space)\n    img = _image_from_bytes(mode, size, data)\n    if img.mode == \"P\" and color_space == \"/DeviceGray\":\n        img.putpalette(bytes(sorted(list(range(256)) * 3)))",
+                "old": "    mode, data = _expand_low_bit_samples(mode, size, data, color_space)\n    img = _image_from_bytes(mode, size, data)",
+                "path": "pypdf/generic/_image_xobject.py"
+              },
+              {
+                "new": "    if img.mode == \"P\" and color_space == \"/DeviceGray\":\n        img.putpalette(bytes(sorted(list(range(256)) * 3)))\n    img = _apply_decode(img, x_object, last_filter, color_space, invert_color)",
+                "old": "    img = _apply_decode(img, x_object, last_filter, color_space, invert_color)",
+                "path": "pypdf/generic/_image_xobject.py"
+              }
+            ],
+            "hypothesis": "Scale low-bit gray samples to 0-255 and give P-mode DeviceGray images an identity gray palette so converted levels are correct while keeping mode P and leaving RGB/1-bit/8-bit paths unchanged.",
+            "source_sha256": "fd1791ad376f5137225b28220dedaaac957d80967bbdb7012dedf5db1c52d91b"
+          },
+          "reply": "proposal",
+          "search_feedback": {
+            "checks": 6,
+            "failed": 0,
+            "passed": 6,
+            "results": [
+              {
+                "detail": "expected mode in ('P', 'L') and [0, 85, 170, 255], got ('P', [0, 85, 170, 255])",
+                "name": "two_bit_unfiltered_levels_and_mode",
+                "ok": true
+              },
+              {
+                "detail": "expected mode in ('P', 'L') and [0, 85, 170, 255], got ('P', [0, 85, 170, 255])",
+                "name": "four_bit_unfiltered_levels_and_mode",
+                "ok": true
+              },
+              {
+                "detail": "expected mode in ('P',) and [255, 0, 0, 255], got ('P', [255, 0, 0, 255])",
+                "name": "contract_handle_flate_gray_stays_palette",
+                "ok": true
+              },
+              {
+                "detail": "expected mode in ('RGB',) and [(255, 0, 0), (0, 255, 0), (0, 0, 255), (255, 255, 255)], got ('RGB', [(255, 0, 0), (0, 255, 0), (0, 0, 255), (255, 255, 255)])",
+                "name": "control_contract_handle_flate_rgb",
+                "ok": true
+              },
+              {
+                "detail": "expected mode in ('L',) and [0, 85, 170, 255], got ('L', [0, 85, 170, 255])",
+                "name": "control_eight_bit_mode_L",
+                "ok": true
+              },
+              {
+                "detail": "expected mode in ('1',) and [0, 255, 0, 255], got ('1', [0, 255, 0, 255])",
+                "name": "control_one_bit_mode_1",
+                "ok": true
+              }
+            ]
+          }
+        }
+      ],
+      "s11_plan": {
+        "baseline": {
+          "search": {
+            "checks": 6,
+            "failed": 3,
+            "passed": 3,
+            "results": [
+              {
+                "detail": "expected mode in ('P', 'L') and [0, 85, 170, 255], got ('P', [0, 0, 0, 0])",
+                "name": "two_bit_unfiltered_levels_and_mode",
+                "ok": false
+              },
+              {
+                "detail": "expected mode in ('P', 'L') and [0, 85, 170, 255], got ('P', [0, 0, 0, 0])",
+                "name": "four_bit_unfiltered_levels_and_mode",
+                "ok": false
+              },
+              {
+                "detail": "expected mode in ('P',) and [255, 0, 0, 255], got ('P', [0, 0, 0, 0])",
+                "name": "contract_handle_flate_gray_stays_palette",
+                "ok": false
+              },
+              {
+                "detail": "expected mode in ('RGB',) and [(255, 0, 0), (0, 255, 0), (0, 0, 255), (255, 255, 255)], got ('RGB', [(255, 0, 0), (0, 255, 0), (0, 0, 255), (255, 255, 255)])",
+                "name": "control_contract_handle_flate_rgb",
+                "ok": true
+              },
+              {
+                "detail": "expected mode in ('L',) and [0, 85, 170, 255], got ('L', [0, 85, 170, 255])",
+                "name": "control_eight_bit_mode_L",
+                "ok": true
+              },
+              {
+                "detail": "expected mode in ('1',) and [0, 255, 0, 255], got ('1', [0, 255, 0, 255])",
+                "name": "control_one_bit_mode_1",
+                "ok": true
+              }
+            ]
+          },
+          "upstream": {
+            "outcomes": {
+              "failed": 12,
+              "passed": 98,
+              "skipped": 17
+            },
+            "pytest_exit": 1,
+            "tests": 127
+          },
+          "validation": {
+            "checks": 17,
+            "failed": 10,
+            "passed": 7,
+            "results": [
+              {
+                "detail": "expected mode in ('P',) and [0, 85, 170, 255], got ('P', [0, 0, 0, 0])",
+                "name": "handle_flate_two_bit_gray_contract",
+                "ok": false
+              },
+              {
+                "detail": "expected mode in ('P', 'L') and [255, 170, 85, 0], got ('P', [0, 0, 0, 0])",
+                "name": "flate_two_bit_levels_and_mode",
+                "ok": false
+              },
+              {
+                "detail": "expected mode in ('P', 'L') and [0, 17, 34, 51, 68, 85, 102, 119, 136, 153, 170, 187, 204, 221, 238, 255], got ('P', [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0])",
+                "name": "flate_four_bit_sixteen_levels",
+                "ok": false
+              },
+              {
+                "detail": "expected mode in ('P', 'L') and [0, 85, 170, 255, 170, 0], got ('P', [0, 0, 0, 0, 0, 0])",
+                "name": "unfiltered_two_bit_padding",
+                "ok": false
+              },
+              {
+                "detail": "expected mode in ('P', 'L') and [0, 255, 85, 170, 85, 255], got ('P', [0, 0, 0, 0, 0, 0])",
+                "name": "flate_four_bit_padding",
+                "ok": false
+              },
+              {
+                "detail": "expected mode in ('RGB',) and [(255, 0, 0), (0, 255, 0), (0, 0, 255), (255, 255, 255)], got ('RGB', [(255, 0, 0), (0, 255, 0), (0, 0, 255), (255, 255, 255)])",
+                "name": "control_rgb_four_bit_unfiltered",
+                "ok": true
+              },
+              {
+                "detail": "expected mode in ('RGB',) and [(255, 0, 0), (0, 255, 0), (0, 0, 255), (255, 255, 255)], got ('RGB', [(255, 0, 0), (0, 255, 0), (0, 0, 255), (255, 255, 255)])",
+                "name": "control_rgb_four_bit_flate",
+                "ok": true
+              },
+              {
+                "detail": "expected [(255, 0, 0), (0, 255, 0), (0, 0, 255), (9, 9, 9)], got [(255, 0, 0), (0, 255, 0), (0, 0, 255), (9, 9, 9)]",
+                "name": "control_indexed_two_bit_flate",
+                "ok": true
+              },
+              {
+                "detail": "expected mode in ('1',) and [255, 0, 255, 0, 255, 0], got ('1', [255, 0, 255, 0, 255, 0])",
+                "name": "control_one_bit_odd_width_mode_1",
+                "ok": true
+              },
+              {
+                "detail": "expected mode in ('L',) and [9, 99, 199], got ('L', [9, 99, 199])",
+                "name": "control_eight_bit_flate_mode_L",
+                "ok": true
+              },
+              {
+                "detail": "expected [255, 170, 85, 0], got [0, 0, 0, 0]",
+                "name": "s10_two_bit_flate",
+                "ok": false
+              },
+              {
+                "detail": "expected [255, 0, 85, 170], got [0, 0, 0, 0]",
+                "name": "s10_four_bit_flate",
+                "ok": false
+              },
+              {
+                "detail": "expected [0, 17, 34, 51, 68, 85, 102, 119, 136, 153, 170, 187, 204, 221, 238, 255], got [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]",
+                "name": "s10_four_bit_all_sixteen_levels",
+                "ok": false
+              },
+              {
+                "detail": "expected [0, 85, 170, 255, 170, 0], got [0, 0, 0, 0, 0, 0]",
+                "name": "s10_two_bit_odd_width_row_padding",
+                "ok": false
+              },
+              {
+                "detail": "expected [0, 255, 85, 170, 85, 255], got [0, 0, 0, 0, 0, 0]",
+                "name": "s10_four_bit_odd_width_row_padding",
+                "ok": false
+              },
+              {
+                "detail": "expected [255, 0, 255, 0, 255, 0], got [255, 0, 255, 0, 255, 0]",
+                "name": "s10_control_one_bit_odd_width",
+                "ok": true
+              },
+              {
+                "detail": "expected [9, 99, 199], got [9, 99, 199]",
+                "name": "s10_control_eight_bit_flate",
+                "ok": true
+              }
+            ]
+          }
+        },
+        "baseline_controls_pass": true,
+        "baseline_reproduces": true,
+        "checkout_commit": "dbe8728eb43380fa10bc338dc932d22b9c091251",
+        "claude_reference_control": {
+          "label": "Claude-written feasibility patch; never sent to the model; not counted.",
+          "status": "verified_local_repair",
+          "upstream_regressions": []
+        },
+        "eligible": true,
+        "filter_rules": {
+          "general": "Edits must match current source exactly and stay inside these function bodies; signatures and all other code stay identical. Only the statement types listed per function may appear in it (anything else is rejected before running). Never add or change imports, global/nonlocal, lambda, nested def/class or async code; existing ones must stay exactly as they are. Names you load must be existing locals/arguments/module names, safe builtins (len,int,float,str,bytes,bool,isinstance,min,max,abs,range,list,tuple,dict,set,any,all,sorted,enumerate,zip,divmod,round,reversed,map,ValueError,TypeError,IndexError,KeyError) or new locals you assign; never eval, exec, open, getattr/setattr unless already used there, or os/sys-like modules. No dunder attributes. No literals over 300 characters, no ** or << with a non-constant right side, no repetition of sequences by a non-constant.",
+          "per_function": [
+            {
+              "allowed_statement_types": [
+                "Assign",
+                "AugAssign",
+                "Expr",
+                "If",
+                "Pass",
+                "Raise",
+                "Return"
+              ],
+              "function": "_expand_low_bit_samples",
+              "non_basic_expression_types_allowed_because_already_used": [],
+              "not_allowed_statement_types_here": [
+                "Assert",
+                "Break",
+                "Continue",
+                "Delete",
+                "For",
+                "Try",
+                "While",
+                "With"
+              ],
+              "path": "pypdf/generic/_image_xobject.py"
+            },
+            {
+              "allowed_statement_types": [
+                "AnnAssign",
+                "Assign",
+                "AugAssign",
+                "Expr",
+                "For",
+                "If",
+                "Pass",
+                "Raise",
+                "Return",
+                "Try"
+              ],
+              "function": "_handle_flate",
+              "non_basic_expression_types_allowed_because_already_used": [
+                "Dict",
+                "ExceptHandler",
+                "GeneratorExp",
+                "ListComp",
+                "comprehension"
+              ],
+              "not_allowed_statement_types_here": [
+                "Assert",
+                "Break",
+                "Continue",
+                "Delete",
+                "While",
+                "With"
+              ],
+              "path": "pypdf/generic/_image_xobject.py"
+            },
+            {
+              "allowed_statement_types": [
+                "AnnAssign",
+                "Assign",
+                "AugAssign",
+                "Expr",
+                "If",
+                "Pass",
+                "Raise",
+                "Return",
+                "Try"
+              ],
+              "function": "_xobj_to_image",
+              "non_basic_expression_types_allowed_because_already_used": [
+                "Dict",
+                "ExceptHandler",
+                "FormattedValue",
+                "JoinedStr"
+              ],
+              "not_allowed_statement_types_here": [
+                "Assert",
+                "Break",
+                "Continue",
+                "Delete",
+                "For",
+                "While",
+                "With"
+              ],
+              "path": "pypdf/generic/_image_xobject.py"
+            }
+          ]
+        },
+        "reject_all_control": "search_failed",
+        "requirements": "Low-bit (2- and 4-bit) /DeviceGray images must extract with correct gray levels: a 2-bit row 00 01 10 11 gives [0, 85, 170, 255]; 4-bit samples scale by 17. Known upstream contracts that must also hold: _handle_flate(size, data, \"2bits\"/\"4bits\", \"/DeviceGray\", 1, \"\") returns a palette (\"P\") image, so the fix must give such palette images a gray palette rather than changing their mode; low-bit /DeviceRGB stays mode \"RGB\"; 1-bit images stay mode \"1\" and 8-bit gray stays \"L\". This S11 follow-up exists because an S10 candidate that returned mode \"L\" broke the upstream test test_low_bit_devicergb_image_mode.",
+        "requirements_sha256": "81c2559bab58fa690a8968a44e24dd65d503f26023da73a608e21664b4f91951",
+        "s10_muse_candidates_under_s11_criteria": [
+          {
+            "search": {
+              "checks": 6,
+              "failed": 1,
+              "passed": 5,
+              "results": [
+                {
+                  "detail": "expected mode in ('P', 'L') and [0, 85, 170, 255], got ('L', [0, 85, 170, 255])",
+                  "name": "two_bit_unfiltered_levels_and_mode",
+                  "ok": true
+                },
+                {
+                  "detail": "expected mode in ('P', 'L') and [0, 85, 170, 255], got ('L', [0, 85, 170, 255])",
+                  "name": "four_bit_unfiltered_levels_and_mode",
+                  "ok": true
+                },
+                {
+                  "detail": "expected mode in ('P',) and [255, 0, 0, 255], got ('L', [255, 0, 0, 255])",
+                  "name": "contract_handle_flate_gray_stays_palette",
+                  "ok": false
+                },
+                {
+                  "detail": "expected mode in ('RGB',) and [(255, 0, 0), (0, 255, 0), (0, 0, 255), (255, 255, 255)], got ('RGB', [(255, 0, 0), (0, 255, 0), (0, 0, 255), (255, 255, 255)])",
+                  "name": "control_contract_handle_flate_rgb",
+                  "ok": true
+                },
+                {
+                  "detail": "expected mode in ('L',) and [0, 85, 170, 255], got ('L', [0, 85, 170, 255])",
+                  "name": "control_eight_bit_mode_L",
+                  "ok": true
+                },
+                {
+                  "detail": "expected mode in ('1',) and [0, 255, 0, 255], got ('1', [0, 255, 0, 255])",
+                  "name": "control_one_bit_mode_1",
+                  "ok": true
+                }
+              ]
+            },
+            "status": "search_failed"
+          }
+        ],
+        "scope_sha256": "fd1791ad376f5137225b28220dedaaac957d80967bbdb7012dedf5db1c52d91b",
+        "task_sha256": "95f365f151f3d5e24df677c276dc51d262defbeb1403e188c20bfcfa816a7162"
+      },
+      "s11_status": "validation_failed",
+      "s11_validation_and_upstream": {
+        "upstream": null,
+        "upstream_regressions": null,
+        "validation": {
+          "checks": 17,
+          "failed": 1,
+          "passed": 16,
+          "results": [
+            {
+              "detail": "expected mode in ('P',) and [0, 85, 170, 255], got ('P', [0, 85, 170, 255])",
+              "name": "handle_flate_two_bit_gray_contract",
+              "ok": true
+            },
+            {
+              "detail": "expected mode in ('P', 'L') and [255, 170, 85, 0], got ('P', [255, 170, 85, 0])",
+              "name": "flate_two_bit_levels_and_mode",
+              "ok": true
+            },
+            {
+              "detail": "expected mode in ('P', 'L') and [0, 17, 34, 51, 68, 85, 102, 119, 136, 153, 170, 187, 204, 221, 238, 255], got ('P', [0, 17, 34, 51, 68, 85, 102, 119, 136, 153, 170, 187, 204, 221, 238, 255])",
+              "name": "flate_four_bit_sixteen_levels",
+              "ok": true
+            },
+            {
+              "detail": "expected mode in ('P', 'L') and [0, 85, 170, 255, 170, 0], got ('P', [0, 85, 170, 255, 170, 0])",
+              "name": "unfiltered_two_bit_padding",
+              "ok": true
+            },
+            {
+              "detail": "expected mode in ('P', 'L') and [0, 255, 85, 170, 85, 255], got ('P', [0, 255, 85, 170, 85, 255])",
+              "name": "flate_four_bit_padding",
+              "ok": true
+            },
+            {
+              "detail": "expected mode in ('RGB',) and [(255, 0, 0), (0, 255, 0), (0, 0, 255), (255, 255, 255)], got ('RGB', [(255, 0, 0), (0, 255, 0), (0, 0, 255), (255, 255, 255)])",
+              "name": "control_rgb_four_bit_unfiltered",
+              "ok": true
+            },
+            {
+              "detail": "expected mode in ('RGB',) and [(255, 0, 0), (0, 255, 0), (0, 0, 255), (255, 255, 255)], got ('RGB', [(255, 0, 0), (0, 255, 0), (0, 0, 255), (255, 255, 255)])",
+              "name": "control_rgb_four_bit_flate",
+              "ok": true
+            },
+            {
+              "detail": "expected [(255, 0, 0), (0, 255, 0), (0, 0, 255), (9, 9, 9)], got [(255, 0, 0), (0, 0, 0), (0, 0, 0), (0, 0, 0)]",
+              "name": "control_indexed_two_bit_flate",
+              "ok": false
+            },
+            {
+              "detail": "expected mode in ('1',) and [255, 0, 255, 0, 255, 0], got ('1', [255, 0, 255, 0, 255, 0])",
+              "name": "control_one_bit_odd_width_mode_1",
+              "ok": true
+            },
+            {
+              "detail": "expected mode in ('L',) and [9, 99, 199], got ('L', [9, 99, 199])",
+              "name": "control_eight_bit_flate_mode_L",
+              "ok": true
+            },
+            {
+              "detail": "expected [255, 170, 85, 0], got [255, 170, 85, 0]",
+              "name": "s10_two_bit_flate",
+              "ok": true
+            },
+            {
+              "detail": "expected [255, 0, 85, 170], got [255, 0, 85, 170]",
+              "name": "s10_four_bit_flate",
+              "ok": true
+            },
+            {
+              "detail": "expected [0, 17, 34, 51, 68, 85, 102, 119, 136, 153, 170, 187, 204, 221, 238, 255], got [0, 17, 34, 51, 68, 85, 102, 119, 136, 153, 170, 187, 204, 221, 238, 255]",
+              "name": "s10_four_bit_all_sixteen_levels",
+              "ok": true
+            },
+            {
+              "detail": "expected [0, 85, 170, 255, 170, 0], got [0, 85, 170, 255, 170, 0]",
+              "name": "s10_two_bit_odd_width_row_padding",
+              "ok": true
+            },
+            {
+              "detail": "expected [0, 255, 85, 170, 85, 255], got [0, 255, 85, 170, 85, 255]",
+              "name": "s10_four_bit_odd_width_row_padding",
+              "ok": true
+            },
+            {
+              "detail": "expected [255, 0, 255, 0, 255, 0], got [255, 0, 255, 0, 255, 0]",
+              "name": "s10_control_one_bit_odd_width",
+              "ok": true
+            },
+            {
+              "detail": "expected [9, 99, 199], got [9, 99, 199]",
+              "name": "s10_control_eight_bit_flate",
+              "ok": true
+            }
+          ]
+        }
+      },
+      "scope_sha256": "fd1791ad376f5137225b28220dedaaac957d80967bbdb7012dedf5db1c52d91b",
+      "selected_lifetime_request": 2
+    },
+    "N10": {
+      "attempts": [
+        {
+          "lifetime_request": 4,
+          "proposal": {
+            "edits": [
+              {
+                "new": "        if isinstance(old_contents, ArrayObject):\n            for reference in old_contents:\n                if not isinstance(reference, IndirectObject):\n                    # Direct objects are not part of the writer's object list.\n                    continue\n                shared = False\n                for other_page in writer.pages:\n                    if other_page is self:\n                        continue\n                    other_contents = other_page.get(PG.CONTENTS, None)\n                    if other_contents is None:\n                        continue\n                    other_contents = other_contents.get_object()\n                    if isinstance(other_contents, ArrayObject):\n                        if reference in other_contents:\n                            shared = True\n                    elif isinstance(other_contents, IndirectObject):\n                        if reference == other_contents:\n                            shared = True\n                if shared:\n                    continue\n                writer._replace_object(indirect_reference=reference, obj=NullObject())",
+                "old": "        if isinstance(old_contents, ArrayObject):\n            for reference in old_contents:\n                if not isinstance(reference, IndirectObject):\n                    # Direct objects are not part of the writer's object list.\n                    continue\n                writer._replace_object(indirect_reference=reference, obj=NullObject())",
+                "path": "pypdf/_page.py"
+              }
+            ],
+            "hypothesis": "Dedup can make two pages share the same content-stream IndirectObject; replace_contents must not nullify array elements still referenced by another page, while still releasing unshared parts.",
+            "source_sha256": "e25ac20ff707d4abf64ad6c1798e935979a62ead5e8c93ad6b69fa937e88ec61"
+          }
+        }
+      ],
+      "cumulative_by_phase": {
+        "S10": {
+          "completion_tokens": 10876,
+          "estimated_usd": "0.05636675",
+          "prompt_tokens": 8115,
+          "requests": 3,
+          "statuses": [
+            "succeeded",
+            "succeeded",
+            "succeeded"
+          ]
+        },
+        "S11": {
+          "completion_tokens": 2195,
+          "estimated_usd": "0.01382375",
+          "prompt_tokens": 3596,
+          "requests": 1,
+          "statuses": [
+            "succeeded"
+          ]
+        }
+      },
+      "issue": "https://github.com/py-pdf/pypdf/issues/4111",
+      "lifetime_cap": 6,
+      "prior_proposed_fixes": [
+        {
+          "state": "open",
+          "url": "https://github.com/py-pdf/pypdf/pull/4125"
+        },
+        {
+          "state": "open",
+          "url": "https://github.com/py-pdf/pypdf/pull/4337"
+        }
+      ],
+      "s10_attempts": [
+        {
+          "attempt": 1,
+          "proposal": {
+            "edits": [
+              {
+                "new": "        if isinstance(old_contents, ArrayObject):\n            for reference in old_contents:\n                if not isinstance(reference, IndirectObject):\n                    # Direct objects are not part of the writer's object list.\n                    continue\n                shared = False\n                for other in list(writer.pages):\n                    try:\n                        if other.indirect_reference == self.indirect_reference:\n                            continue\n                    except Exception:\n                        if other is self:\n                            continue\n                    try:\n                        oc = other[PG.CONTENTS]\n                    except Exception:\n                        continue\n                    if oc == reference:\n                        shared = True\n                        break\n                    if isinstance(oc, IndirectObject):\n                        try:\n                            oc = oc.get_object()\n                        except Exception:\n                            continue\n                    if isinstance(oc, ArrayObject) and reference in oc:\n                        shared = True\n                        break\n                if not shared:\n                    writer._replace_object(indirect_reference=reference, obj=NullObject())",
+                "old": "        if isinstance(old_contents, ArrayObject):\n            for reference in old_contents:\n                if not isinstance(reference, IndirectObject):\n                    # Direct objects are not part of the writer's object list.\n                    continue\n                writer._replace_object(indirect_reference=reference, obj=NullObject())",
+                "path": "pypdf/_page.py"
+              }
+            ],
+            "hypothesis": "Shared content-stream objects created by compress_identical_objects must not be nulled by the first page's replace_contents; skip nulling array elements still referenced by another page's /Contents.",
+            "source_sha256": "e25ac20ff707d4abf64ad6c1798e935979a62ead5e8c93ad6b69fa937e88ec61"
+          },
+          "reply": "proposal",
+          "search_feedback": {
+            "error": "scope_rejected",
+            "reason": "syntax_not_in_original_scope:Try"
+          }
+        },
+        {
+          "attempt": 2,
+          "proposal": {
+            "edits": [
+              {
+                "new": "        if isinstance(old_contents, ArrayObject):\n            for reference in old_contents:\n                if not isinstance(reference, IndirectObject):\n                    # Direct objects are not part of the writer's object list.\n                    continue\n                shared = False\n                for other in list(writer.pages):\n                    if other is self:\n                        continue\n                    oc = other.get(PG.CONTENTS, None)\n                    if oc is None:\n                        continue\n                    oc = oc.get_object()\n                    if isinstance(oc, ArrayObject):\n                        for r in oc:\n                            if r == reference:\n                                shared = True\n                                break\n                    elif oc == reference:\n                        shared = True\n                    if shared:\n                        break\n                if shared:\n                    continue\n                writer._replace_object(indirect_reference=reference, obj=NullObject())",
+                "old": "        if isinstance(old_contents, ArrayObject):\n            for reference in old_contents:\n                if not isinstance(reference, IndirectObject):\n                    # Direct objects are not part of the writer's object list.\n                    continue\n                writer._replace_object(indirect_reference=reference, obj=NullObject())",
+                "path": "pypdf/_page.py"
+              }
+            ],
+            "hypothesis": "replace_contents nulls shared array elements, corrupting other pages after dedup; skip nulling when still referenced by another page.",
+            "source_sha256": "e25ac20ff707d4abf64ad6c1798e935979a62ead5e8c93ad6b69fa937e88ec61"
+          },
+          "reply": "proposal",
+          "search_feedback": {
+            "error": "scope_rejected",
+            "reason": "syntax_not_in_original_scope:Break"
+          }
+        },
+        {
+          "attempt": 3,
+          "proposal": {
+            "edits": [
+              {
+                "new": "        if isinstance(old_contents, ArrayObject):\n            for reference in old_contents:\n                if not isinstance(reference, IndirectObject):\n                    # Direct objects are not part of the writer's object list.\n                    continue\n                is_shared = False\n                for page in writer.pages:\n                    if page is self:\n                        continue\n                    other = page.get(PG.CONTENTS, None)\n                    if other is None:\n                        continue\n                    other_obj = other.get_object() if hasattr(other, \"get_object\") else other\n                    if isinstance(other_obj, ArrayObject):\n                        for el in other_obj:\n                            if el == reference:\n                                is_shared = True\n                                break\n                    elif other == reference:\n                        is_shared = True\n                    if is_shared:\n                        break\n                if is_shared:\n                    continue\n                writer._replace_object(indirect_reference=reference, obj=NullObject())",
+                "old": "        if isinstance(old_contents, ArrayObject):\n            for reference in old_contents:\n                if not isinstance(reference, IndirectObject):\n                    # Direct objects are not part of the writer's object list.\n                    continue\n                writer._replace_object(indirect_reference=reference, obj=NullObject())",
+                "path": "pypdf/_page.py"
+              }
+            ],
+            "hypothesis": "replace_contents nulls array elements even when deduplication made them shared between pages; skipping null for references still used by another page keeps pages 2..n intact.",
+            "source_sha256": "e25ac20ff707d4abf64ad6c1798e935979a62ead5e8c93ad6b69fa937e88ec61"
+          },
+          "reply": "proposal",
+          "search_feedback": {
+            "error": "scope_rejected",
+            "reason": "syntax_not_in_original_scope:Break"
+          }
+        }
+      ],
+      "s10_terminal_status_unchanged": "request_limit_reached",
+      "s11_attempts": [
+        {
+          "lifetime_request": 4,
+          "patch": "--- a/pypdf/_page.py\n+++ b/pypdf/_page.py\n@@ -1191,6 +1191,22 @@\n             for reference in old_contents:\n                 if not isinstance(reference, IndirectObject):\n                     # Direct objects are not part of the writer's object list.\n+                    continue\n+                shared = False\n+                for other_page in writer.pages:\n+                    if other_page is self:\n+                        continue\n+                    other_contents = other_page.get(PG.CONTENTS, None)\n+                    if other_contents is None:\n+                        continue\n+                    other_contents = other_contents.get_object()\n+                    if isinstance(other_contents, ArrayObject):\n+                        if reference in other_contents:\n+                            shared = True\n+                    elif isinstance(other_contents, IndirectObject):\n+                        if reference == other_contents:\n+                            shared = True\n+                if shared:\n                     continue\n                 writer._replace_object(indirect_reference=reference, obj=NullObject())\n \n",
+          "proposal": {
+            "edits": [
+              {
+                "new": "        if isinstance(old_contents, ArrayObject):\n            for reference in old_contents:\n                if not isinstance(reference, IndirectObject):\n                    # Direct objects are not part of the writer's object list.\n                    continue\n                shared = False\n                for other_page in writer.pages:\n                    if other_page is self:\n                        continue\n                    other_contents = other_page.get(PG.CONTENTS, None)\n                    if other_contents is None:\n                        continue\n                    other_contents = other_contents.get_object()\n                    if isinstance(other_contents, ArrayObject):\n                        if reference in other_contents:\n                            shared = True\n                    elif isinstance(other_contents, IndirectObject):\n                        if reference == other_contents:\n                            shared = True\n                if shared:\n                    continue\n                writer._replace_object(indirect_reference=reference, obj=NullObject())",
+                "old": "        if isinstance(old_contents, ArrayObject):\n            for reference in old_contents:\n                if not isinstance(reference, IndirectObject):\n                    # Direct objects are not part of the writer's object list.\n                    continue\n                writer._replace_object(indirect_reference=reference, obj=NullObject())",
+                "path": "pypdf/_page.py"
+              }
+            ],
+            "hypothesis": "Dedup can make two pages share the same content-stream IndirectObject; replace_contents must not nullify array elements still referenced by another page, while still releasing unshared parts.",
+            "source_sha256": "e25ac20ff707d4abf64ad6c1798e935979a62ead5e8c93ad6b69fa937e88ec61"
+          },
+          "reply": "proposal",
+          "search_feedback": {
+            "checks": 4,
+            "failed": 0,
+            "passed": 4,
+            "results": [
+              {
+                "detail": "expected [[b'q', b'0.5', b'0', b'0', b'0.5', b'0', b'401', b'cm', b'0', b'0', b'100', b'100', b're', b'f', b'Q', b'0', b'0', b'11', b'10', b're', b'f'], [b'q', b'0.5', b'0', b'0', b'0.5', b'0', b'402'",
+                "name": "dedupe_then_compress_keeps_content",
+                "ok": true
+              },
+              {
+                "detail": "",
+                "name": "dedupe_then_compress_balanced_q",
+                "ok": true
+              },
+              {
+                "detail": "expected [[b'q', b'0.5', b'0', b'0', b'0.5', b'0', b'401', b'cm', b'0', b'0', b'100', b'100', b're', b'f', b'Q', b'0', b'0', b'11', b'10', b're', b'f'], [b'q', b'0.5', b'0', b'0', b'0.5', b'0', b'402'",
+                "name": "control_compress_only",
+                "ok": true
+              },
+              {
+                "detail": "expected ([[b'q', b'1', b'0', b'0', b'1', b'0', b'0', b'cm', b'0', b'0', b'21', b'5', b're', b'f', b'Q', b'%', b'page', b'1'], [b'q', b'2', b'0', b'0', b'1', b'0', b'0', b'cm', b'0', b'0', b'22', b'5'",
+                "name": "control_unshared_parts_released",
+                "ok": true
+              }
+            ]
+          }
+        }
+      ],
+      "s11_plan": {
+        "baseline": {
+          "search": {
+            "checks": 4,
+            "failed": 2,
+            "passed": 2,
+            "results": [
+              {
+                "detail": "expected [[b'q', b'0.5', b'0', b'0', b'0.5', b'0', b'401', b'cm', b'0', b'0', b'100', b'100', b're', b'f', b'Q', b'0', b'0', b'11', b'10', b're', b'f'], [b'q', b'0.5', b'0', b'0', b'0.5', b'0', b'402'",
+                "name": "dedupe_then_compress_keeps_content",
+                "ok": false
+              },
+              {
+                "detail": "q/Q underflow",
+                "name": "dedupe_then_compress_balanced_q",
+                "ok": false
+              },
+              {
+                "detail": "expected [[b'q', b'0.5', b'0', b'0', b'0.5', b'0', b'401', b'cm', b'0', b'0', b'100', b'100', b're', b'f', b'Q', b'0', b'0', b'11', b'10', b're', b'f'], [b'q', b'0.5', b'0', b'0', b'0.5', b'0', b'402'",
+                "name": "control_compress_only",
+                "ok": true
+              },
+              {
+                "detail": "expected ([[b'q', b'1', b'0', b'0', b'1', b'0', b'0', b'cm', b'0', b'0', b'21', b'5', b're', b'f', b'Q', b'%', b'page', b'1'], [b'q', b'2', b'0', b'0', b'1', b'0', b'0', b'cm', b'0', b'0', b'22', b'5'",
+                "name": "control_unshared_parts_released",
+                "ok": true
+              }
+            ]
+          },
+          "upstream": {
+            "outcomes": {
+              "failed": 5,
+              "passed": 313,
+              "skipped": 6
+            },
+            "pytest_exit": 1,
+            "tests": 324
+          },
+          "validation": {
+            "checks": 11,
+            "failed": 7,
+            "passed": 4,
+            "results": [
+              {
+                "detail": "expected ([[b'q', b'0.5', b'0', b'0', b'0.5', b'0', b'401', b'cm', b'0', b'0', b'100', b'100', b're', b'f', b'Q', b'0', b'0', b'11', b'10', b're', b'f'], [b'q', b'0.5', b'0', b'0', b'0.5', b'0', b'402",
+                "name": "shared_part_released_after_last_user",
+                "ok": false
+              },
+              {
+                "detail": "expected ([[b'q', b'0.5', b'0', b'0', b'0.5', b'0', b'401', b'cm', b'0', b'0', b'100', b'100', b're', b'f', b'Q', b'0', b'0', b'11', b'10', b're', b'f'], [b'q', b'0.5', b'0', b'0', b'0.5', b'0', b'402",
+                "name": "reverse_order_keeps_content_and_releases",
+                "ok": false
+              },
+              {
+                "detail": "expected [[b'q', b'0.5', b'0', b'0', b'0.5', b'0', b'401', b'cm', b'0', b'0', b'100', b'100', b're', b'f', b'Q', b'0', b'0', b'11', b'10', b're', b'f'], [b'q', b'0.5', b'0', b'0', b'0.5', b'0', b'402'",
+                "name": "partial_compress_keeps_other_pages",
+                "ok": false
+              },
+              {
+                "detail": "expected ([[b'q', b'0', b'0', b'1', b'5', b're', b'f', b'Q'], [b'q', b'0', b'0', b'2', b'5', b're', b'f', b'Q'], [b'q', b'0', b'0', b'3', b'5', b're', b'f', b'Q'], [b'q', b'0', b'0', b'4', b'5', b're'",
+                "name": "four_pages_two_shared_parts",
+                "ok": false
+              },
+              {
+                "detail": "expected ([[b'q', b'1', b'0', b'0', b'1', b'0', b'0', b'cm', b'0', b'0', b'21', b'5', b're', b'f', b'Q', b'%', b'page', b'1'], [b'q', b'2', b'0', b'0', b'1', b'0', b'0', b'cm', b'0', b'0', b'22', b'5'",
+                "name": "control_unshared_four_pages_released",
+                "ok": true
+              },
+              {
+                "detail": "expected [[b'q', b'0', b'0', b'21', b'5', b're', b'f', b'Q'], [b'q', b'0', b'0', b'22', b'5', b're', b'f', b'Q'], [b'q', b'0', b'0', b'23', b'5', b're', b'f', b'Q'], [b'q', b'0', b'0', b'24', b'5', b'",
+                "name": "s10_two_shared_parts_four_pages",
+                "ok": false
+              },
+              {
+                "detail": "",
+                "name": "s10_two_shared_parts_balanced",
+                "ok": true
+              },
+              {
+                "detail": "expected [[b'q', b'0', b'0', b'9', b'9', b're', b'f', b'Q'], [b'q', b'0', b'0', b'9', b'9', b're', b'f', b'Q'], [b'q', b'0', b'0', b'9', b'9', b're', b'f', b'Q']], got [[b'q', b'0', b'0', b'9', b'9', ",
+                "name": "s10_identical_pages_all_keep_content",
+                "ok": false
+              },
+              {
+                "detail": "expected [[b'q', b'0.5', b'0', b'0', b'0.5', b'0', b'401', b'cm', b'0', b'0', b'100', b'100', b're', b'f', b'Q', b'0', b'0', b'11', b'10', b're', b'f'], [b'q', b'0.5', b'0', b'0', b'0.5', b'0', b'402'",
+                "name": "s10_after_plain_rewrite",
+                "ok": false
+              },
+              {
+                "detail": "expected [[b'q', b'0.5', b'0', b'0', b'0.5', b'0', b'401', b'cm', b'0', b'0', b'100', b'100', b're', b'f', b'Q', b'0', b'0', b'11', b'10', b're', b'f'], [b'q', b'0.5', b'0', b'0', b'0.5', b'0', b'402'",
+                "name": "s10_control_dedupe_only",
+                "ok": true
+              },
+              {
+                "detail": "expected [[b'0', b'0', b'5', b'5', b're', b'f'], [b'0', b'0', b'5', b'5', b're', b'f']], got [[b'0', b'0', b'5', b'5', b're', b'f'], [b'0', b'0', b'5', b'5', b're', b'f']]",
+                "name": "s10_control_single_stream_pages",
+                "ok": true
+              }
+            ]
+          }
+        },
+        "baseline_controls_pass": true,
+        "baseline_reproduces": true,
+        "checkout_commit": "dbe8728eb43380fa10bc338dc932d22b9c091251",
+        "claude_reference_control": {
+          "label": "Claude-written feasibility patch; never sent to the model; not counted.",
+          "status": "verified_local_repair",
+          "upstream_regressions": []
+        },
+        "eligible": true,
+        "filter_rules": {
+          "general": "Edits must match current source exactly and stay inside these function bodies; signatures and all other code stay identical. Only the statement types listed per function may appear in it (anything else is rejected before running). Never add or change imports, global/nonlocal, lambda, nested def/class or async code; existing ones must stay exactly as they are. Names you load must be existing locals/arguments/module names, safe builtins (len,int,float,str,bytes,bool,isinstance,min,max,abs,range,list,tuple,dict,set,any,all,sorted,enumerate,zip,divmod,round,reversed,map,ValueError,TypeError,IndexError,KeyError) or new locals you assign; never eval, exec, open, getattr/setattr unless already used there, or os/sys-like modules. No dunder attributes. No literals over 300 characters, no ** or << with a non-constant right side, no repetition of sequences by a non-constant.",
+          "per_function": [
+            {
+              "allowed_statement_types": [
+                "Assert",
+                "Assign",
+                "AugAssign",
+                "Continue",
+                "Delete",
+                "Expr",
+                "For",
+                "If",
+                "Pass",
+                "Raise",
+                "Return"
+              ],
+              "function": "PageObject.replace_contents",
+              "non_basic_expression_types_allowed_because_already_used": [
+                "GeneratorExp",
+                "alias",
+                "comprehension"
+              ],
+              "not_allowed_statement_types_here": [
+                "Break",
+                "Try",
+                "While",
+                "With"
+              ],
+              "path": "pypdf/_page.py"
+            },
+            {
+              "allowed_statement_types": [
+                "AnnAssign",
+                "Assert",
+                "Assign",
+                "AugAssign",
+                "Continue",
+                "Expr",
+                "For",
+                "If",
+                "Pass",
+                "Raise",
+                "Return",
+                "Try"
+              ],
+              "function": "PdfWriter.compress_identical_objects",
+              "non_basic_expression_types_allowed_because_already_used": [
+                "Dict",
+                "DictComp",
+                "ExceptHandler",
+                "arg",
+                "arguments",
+                "comprehension"
+              ],
+              "not_allowed_statement_types_here": [
+                "Break",
+                "Delete",
+                "While",
+                "With"
+              ],
+              "path": "pypdf/_writer.py"
+            }
+          ]
+        },
+        "reject_all_control": "search_failed",
+        "requirements": "Every page must keep all of its content after compress_identical_objects(...) then compress_content_streams() on each page. Do not release (replace with NullObject) a content-array element that another page's /Contents array still references. Unshared old content parts must still be released as before: after compressing, the written file must not keep orphaned old content streams.",
+        "requirements_sha256": "a5d8c49bbfab9afe17d359b3f018b2fc98de48d712f27e2cd97d4bcca8b7040a",
+        "s10_muse_candidates_under_s11_criteria": [
+          {
+            "reason": "syntax_not_in_original_scope:Try",
+            "status": "scope_rejected"
+          },
+          {
+            "reason": "syntax_not_in_original_scope:Break",
+            "status": "scope_rejected"
+          },
+          {
+            "reason": "syntax_not_in_original_scope:Break",
+            "status": "scope_rejected"
+          }
+        ],
+        "scope_sha256": "e25ac20ff707d4abf64ad6c1798e935979a62ead5e8c93ad6b69fa937e88ec61",
+        "task_sha256": "0acdd8e023c871f54e13c153e8d73dc2d847c295e0ace384b5861de007e3202c"
+      },
+      "s11_status": "verified_local_repair",
+      "s11_validation_and_upstream": {
+        "upstream": {
+          "outcomes": {
+            "failed": 5,
+            "passed": 313,
+            "skipped": 6
+          },
+          "pytest_exit": 1,
+          "tests": 324
+        },
+        "upstream_regressions": [],
+        "validation": {
+          "checks": 11,
+          "failed": 0,
+          "passed": 11,
+          "results": [
+            {
+              "detail": "expected ([[b'q', b'0.5', b'0', b'0', b'0.5', b'0', b'401', b'cm', b'0', b'0', b'100', b'100', b're', b'f', b'Q', b'0', b'0', b'11', b'10', b're', b'f'], [b'q', b'0.5', b'0', b'0', b'0.5', b'0', b'402",
+              "name": "shared_part_released_after_last_user",
+              "ok": true
+            },
+            {
+              "detail": "expected ([[b'q', b'0.5', b'0', b'0', b'0.5', b'0', b'401', b'cm', b'0', b'0', b'100', b'100', b're', b'f', b'Q', b'0', b'0', b'11', b'10', b're', b'f'], [b'q', b'0.5', b'0', b'0', b'0.5', b'0', b'402",
+              "name": "reverse_order_keeps_content_and_releases",
+              "ok": true
+            },
+            {
+              "detail": "expected [[b'q', b'0.5', b'0', b'0', b'0.5', b'0', b'401', b'cm', b'0', b'0', b'100', b'100', b're', b'f', b'Q', b'0', b'0', b'11', b'10', b're', b'f'], [b'q', b'0.5', b'0', b'0', b'0.5', b'0', b'402'",
+              "name": "partial_compress_keeps_other_pages",
+              "ok": true
+            },
+            {
+              "detail": "expected ([[b'q', b'0', b'0', b'1', b'5', b're', b'f', b'Q'], [b'q', b'0', b'0', b'2', b'5', b're', b'f', b'Q'], [b'q', b'0', b'0', b'3', b'5', b're', b'f', b'Q'], [b'q', b'0', b'0', b'4', b'5', b're'",
+              "name": "four_pages_two_shared_parts",
+              "ok": true
+            },
+            {
+              "detail": "expected ([[b'q', b'1', b'0', b'0', b'1', b'0', b'0', b'cm', b'0', b'0', b'21', b'5', b're', b'f', b'Q', b'%', b'page', b'1'], [b'q', b'2', b'0', b'0', b'1', b'0', b'0', b'cm', b'0', b'0', b'22', b'5'",
+              "name": "control_unshared_four_pages_released",
+              "ok": true
+            },
+            {
+              "detail": "expected [[b'q', b'0', b'0', b'21', b'5', b're', b'f', b'Q'], [b'q', b'0', b'0', b'22', b'5', b're', b'f', b'Q'], [b'q', b'0', b'0', b'23', b'5', b're', b'f', b'Q'], [b'q', b'0', b'0', b'24', b'5', b'",
+              "name": "s10_two_shared_parts_four_pages",
+              "ok": true
+            },
+            {
+              "detail": "",
+              "name": "s10_two_shared_parts_balanced",
+              "ok": true
+            },
+            {
+              "detail": "expected [[b'q', b'0', b'0', b'9', b'9', b're', b'f', b'Q'], [b'q', b'0', b'0', b'9', b'9', b're', b'f', b'Q'], [b'q', b'0', b'0', b'9', b'9', b're', b'f', b'Q']], got [[b'q', b'0', b'0', b'9', b'9', ",
+              "name": "s10_identical_pages_all_keep_content",
+              "ok": true
+            },
+            {
+              "detail": "expected [[b'q', b'0.5', b'0', b'0', b'0.5', b'0', b'401', b'cm', b'0', b'0', b'100', b'100', b're', b'f', b'Q', b'0', b'0', b'11', b'10', b're', b'f'], [b'q', b'0.5', b'0', b'0', b'0.5', b'0', b'402'",
+              "name": "s10_after_plain_rewrite",
+              "ok": true
+            },
+            {
+              "detail": "expected [[b'q', b'0.5', b'0', b'0', b'0.5', b'0', b'401', b'cm', b'0', b'0', b'100', b'100', b're', b'f', b'Q', b'0', b'0', b'11', b'10', b're', b'f'], [b'q', b'0.5', b'0', b'0', b'0.5', b'0', b'402'",
+              "name": "s10_control_dedupe_only",
+              "ok": true
+            },
+            {
+              "detail": "expected [[b'0', b'0', b'5', b'5', b're', b'f'], [b'0', b'0', b'5', b'5', b're', b'f']], got [[b'0', b'0', b'5', b'5', b're', b'f'], [b'0', b'0', b'5', b'5', b're', b'f']]",
+              "name": "s10_control_single_stream_pages",
+              "ok": true
+            }
+          ]
+        }
+      },
+      "scope_sha256": "e25ac20ff707d4abf64ad6c1798e935979a62ead5e8c93ad6b69fa937e88ec61",
+      "selected_lifetime_request": 4
+    }
+  },
+  "continuation_of": "S10 campaign runs/s10-nine-repairs-02 (cases N09, N10); S10 outcomes stay terminal and unchanged.",
+  "frozen_sources_at_plan": {
+    "labloop/code_repair.py": "91c590757f2ec19d0bef13b71d4aa77dc115adc5337e282174ff9f8f796df01f",
+    "labloop/providers/budget.py": "52e2804c99c6d3b56ca660e8e04239fcf67cf55e259328acac555c4bb9cbe417",
+    "labloop/providers/meta.py": "45f04373f6cc23c40575264e856616a79b1e6b7765719a57df9683e50ca78dd4",
+    "labloop/providers/settings.py": "2700705ded2d82b257ee61adb9346cf180b8f535052f9da18182b38f412dc998",
+    "labloop/public_repairs.py": "e9867f0e98154af3b115ec7917623a466f096b2fc6a543b31d829001ef4e6554",
+    "labloop/public_repairs_s11.py": "503264b8a3c238509e62bcf20995f9732282889c84e0ca618eea1e2a26f2f9c4",
+    "scripts/public_repair_checks.py": "44fde6ca3835402699a66060a488bad5f54095ed79e2b18b5930dc18b7706d29",
+    "scripts/public_repair_checks_s11.py": "32f5724012020719d0cdc2b64c2a36a0672ece2b415aacf1a47940e8a08dbd6f",
+    "scripts/public_repair_references.json": "1f87ec1c361f236439ac596bba9269216f15cfafc566d0704c786093b2b3bc08",
+    "scripts/public_repairs_s11.py": "e1ae905f8c4fb7790c661d5e6f5e0befc5d0b1ab393d87d3befd989462304905",
+    "tests/test_public_repairs_s11.py": "14efda46189db2ce06e0d3c9ec9907aea212ed35ab46292c06f73c656696cb35"
+  },
+  "kind": "s11_two_repairs_evidence",
+  "lifetime_request_caps": {
+    "N09": 4,
+    "N10": 6
+  },
+  "model": "muse-spark-1.3",
+  "phase": "S11",
+  "plan_created_at_utc": "2026-11-02T17:18:41.101312+00:00",
+  "provider": "meta",
+  "published": false,
+  "s10_counts_unchanged": {
+    "request_limit_reached": 1,
+    "upstream_regression": 1,
+    "verified_local_repair": 7
+  },
+  "scope_limits": "Disclosed follow-up after S10, not first-pass or blind; known issues with prior proposed fixes; local checks on pinned commits; no new-regression rule, not all-upstream-pass.",
+  "spending": {
+    "campaign": {
+      "campaign_ceiling_usd": "10",
+      "campaign_committed_usd": "0.21867650",
+      "campaign_requests": 15,
+      "campaign_uncertain": 0,
+      "case_ceiling_usd": "1",
+      "per_case_usd": {
+        "N01": "0.04435650",
+        "N02": "0.01058450",
+        "N03": "0.00718825",
+        "N04": "0.00774425",
+        "N05": "0.01877100",
+        "N06": "0.00627875",
+        "N08": "0.01761300",
+        "N09": "0.03594975",
+        "N10": "0.07019050"
+      }
+    },
+    "investigation": {
+      "estimated_committed_usd": "0.27630825",
+      "hard_ceiling_usd": "70",
+      "pilot_ceiling_usd": "5",
+      "pilot_committed_usd": "0.05763175",
+      "requests": 19,
+      "uncertain_requests": 0
+    }
+  },
+  "success_rule": "All S11 public search checks pass; then all S11 validation checks (never fed back); then no upstream test that passed on the pinned baseline fails.",
+  "why": "Original nine-fix objective; Codex review F1 (filter gap) fixed first; N09 failed an upstream mode contract now stated publicly; N10 failed because the prompt omitted the statement-type rule, now stated."
+}

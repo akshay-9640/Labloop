@@ -1,0 +1,94 @@
+{
+  "schema": "labloop.internal-evaluation/1",
+  "created_at_utc": "2026-10-26T19:13:45.734982+00:00",
+  "review_status": "internal_validation; independent_peer_review_pending",
+  "python": "3.9.6",
+  "seeds": [
+    41000,
+    41001,
+    41002,
+    41003,
+    41004,
+    41005,
+    41006,
+    41007,
+    41008,
+    41009
+  ],
+  "search_attempt_budget": 30,
+  "validation_attempt_budget": 5,
+  "policies": [
+    "random",
+    "compass-search"
+  ],
+  "cases": [
+    {
+      "id": "clean-noise0",
+      "scenario": "clean",
+      "noise": 0.0,
+      "target": 6000.0
+    },
+    {
+      "id": "recovery-noise0",
+      "scenario": "recovery",
+      "noise": 0.0,
+      "target": 6000.0
+    },
+    {
+      "id": "unattainable-noise0",
+      "scenario": "unattainable",
+      "noise": 0.0,
+      "target": 13000.0
+    },
+    {
+      "id": "clean-noise2",
+      "scenario": "clean",
+      "noise": 2.0,
+      "target": 6000.0
+    },
+    {
+      "id": "recovery-noise2",
+      "scenario": "recovery",
+      "noise": 2.0,
+      "target": 6000.0
+    }
+  ],
+  "max_e_factor": 20.0,
+  "early_target_stopping": false,
+  "selection": "Best currently feasible observed STY at the end of search; then lock that point.",
+  "replication": "Use only the locked point on fresh attempt-index noise draws; no reselection.",
+  "primary_metric": "Mean validation STY for an error-free campaign if every allocated validation attempt yields a feasible reading; otherwise score 0.",
+  "score_note": "The zero is an explicit incomplete/infeasible-campaign penalty, never a fabricated measurement.",
+  "secondary_metrics": [
+    "raw validation means and standard deviation",
+    "feasible validation fraction",
+    "search observed target",
+    "target reached in all validation readings",
+    "failures/rejections",
+    "attempts and actual simulator calls",
+    "selected reading minus validation mean",
+    "unique search trajectories"
+  ],
+  "statistical_claim": "Descriptive results only; no p-value, superiority, LLM, or physical-process claim.",
+  "pairing": "Policies use the same seed blocks and attempt-index noise draws; paired, not independent, comparisons.",
+  "source_sha256": {
+    "labloop/__init__.py": "a7131e663b19fa7d64f9c0d9c583516fbd948c19e7637f62120fc7bfed4bda8f",
+    "labloop/__main__.py": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
+    "labloop/audit/__init__.py": "626d93e406d055660a361a457cb9caf0bbaa33ee36f1bdb2922e118e168e5371",
+    "labloop/audit/protocol.py": "8401622511c438fd142005d4daa155d515f4161c6a1c33e486737f4cbd0159b3",
+    "labloop/benchmarks.py": "2e00c81ba0054c4243ebbaba06a21990763ebe9b96e35891dcb5f1e8771a14d8",
+    "labloop/cli.py": "11e0bf1ca9504341be450d2116f500487908b6d7748ec05729711ecd2d69cf50",
+    "labloop/context.py": "59b7fdcc35ed4f2ccd1ac16e0b8bc843a29a9d8ad7894f3158a45a3688b309e8",
+    "labloop/domains.py": "5d59d0061b9541b06480dd339c1c7e8c2739b10b0b2db2435dd078d3d8de3fd0",
+    "labloop/engine.py": "116c652de6ac0b0e56f473033c2a38ed89d0ab16416f8ca5622e936c225642f9",
+    "labloop/evaluation.py": "15fb4fbff79db6cb83684c54f55ce4d2a3213d06d279c57de240e1cde11f6e6c",
+    "labloop/handoff.py": "2732cbe2d0921432c97c50eb80c125a686d8f8fb344a384462a8705b1852353c",
+    "labloop/planners.py": "3f6c598c0d2be14f8c6843a805f97c4099ac5630fc156ca0cb1c330aa32bf3f7",
+    "labloop/science/__init__.py": "fd7ecb319488ee6401baef0218194f800abc0377a50a372640dc9c4ace83973d",
+    "labloop/science/domain.py": "2ef9e08cef9ed0c2b850a5e812fdbc0287cbf8f383762664da4ee3c85bf69bec",
+    "labloop/science/optimizer.py": "f3a80c187f08e3ca49560a458e2d22109dd50cee240a19f4f738133f34dc4cbf",
+    "labloop/science/snar.py": "317b46fc97f0c0653c41c7c873f6eb730c9e63e2bb49422796284822a1ff5fed",
+    "labloop/storage.py": "399b67cdc540d461498b28c35120b17576a6941864b1bfb90206024f9d6651dc"
+  },
+  "plan_sha256": "f6b26d6a78eada2ed4b88d3b11db726010dc3533971045aca42935509cbb90dd"
+}

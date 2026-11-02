@@ -1,0 +1,2005 @@
+{
+  "case": "N09",
+  "checkout_commit": "dbe8728eb43380fa10bc338dc932d22b9c091251",
+  "continuation_of": "S10 runs/s10-nine-repairs-02 (N09 upstream_regression) and S11 runs/s11-two-repairs-01 (N09 validation_failed); both terminal outcomes stay unchanged.",
+  "earlier_outcomes_unchanged": {
+    "S10": "upstream_regression",
+    "S11": "validation_failed"
+  },
+  "filter_rules": {
+    "general": "Edits must match current source exactly and stay inside these function bodies; signatures and all other code stay identical. Only the statement types listed per function may appear in it (anything else is rejected before running). Never add or change imports, global/nonlocal, lambda, nested def/class or async code; existing ones must stay exactly as they are. Names you load must be existing locals/arguments/module names, safe builtins (len,int,float,str,bytes,bool,isinstance,min,max,abs,range,list,tuple,dict,set,any,all,sorted,enumerate,zip,divmod,round,reversed,map,ValueError,TypeError,IndexError,KeyError) or new locals you assign; never eval, exec, open, getattr/setattr unless already used there, or os/sys-like modules. No dunder attributes. No literals over 300 characters, no ** or << with a non-constant right side, no repetition of sequences by a non-constant.",
+    "per_function": [
+      {
+        "allowed_statement_types": [
+          "Assign",
+          "AugAssign",
+          "Expr",
+          "If",
+          "Pass",
+          "Raise",
+          "Return"
+        ],
+        "function": "_expand_low_bit_samples",
+        "non_basic_expression_types_allowed_because_already_used": [],
+        "not_allowed_statement_types_here": [
+          "Assert",
+          "Break",
+          "Continue",
+          "Delete",
+          "For",
+          "Try",
+          "While",
+          "With"
+        ],
+        "path": "pypdf/generic/_image_xobject.py"
+      },
+      {
+        "allowed_statement_types": [
+          "AnnAssign",
+          "Assign",
+          "AugAssign",
+          "Expr",
+          "For",
+          "If",
+          "Pass",
+          "Raise",
+          "Return",
+          "Try"
+        ],
+        "function": "_handle_flate",
+        "non_basic_expression_types_allowed_because_already_used": [
+          "Dict",
+          "ExceptHandler",
+          "GeneratorExp",
+          "ListComp",
+          "comprehension"
+        ],
+        "not_allowed_statement_types_here": [
+          "Assert",
+          "Break",
+          "Continue",
+          "Delete",
+          "While",
+          "With"
+        ],
+        "path": "pypdf/generic/_image_xobject.py"
+      },
+      {
+        "allowed_statement_types": [
+          "AnnAssign",
+          "Assign",
+          "AugAssign",
+          "Expr",
+          "If",
+          "Pass",
+          "Raise",
+          "Return",
+          "Try"
+        ],
+        "function": "_xobj_to_image",
+        "non_basic_expression_types_allowed_because_already_used": [
+          "Dict",
+          "ExceptHandler",
+          "FormattedValue",
+          "JoinedStr"
+        ],
+        "not_allowed_statement_types_here": [
+          "Assert",
+          "Break",
+          "Continue",
+          "Delete",
+          "For",
+          "While",
+          "With"
+        ],
+        "path": "pypdf/generic/_image_xobject.py"
+      }
+    ]
+  },
+  "frozen_sources_at_plan": {
+    "docs/verification/s10-nine-public-repairs.json": "39c90a0813dfdc5213f803371af28839b3f765eb4e145296c5b254d0ceea74fd",
+    "docs/verification/s11-two-repairs.json": "4a67ae2fb7ca354ce8a7823c760cc00c28d231f103807a71c89435da576e7b9f",
+    "labloop/code_repair.py": "91c590757f2ec19d0bef13b71d4aa77dc115adc5337e282174ff9f8f796df01f",
+    "labloop/providers/budget.py": "52e2804c99c6d3b56ca660e8e04239fcf67cf55e259328acac555c4bb9cbe417",
+    "labloop/providers/meta.py": "45f04373f6cc23c40575264e856616a79b1e6b7765719a57df9683e50ca78dd4",
+    "labloop/providers/settings.py": "2700705ded2d82b257ee61adb9346cf180b8f535052f9da18182b38f412dc998",
+    "labloop/public_repairs.py": "e9867f0e98154af3b115ec7917623a466f096b2fc6a543b31d829001ef4e6554",
+    "labloop/public_repairs_s11.py": "503264b8a3c238509e62bcf20995f9732282889c84e0ca618eea1e2a26f2f9c4",
+    "labloop/public_repairs_s12.py": "c7d9d8bbcd797d4e36e8d8c51c29b371285989637cb518b9ecc9ec5fd15ffa68",
+    "scripts/public_repair_checks.py": "44fde6ca3835402699a66060a488bad5f54095ed79e2b18b5930dc18b7706d29",
+    "scripts/public_repair_checks_s11.py": "32f5724012020719d0cdc2b64c2a36a0672ece2b415aacf1a47940e8a08dbd6f",
+    "scripts/public_repair_checks_s12.py": "8ab59782bae70b3f03fd64003ff77203c6bdf2dadf7a06d8235b4d05fbca2c23",
+    "scripts/public_repair_references.json": "1f87ec1c361f236439ac596bba9269216f15cfafc566d0704c786093b2b3bc08",
+    "scripts/public_repairs_s12.py": "50d6f6af4de44ab87c1fbcfce5ee0dfad91cf04e11401c286fa28d698989061c",
+    "tests/test_public_repairs_s12.py": "d28b1e6344a42842c452b903fa96d2c19494da31ba45e716e01811e79612a9e1"
+  },
+  "issue": "https://github.com/py-pdf/pypdf/issues/4316",
+  "kind": "s12_last_image_repair_evidence",
+  "known_prior_failures": [
+    {
+      "lifetime_request": 1,
+      "phase": "S10",
+      "result": "Passed its public and validation checks but broke upstream test test_low_bit_devicergb_image_mode: it returned mode \"L\" from _handle_flate for /DeviceGray instead of the required palette mode \"P\"."
+    },
+    {
+      "lifetime_request": 2,
+      "phase": "S11",
+      "result": "Passed public checks but failed control_indexed_two_bit_flate: it scaled samples in _expand_low_bit_samples for every non-RGB color space, which also rescaled /Indexed palette indices (a 2-bit indexed image showed red, black, black, black instead of red, green, blue, gray)."
+    }
+  ],
+  "n09_cumulative_by_phase": {
+    "S10": {
+      "completion_tokens": 1463,
+      "estimated_usd": "0.01215400",
+      "prompt_tokens": 4749,
+      "requests": 1,
+      "statuses": [
+        "succeeded"
+      ]
+    },
+    "S11": {
+      "completion_tokens": 3914,
+      "estimated_usd": "0.02379575",
+      "prompt_tokens": 5729,
+      "requests": 1,
+      "statuses": [
+        "succeeded"
+      ]
+    },
+    "S12": {
+      "completion_tokens": 3278,
+      "estimated_usd": "0.02382400",
+      "prompt_tokens": 7914,
+      "requests": 1,
+      "statuses": [
+        "succeeded"
+      ]
+    }
+  },
+  "phase": "S12",
+  "plan_controls": {
+    "baseline": {
+      "final": {
+        "checks": 28,
+        "failed": 18,
+        "passed": 10,
+        "results": [
+          {
+            "detail": "expected mode in ('P', 'L') and [170, 0, 170], got ('P', [0, 0, 0])",
+            "name": "final_gray_2bit_1x3_raw",
+            "ok": false
+          },
+          {
+            "detail": "expected mode in ('P', 'L') and [170, 0, 170], got ('P', [0, 0, 0])",
+            "name": "final_gray_2bit_1x3_flate",
+            "ok": false
+          },
+          {
+            "detail": "expected mode in ('P', 'L') and [85, 85, 255, 255, 170, 0, 255, 85, 170, 255], got ('P', [0, 0, 0, 0, 0, 0, 0, 0, 0, 0])",
+            "name": "final_gray_2bit_5x2_raw",
+            "ok": false
+          },
+          {
+            "detail": "expected mode in ('P', 'L') and [85, 85, 255, 255, 170, 0, 255, 85, 170, 255], got ('P', [0, 0, 0, 0, 0, 0, 0, 0, 0, 0])",
+            "name": "final_gray_2bit_5x2_flate",
+            "ok": false
+          },
+          {
+            "detail": "expected mode in ('P', 'L') and [170, 85, 255, 170, 0, 0, 85], got ('P', [0, 0, 0, 0, 0, 0, 0])",
+            "name": "final_gray_2bit_7x1_raw",
+            "ok": false
+          },
+          {
+            "detail": "expected mode in ('P', 'L') and [170, 85, 255, 170, 0, 0, 85], got ('P', [0, 0, 0, 0, 0, 0, 0])",
+            "name": "final_gray_2bit_7x1_flate",
+            "ok": false
+          },
+          {
+            "detail": "expected mode in ('P', 'L') and [255, 0, 170, 0, 85, 85, 170, 170, 255, 85, 170, 0, 170, 255, 170, 255, 0, 85, 255, 85, 170, 85, 0, 170, 0, 170, 255], got ('P', [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,",
+            "name": "final_gray_2bit_9x3_raw",
+            "ok": false
+          },
+          {
+            "detail": "expected mode in ('P', 'L') and [255, 0, 170, 0, 85, 85, 170, 170, 255, 85, 170, 0, 170, 255, 170, 255, 0, 85, 255, 85, 170, 85, 0, 170, 0, 170, 255], got ('P', [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,",
+            "name": "final_gray_2bit_9x3_flate",
+            "ok": false
+          },
+          {
+            "detail": "expected mode in ('P',) and [0, 170, 170, 85, 0, 0, 255, 85, 255, 255, 170, 0], got ('P', [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0])",
+            "name": "final_handle_flate_gray_2bit_palette",
+            "ok": false
+          },
+          {
+            "detail": "expected mode in ('P', 'L') and [238, 85, 187], got ('P', [0, 0, 0])",
+            "name": "final_gray_4bit_1x3_raw",
+            "ok": false
+          },
+          {
+            "detail": "expected mode in ('P', 'L') and [238, 85, 187], got ('P', [0, 0, 0])",
+            "name": "final_gray_4bit_1x3_flate",
+            "ok": false
+          },
+          {
+            "detail": "expected mode in ('P', 'L') and [170, 34, 119, 68, 221, 0, 68, 68, 187, 238], got ('P', [0, 0, 0, 0, 0, 0, 0, 0, 0, 0])",
+            "name": "final_gray_4bit_5x2_raw",
+            "ok": false
+          },
+          {
+            "detail": "expected mode in ('P', 'L') and [170, 34, 119, 68, 221, 0, 68, 68, 187, 238], got ('P', [0, 0, 0, 0, 0, 0, 0, 0, 0, 0])",
+            "name": "final_gray_4bit_5x2_flate",
+            "ok": false
+          },
+          {
+            "detail": "expected mode in ('P', 'L') and [34, 102, 119, 255, 255, 153, 119], got ('P', [0, 0, 0, 0, 0, 0, 0])",
+            "name": "final_gray_4bit_7x1_raw",
+            "ok": false
+          },
+          {
+            "detail": "expected mode in ('P', 'L') and [34, 102, 119, 255, 255, 153, 119], got ('P', [0, 0, 0, 0, 0, 0, 0])",
+            "name": "final_gray_4bit_7x1_flate",
+            "ok": false
+          },
+          {
+            "detail": "expected mode in ('P', 'L') and [187, 17, 238, 153, 68, 170, 204, 238, 255, 34, 51, 204, 255, 85, 102, 34, 187, 153, 136, 102, 153, 102, 102, 51, 119, 153, 51], got ('P', [0, 0, 0, 0, 0, 0, 0, 0, 0, 0",
+            "name": "final_gray_4bit_9x3_raw",
+            "ok": false
+          },
+          {
+            "detail": "expected mode in ('P', 'L') and [187, 17, 238, 153, 68, 170, 204, 238, 255, 34, 51, 204, 255, 85, 102, 34, 187, 153, 136, 102, 153, 102, 102, 51, 119, 153, 51], got ('P', [0, 0, 0, 0, 0, 0, 0, 0, 0, 0",
+            "name": "final_gray_4bit_9x3_flate",
+            "ok": false
+          },
+          {
+            "detail": "expected mode in ('P',) and [221, 0, 85, 238, 187, 136, 51, 34, 51, 68, 204, 85], got ('P', [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0])",
+            "name": "final_handle_flate_gray_4bit_palette",
+            "ok": false
+          },
+          {
+            "detail": "expected [(0, 7, 200), (74, 189, 226), (74, 189, 226), (111, 24, 239), (0, 7, 200), (74, 189, 226), (0, 7, 200), (0, 7, 200), (37, 98, 213), (37, 98, 213)], got [(0, 7, 200), (74, 189, 226), (74, 189,",
+            "name": "final_control_indexed_2bit_flate_palette",
+            "ok": true
+          },
+          {
+            "detail": "expected [0, 34, 34, 51, 0, 34, 0, 0, 17, 17], got [0, 34, 34, 51, 0, 34, 0, 0, 17, 17]",
+            "name": "final_control_indexed_gray_base_2bit_flate",
+            "ok": true
+          },
+          {
+            "detail": "expected [(77, 58, 61), (111, 24, 239), (114, 149, 74), (0, 7, 200), (114, 149, 74), (111, 24, 239), (37, 98, 213), (40, 223, 48), (74, 189, 226), (0, 7, 200)], got [(77, 58, 61), (111, 24, 239), (114",
+            "name": "final_control_indexed_4bit_flate_palette",
+            "ok": true
+          },
+          {
+            "detail": "expected [153, 51, 170, 0, 170, 51, 17, 136, 34, 0], got [153, 51, 170, 0, 170, 51, 17, 136, 34, 0]",
+            "name": "final_control_indexed_gray_base_4bit_flate",
+            "ok": true
+          },
+          {
+            "detail": "expected mode in ('RGB',) and [(0, 85, 255), (85, 255, 0), (85, 0, 85), (170, 255, 85), (255, 0, 0), (255, 170, 255)], got ('RGB', [(0, 85, 255), (85, 255, 0), (85, 0, 85), (170, 255, 85), (255, 0, 0)",
+            "name": "final_control_rgb_2bit_raw",
+            "ok": true
+          },
+          {
+            "detail": "expected mode in ('RGB',) and [(0, 85, 255), (85, 255, 0), (85, 0, 85), (170, 255, 85), (255, 0, 0), (255, 170, 255)], got ('RGB', [(0, 85, 255), (85, 255, 0), (85, 0, 85), (170, 255, 85), (255, 0, 0)",
+            "name": "final_control_rgb_2bit_flate",
+            "ok": true
+          },
+          {
+            "detail": "expected mode in ('RGB',) and [(68, 238, 255), (170, 170, 17), (204, 68, 85), (187, 17, 221), (0, 187, 221), (17, 34, 255)], got ('RGB', [(68, 238, 255), (170, 170, 17), (204, 68, 85), (187, 17, 221),",
+            "name": "final_control_rgb_4bit_raw",
+            "ok": true
+          },
+          {
+            "detail": "expected mode in ('RGB',) and [(68, 238, 255), (170, 170, 17), (204, 68, 85), (187, 17, 221), (0, 187, 221), (17, 34, 255)], got ('RGB', [(68, 238, 255), (170, 170, 17), (204, 68, 85), (187, 17, 221),",
+            "name": "final_control_rgb_4bit_flate",
+            "ok": true
+          },
+          {
+            "detail": "expected mode in ('1',) and [255, 0, 0, 255, 0, 0, 255, 255, 0, 0, 0, 0, 255, 0, 255, 0, 0, 255, 255, 0, 0, 0], got ('1', [255, 0, 0, 255, 0, 0, 255, 255, 0, 0, 0, 0, 255, 0, 255, 0, 0, 255, 255, 0, 0",
+            "name": "final_control_one_bit_11x2",
+            "ok": true
+          },
+          {
+            "detail": "expected mode in ('L',) and [61, 3, 159, 245, 76, 3, 165, 29, 251, 237], got ('L', [61, 3, 159, 245, 76, 3, 165, 29, 251, 237])",
+            "name": "final_control_eight_bit_flate",
+            "ok": true
+          }
+        ]
+      },
+      "public": {
+        "checks": 27,
+        "failed": 15,
+        "passed": 12,
+        "results": [
+          {
+            "detail": "expected mode in ('P', 'L') and [0, 85, 170, 255], got ('P', [0, 0, 0, 0])",
+            "name": "s11_two_bit_unfiltered_levels_and_mode",
+            "ok": false
+          },
+          {
+            "detail": "expected mode in ('P', 'L') and [0, 85, 170, 255], got ('P', [0, 0, 0, 0])",
+            "name": "s11_four_bit_unfiltered_levels_and_mode",
+            "ok": false
+          },
+          {
+            "detail": "expected mode in ('P',) and [255, 0, 0, 255], got ('P', [0, 0, 0, 0])",
+            "name": "s11_contract_handle_flate_gray_stays_palette",
+            "ok": false
+          },
+          {
+            "detail": "expected mode in ('RGB',) and [(255, 0, 0), (0, 255, 0), (0, 0, 255), (255, 255, 255)], got ('RGB', [(255, 0, 0), (0, 255, 0), (0, 0, 255), (255, 255, 255)])",
+            "name": "s11_control_contract_handle_flate_rgb",
+            "ok": true
+          },
+          {
+            "detail": "expected mode in ('L',) and [0, 85, 170, 255], got ('L', [0, 85, 170, 255])",
+            "name": "s11_control_eight_bit_mode_L",
+            "ok": true
+          },
+          {
+            "detail": "expected mode in ('1',) and [0, 255, 0, 255], got ('1', [0, 255, 0, 255])",
+            "name": "s11_control_one_bit_mode_1",
+            "ok": true
+          },
+          {
+            "detail": "expected mode in ('P',) and [0, 85, 170, 255], got ('P', [0, 0, 0, 0])",
+            "name": "s11_handle_flate_two_bit_gray_contract",
+            "ok": false
+          },
+          {
+            "detail": "expected mode in ('P', 'L') and [255, 170, 85, 0], got ('P', [0, 0, 0, 0])",
+            "name": "s11_flate_two_bit_levels_and_mode",
+            "ok": false
+          },
+          {
+            "detail": "expected mode in ('P', 'L') and [0, 17, 34, 51, 68, 85, 102, 119, 136, 153, 170, 187, 204, 221, 238, 255], got ('P', [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0])",
+            "name": "s11_flate_four_bit_sixteen_levels",
+            "ok": false
+          },
+          {
+            "detail": "expected mode in ('P', 'L') and [0, 85, 170, 255, 170, 0], got ('P', [0, 0, 0, 0, 0, 0])",
+            "name": "s11_unfiltered_two_bit_padding",
+            "ok": false
+          },
+          {
+            "detail": "expected mode in ('P', 'L') and [0, 255, 85, 170, 85, 255], got ('P', [0, 0, 0, 0, 0, 0])",
+            "name": "s11_flate_four_bit_padding",
+            "ok": false
+          },
+          {
+            "detail": "expected mode in ('RGB',) and [(255, 0, 0), (0, 255, 0), (0, 0, 255), (255, 255, 255)], got ('RGB', [(255, 0, 0), (0, 255, 0), (0, 0, 255), (255, 255, 255)])",
+            "name": "s11_control_rgb_four_bit_unfiltered",
+            "ok": true
+          },
+          {
+            "detail": "expected mode in ('RGB',) and [(255, 0, 0), (0, 255, 0), (0, 0, 255), (255, 255, 255)], got ('RGB', [(255, 0, 0), (0, 255, 0), (0, 0, 255), (255, 255, 255)])",
+            "name": "s11_control_rgb_four_bit_flate",
+            "ok": true
+          },
+          {
+            "detail": "expected [(255, 0, 0), (0, 255, 0), (0, 0, 255), (9, 9, 9)], got [(255, 0, 0), (0, 255, 0), (0, 0, 255), (9, 9, 9)]",
+            "name": "s11_control_indexed_two_bit_flate",
+            "ok": true
+          },
+          {
+            "detail": "expected mode in ('1',) and [255, 0, 255, 0, 255, 0], got ('1', [255, 0, 255, 0, 255, 0])",
+            "name": "s11_control_one_bit_odd_width_mode_1",
+            "ok": true
+          },
+          {
+            "detail": "expected mode in ('L',) and [9, 99, 199], got ('L', [9, 99, 199])",
+            "name": "s11_control_eight_bit_flate_mode_L",
+            "ok": true
+          },
+          {
+            "detail": "expected [255, 170, 85, 0], got [0, 0, 0, 0]",
+            "name": "s10_two_bit_flate",
+            "ok": false
+          },
+          {
+            "detail": "expected [255, 0, 85, 170], got [0, 0, 0, 0]",
+            "name": "s10_four_bit_flate",
+            "ok": false
+          },
+          {
+            "detail": "expected [0, 17, 34, 51, 68, 85, 102, 119, 136, 153, 170, 187, 204, 221, 238, 255], got [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]",
+            "name": "s10_four_bit_all_sixteen_levels",
+            "ok": false
+          },
+          {
+            "detail": "expected [0, 85, 170, 255, 170, 0], got [0, 0, 0, 0, 0, 0]",
+            "name": "s10_two_bit_odd_width_row_padding",
+            "ok": false
+          },
+          {
+            "detail": "expected [0, 255, 85, 170, 85, 255], got [0, 0, 0, 0, 0, 0]",
+            "name": "s10_four_bit_odd_width_row_padding",
+            "ok": false
+          },
+          {
+            "detail": "expected [255, 0, 255, 0, 255, 0], got [255, 0, 255, 0, 255, 0]",
+            "name": "s10_control_one_bit_odd_width",
+            "ok": true
+          },
+          {
+            "detail": "expected [9, 99, 199], got [9, 99, 199]",
+            "name": "s10_control_eight_bit_flate",
+            "ok": true
+          },
+          {
+            "detail": "expected [0, 85, 170, 255], got [0, 0, 0, 0]",
+            "name": "s10_two_bit_four_levels",
+            "ok": false
+          },
+          {
+            "detail": "expected [0, 85, 170, 255], got [0, 0, 0, 0]",
+            "name": "s10_four_bit_four_levels",
+            "ok": false
+          },
+          {
+            "detail": "expected [0, 85, 170, 255], got [0, 85, 170, 255]",
+            "name": "s10_control_eight_bit",
+            "ok": true
+          },
+          {
+            "detail": "expected [0, 255, 0, 255], got [0, 255, 0, 255]",
+            "name": "s10_control_one_bit",
+            "ok": true
+          }
+        ]
+      },
+      "upstream": {
+        "outcomes": {
+          "failed": 12,
+          "passed": 98,
+          "skipped": 17
+        },
+        "pytest_exit": 1,
+        "tests": 127
+      }
+    },
+    "baseline_reproduces": true,
+    "claude_reference_control": {
+      "final": {
+        "checks": 28,
+        "failed": 0,
+        "passed": 28,
+        "results": [
+          {
+            "detail": "expected mode in ('P', 'L') and [170, 0, 170], got ('P', [170, 0, 170])",
+            "name": "final_gray_2bit_1x3_raw",
+            "ok": true
+          },
+          {
+            "detail": "expected mode in ('P', 'L') and [170, 0, 170], got ('P', [170, 0, 170])",
+            "name": "final_gray_2bit_1x3_flate",
+            "ok": true
+          },
+          {
+            "detail": "expected mode in ('P', 'L') and [85, 85, 255, 255, 170, 0, 255, 85, 170, 255], got ('P', [85, 85, 255, 255, 170, 0, 255, 85, 170, 255])",
+            "name": "final_gray_2bit_5x2_raw",
+            "ok": true
+          },
+          {
+            "detail": "expected mode in ('P', 'L') and [85, 85, 255, 255, 170, 0, 255, 85, 170, 255], got ('P', [85, 85, 255, 255, 170, 0, 255, 85, 170, 255])",
+            "name": "final_gray_2bit_5x2_flate",
+            "ok": true
+          },
+          {
+            "detail": "expected mode in ('P', 'L') and [170, 85, 255, 170, 0, 0, 85], got ('P', [170, 85, 255, 170, 0, 0, 85])",
+            "name": "final_gray_2bit_7x1_raw",
+            "ok": true
+          },
+          {
+            "detail": "expected mode in ('P', 'L') and [170, 85, 255, 170, 0, 0, 85], got ('P', [170, 85, 255, 170, 0, 0, 85])",
+            "name": "final_gray_2bit_7x1_flate",
+            "ok": true
+          },
+          {
+            "detail": "expected mode in ('P', 'L') and [255, 0, 170, 0, 85, 85, 170, 170, 255, 85, 170, 0, 170, 255, 170, 255, 0, 85, 255, 85, 170, 85, 0, 170, 0, 170, 255], got ('P', [255, 0, 170, 0, 85, 85, 170, 170, 255,",
+            "name": "final_gray_2bit_9x3_raw",
+            "ok": true
+          },
+          {
+            "detail": "expected mode in ('P', 'L') and [255, 0, 170, 0, 85, 85, 170, 170, 255, 85, 170, 0, 170, 255, 170, 255, 0, 85, 255, 85, 170, 85, 0, 170, 0, 170, 255], got ('P', [255, 0, 170, 0, 85, 85, 170, 170, 255,",
+            "name": "final_gray_2bit_9x3_flate",
+            "ok": true
+          },
+          {
+            "detail": "expected mode in ('P',) and [0, 170, 170, 85, 0, 0, 255, 85, 255, 255, 170, 0], got ('P', [0, 170, 170, 85, 0, 0, 255, 85, 255, 255, 170, 0])",
+            "name": "final_handle_flate_gray_2bit_palette",
+            "ok": true
+          },
+          {
+            "detail": "expected mode in ('P', 'L') and [238, 85, 187], got ('P', [238, 85, 187])",
+            "name": "final_gray_4bit_1x3_raw",
+            "ok": true
+          },
+          {
+            "detail": "expected mode in ('P', 'L') and [238, 85, 187], got ('P', [238, 85, 187])",
+            "name": "final_gray_4bit_1x3_flate",
+            "ok": true
+          },
+          {
+            "detail": "expected mode in ('P', 'L') and [170, 34, 119, 68, 221, 0, 68, 68, 187, 238], got ('P', [170, 34, 119, 68, 221, 0, 68, 68, 187, 238])",
+            "name": "final_gray_4bit_5x2_raw",
+            "ok": true
+          },
+          {
+            "detail": "expected mode in ('P', 'L') and [170, 34, 119, 68, 221, 0, 68, 68, 187, 238], got ('P', [170, 34, 119, 68, 221, 0, 68, 68, 187, 238])",
+            "name": "final_gray_4bit_5x2_flate",
+            "ok": true
+          },
+          {
+            "detail": "expected mode in ('P', 'L') and [34, 102, 119, 255, 255, 153, 119], got ('P', [34, 102, 119, 255, 255, 153, 119])",
+            "name": "final_gray_4bit_7x1_raw",
+            "ok": true
+          },
+          {
+            "detail": "expected mode in ('P', 'L') and [34, 102, 119, 255, 255, 153, 119], got ('P', [34, 102, 119, 255, 255, 153, 119])",
+            "name": "final_gray_4bit_7x1_flate",
+            "ok": true
+          },
+          {
+            "detail": "expected mode in ('P', 'L') and [187, 17, 238, 153, 68, 170, 204, 238, 255, 34, 51, 204, 255, 85, 102, 34, 187, 153, 136, 102, 153, 102, 102, 51, 119, 153, 51], got ('P', [187, 17, 238, 153, 68, 170, ",
+            "name": "final_gray_4bit_9x3_raw",
+            "ok": true
+          },
+          {
+            "detail": "expected mode in ('P', 'L') and [187, 17, 238, 153, 68, 170, 204, 238, 255, 34, 51, 204, 255, 85, 102, 34, 187, 153, 136, 102, 153, 102, 102, 51, 119, 153, 51], got ('P', [187, 17, 238, 153, 68, 170, ",
+            "name": "final_gray_4bit_9x3_flate",
+            "ok": true
+          },
+          {
+            "detail": "expected mode in ('P',) and [221, 0, 85, 238, 187, 136, 51, 34, 51, 68, 204, 85], got ('P', [221, 0, 85, 238, 187, 136, 51, 34, 51, 68, 204, 85])",
+            "name": "final_handle_flate_gray_4bit_palette",
+            "ok": true
+          },
+          {
+            "detail": "expected [(0, 7, 200), (74, 189, 226), (74, 189, 226), (111, 24, 239), (0, 7, 200), (74, 189, 226), (0, 7, 200), (0, 7, 200), (37, 98, 213), (37, 98, 213)], got [(0, 7, 200), (74, 189, 226), (74, 189,",
+            "name": "final_control_indexed_2bit_flate_palette",
+            "ok": true
+          },
+          {
+            "detail": "expected [0, 34, 34, 51, 0, 34, 0, 0, 17, 17], got [0, 34, 34, 51, 0, 34, 0, 0, 17, 17]",
+            "name": "final_control_indexed_gray_base_2bit_flate",
+            "ok": true
+          },
+          {
+            "detail": "expected [(77, 58, 61), (111, 24, 239), (114, 149, 74), (0, 7, 200), (114, 149, 74), (111, 24, 239), (37, 98, 213), (40, 223, 48), (74, 189, 226), (0, 7, 200)], got [(77, 58, 61), (111, 24, 239), (114",
+            "name": "final_control_indexed_4bit_flate_palette",
+            "ok": true
+          },
+          {
+            "detail": "expected [153, 51, 170, 0, 170, 51, 17, 136, 34, 0], got [153, 51, 170, 0, 170, 51, 17, 136, 34, 0]",
+            "name": "final_control_indexed_gray_base_4bit_flate",
+            "ok": true
+          },
+          {
+            "detail": "expected mode in ('RGB',) and [(0, 85, 255), (85, 255, 0), (85, 0, 85), (170, 255, 85), (255, 0, 0), (255, 170, 255)], got ('RGB', [(0, 85, 255), (85, 255, 0), (85, 0, 85), (170, 255, 85), (255, 0, 0)",
+            "name": "final_control_rgb_2bit_raw",
+            "ok": true
+          },
+          {
+            "detail": "expected mode in ('RGB',) and [(0, 85, 255), (85, 255, 0), (85, 0, 85), (170, 255, 85), (255, 0, 0), (255, 170, 255)], got ('RGB', [(0, 85, 255), (85, 255, 0), (85, 0, 85), (170, 255, 85), (255, 0, 0)",
+            "name": "final_control_rgb_2bit_flate",
+            "ok": true
+          },
+          {
+            "detail": "expected mode in ('RGB',) and [(68, 238, 255), (170, 170, 17), (204, 68, 85), (187, 17, 221), (0, 187, 221), (17, 34, 255)], got ('RGB', [(68, 238, 255), (170, 170, 17), (204, 68, 85), (187, 17, 221),",
+            "name": "final_control_rgb_4bit_raw",
+            "ok": true
+          },
+          {
+            "detail": "expected mode in ('RGB',) and [(68, 238, 255), (170, 170, 17), (204, 68, 85), (187, 17, 221), (0, 187, 221), (17, 34, 255)], got ('RGB', [(68, 238, 255), (170, 170, 17), (204, 68, 85), (187, 17, 221),",
+            "name": "final_control_rgb_4bit_flate",
+            "ok": true
+          },
+          {
+            "detail": "expected mode in ('1',) and [255, 0, 0, 255, 0, 0, 255, 255, 0, 0, 0, 0, 255, 0, 255, 0, 0, 255, 255, 0, 0, 0], got ('1', [255, 0, 0, 255, 0, 0, 255, 255, 0, 0, 0, 0, 255, 0, 255, 0, 0, 255, 255, 0, 0",
+            "name": "final_control_one_bit_11x2",
+            "ok": true
+          },
+          {
+            "detail": "expected mode in ('L',) and [61, 3, 159, 245, 76, 3, 165, 29, 251, 237], got ('L', [61, 3, 159, 245, 76, 3, 165, 29, 251, 237])",
+            "name": "final_control_eight_bit_flate",
+            "ok": true
+          }
+        ]
+      },
+      "label": "Claude-written feasibility patch; never sent; not counted.",
+      "public": {
+        "checks": 27,
+        "failed": 0,
+        "passed": 27,
+        "results": [
+          {
+            "detail": "expected mode in ('P', 'L') and [0, 85, 170, 255], got ('P', [0, 85, 170, 255])",
+            "name": "s11_two_bit_unfiltered_levels_and_mode",
+            "ok": true
+          },
+          {
+            "detail": "expected mode in ('P', 'L') and [0, 85, 170, 255], got ('P', [0, 85, 170, 255])",
+            "name": "s11_four_bit_unfiltered_levels_and_mode",
+            "ok": true
+          },
+          {
+            "detail": "expected mode in ('P',) and [255, 0, 0, 255], got ('P', [255, 0, 0, 255])",
+            "name": "s11_contract_handle_flate_gray_stays_palette",
+            "ok": true
+          },
+          {
+            "detail": "expected mode in ('RGB',) and [(255, 0, 0), (0, 255, 0), (0, 0, 255), (255, 255, 255)], got ('RGB', [(255, 0, 0), (0, 255, 0), (0, 0, 255), (255, 255, 255)])",
+            "name": "s11_control_contract_handle_flate_rgb",
+            "ok": true
+          },
+          {
+            "detail": "expected mode in ('L',) and [0, 85, 170, 255], got ('L', [0, 85, 170, 255])",
+            "name": "s11_control_eight_bit_mode_L",
+            "ok": true
+          },
+          {
+            "detail": "expected mode in ('1',) and [0, 255, 0, 255], got ('1', [0, 255, 0, 255])",
+            "name": "s11_control_one_bit_mode_1",
+            "ok": true
+          },
+          {
+            "detail": "expected mode in ('P',) and [0, 85, 170, 255], got ('P', [0, 85, 170, 255])",
+            "name": "s11_handle_flate_two_bit_gray_contract",
+            "ok": true
+          },
+          {
+            "detail": "expected mode in ('P', 'L') and [255, 170, 85, 0], got ('P', [255, 170, 85, 0])",
+            "name": "s11_flate_two_bit_levels_and_mode",
+            "ok": true
+          },
+          {
+            "detail": "expected mode in ('P', 'L') and [0, 17, 34, 51, 68, 85, 102, 119, 136, 153, 170, 187, 204, 221, 238, 255], got ('P', [0, 17, 34, 51, 68, 85, 102, 119, 136, 153, 170, 187, 204, 221, 238, 255])",
+            "name": "s11_flate_four_bit_sixteen_levels",
+            "ok": true
+          },
+          {
+            "detail": "expected mode in ('P', 'L') and [0, 85, 170, 255, 170, 0], got ('P', [0, 85, 170, 255, 170, 0])",
+            "name": "s11_unfiltered_two_bit_padding",
+            "ok": true
+          },
+          {
+            "detail": "expected mode in ('P', 'L') and [0, 255, 85, 170, 85, 255], got ('P', [0, 255, 85, 170, 85, 255])",
+            "name": "s11_flate_four_bit_padding",
+            "ok": true
+          },
+          {
+            "detail": "expected mode in ('RGB',) and [(255, 0, 0), (0, 255, 0), (0, 0, 255), (255, 255, 255)], got ('RGB', [(255, 0, 0), (0, 255, 0), (0, 0, 255), (255, 255, 255)])",
+            "name": "s11_control_rgb_four_bit_unfiltered",
+            "ok": true
+          },
+          {
+            "detail": "expected mode in ('RGB',) and [(255, 0, 0), (0, 255, 0), (0, 0, 255), (255, 255, 255)], got ('RGB', [(255, 0, 0), (0, 255, 0), (0, 0, 255), (255, 255, 255)])",
+            "name": "s11_control_rgb_four_bit_flate",
+            "ok": true
+          },
+          {
+            "detail": "expected [(255, 0, 0), (0, 255, 0), (0, 0, 255), (9, 9, 9)], got [(255, 0, 0), (0, 255, 0), (0, 0, 255), (9, 9, 9)]",
+            "name": "s11_control_indexed_two_bit_flate",
+            "ok": true
+          },
+          {
+            "detail": "expected mode in ('1',) and [255, 0, 255, 0, 255, 0], got ('1', [255, 0, 255, 0, 255, 0])",
+            "name": "s11_control_one_bit_odd_width_mode_1",
+            "ok": true
+          },
+          {
+            "detail": "expected mode in ('L',) and [9, 99, 199], got ('L', [9, 99, 199])",
+            "name": "s11_control_eight_bit_flate_mode_L",
+            "ok": true
+          },
+          {
+            "detail": "expected [255, 170, 85, 0], got [255, 170, 85, 0]",
+            "name": "s10_two_bit_flate",
+            "ok": true
+          },
+          {
+            "detail": "expected [255, 0, 85, 170], got [255, 0, 85, 170]",
+            "name": "s10_four_bit_flate",
+            "ok": true
+          },
+          {
+            "detail": "expected [0, 17, 34, 51, 68, 85, 102, 119, 136, 153, 170, 187, 204, 221, 238, 255], got [0, 17, 34, 51, 68, 85, 102, 119, 136, 153, 170, 187, 204, 221, 238, 255]",
+            "name": "s10_four_bit_all_sixteen_levels",
+            "ok": true
+          },
+          {
+            "detail": "expected [0, 85, 170, 255, 170, 0], got [0, 85, 170, 255, 170, 0]",
+            "name": "s10_two_bit_odd_width_row_padding",
+            "ok": true
+          },
+          {
+            "detail": "expected [0, 255, 85, 170, 85, 255], got [0, 255, 85, 170, 85, 255]",
+            "name": "s10_four_bit_odd_width_row_padding",
+            "ok": true
+          },
+          {
+            "detail": "expected [255, 0, 255, 0, 255, 0], got [255, 0, 255, 0, 255, 0]",
+            "name": "s10_control_one_bit_odd_width",
+            "ok": true
+          },
+          {
+            "detail": "expected [9, 99, 199], got [9, 99, 199]",
+            "name": "s10_control_eight_bit_flate",
+            "ok": true
+          },
+          {
+            "detail": "expected [0, 85, 170, 255], got [0, 85, 170, 255]",
+            "name": "s10_two_bit_four_levels",
+            "ok": true
+          },
+          {
+            "detail": "expected [0, 85, 170, 255], got [0, 85, 170, 255]",
+            "name": "s10_four_bit_four_levels",
+            "ok": true
+          },
+          {
+            "detail": "expected [0, 85, 170, 255], got [0, 85, 170, 255]",
+            "name": "s10_control_eight_bit",
+            "ok": true
+          },
+          {
+            "detail": "expected [0, 255, 0, 255], got [0, 255, 0, 255]",
+            "name": "s10_control_one_bit",
+            "ok": true
+          }
+        ]
+      },
+      "status": "verified_local_repair",
+      "upstream_regressions": []
+    },
+    "controls_pass": true,
+    "earlier_muse_patches_under_s12_criteria": [
+      {
+        "final": {
+          "checks": 28,
+          "failed": 2,
+          "passed": 26,
+          "results": [
+            {
+              "detail": "expected mode in ('P', 'L') and [170, 0, 170], got ('L', [170, 0, 170])",
+              "name": "final_gray_2bit_1x3_raw",
+              "ok": true
+            },
+            {
+              "detail": "expected mode in ('P', 'L') and [170, 0, 170], got ('L', [170, 0, 170])",
+              "name": "final_gray_2bit_1x3_flate",
+              "ok": true
+            },
+            {
+              "detail": "expected mode in ('P', 'L') and [85, 85, 255, 255, 170, 0, 255, 85, 170, 255], got ('L', [85, 85, 255, 255, 170, 0, 255, 85, 170, 255])",
+              "name": "final_gray_2bit_5x2_raw",
+              "ok": true
+            },
+            {
+              "detail": "expected mode in ('P', 'L') and [85, 85, 255, 255, 170, 0, 255, 85, 170, 255], got ('L', [85, 85, 255, 255, 170, 0, 255, 85, 170, 255])",
+              "name": "final_gray_2bit_5x2_flate",
+              "ok": true
+            },
+            {
+              "detail": "expected mode in ('P', 'L') and [170, 85, 255, 170, 0, 0, 85], got ('L', [170, 85, 255, 170, 0, 0, 85])",
+              "name": "final_gray_2bit_7x1_raw",
+              "ok": true
+            },
+            {
+              "detail": "expected mode in ('P', 'L') and [170, 85, 255, 170, 0, 0, 85], got ('L', [170, 85, 255, 170, 0, 0, 85])",
+              "name": "final_gray_2bit_7x1_flate",
+              "ok": true
+            },
+            {
+              "detail": "expected mode in ('P', 'L') and [255, 0, 170, 0, 85, 85, 170, 170, 255, 85, 170, 0, 170, 255, 170, 255, 0, 85, 255, 85, 170, 85, 0, 170, 0, 170, 255], got ('L', [255, 0, 170, 0, 85, 85, 170, 170, 255,",
+              "name": "final_gray_2bit_9x3_raw",
+              "ok": true
+            },
+            {
+              "detail": "expected mode in ('P', 'L') and [255, 0, 170, 0, 85, 85, 170, 170, 255, 85, 170, 0, 170, 255, 170, 255, 0, 85, 255, 85, 170, 85, 0, 170, 0, 170, 255], got ('L', [255, 0, 170, 0, 85, 85, 170, 170, 255,",
+              "name": "final_gray_2bit_9x3_flate",
+              "ok": true
+            },
+            {
+              "detail": "expected mode in ('P',) and [0, 170, 170, 85, 0, 0, 255, 85, 255, 255, 170, 0], got ('L', [0, 170, 170, 85, 0, 0, 255, 85, 255, 255, 170, 0])",
+              "name": "final_handle_flate_gray_2bit_palette",
+              "ok": false
+            },
+            {
+              "detail": "expected mode in ('P', 'L') and [238, 85, 187], got ('L', [238, 85, 187])",
+              "name": "final_gray_4bit_1x3_raw",
+              "ok": true
+            },
+            {
+              "detail": "expected mode in ('P', 'L') and [238, 85, 187], got ('L', [238, 85, 187])",
+              "name": "final_gray_4bit_1x3_flate",
+              "ok": true
+            },
+            {
+              "detail": "expected mode in ('P', 'L') and [170, 34, 119, 68, 221, 0, 68, 68, 187, 238], got ('L', [170, 34, 119, 68, 221, 0, 68, 68, 187, 238])",
+              "name": "final_gray_4bit_5x2_raw",
+              "ok": true
+            },
+            {
+              "detail": "expected mode in ('P', 'L') and [170, 34, 119, 68, 221, 0, 68, 68, 187, 238], got ('L', [170, 34, 119, 68, 221, 0, 68, 68, 187, 238])",
+              "name": "final_gray_4bit_5x2_flate",
+              "ok": true
+            },
+            {
+              "detail": "expected mode in ('P', 'L') and [34, 102, 119, 255, 255, 153, 119], got ('L', [34, 102, 119, 255, 255, 153, 119])",
+              "name": "final_gray_4bit_7x1_raw",
+              "ok": true
+            },
+            {
+              "detail": "expected mode in ('P', 'L') and [34, 102, 119, 255, 255, 153, 119], got ('L', [34, 102, 119, 255, 255, 153, 119])",
+              "name": "final_gray_4bit_7x1_flate",
+              "ok": true
+            },
+            {
+              "detail": "expected mode in ('P', 'L') and [187, 17, 238, 153, 68, 170, 204, 238, 255, 34, 51, 204, 255, 85, 102, 34, 187, 153, 136, 102, 153, 102, 102, 51, 119, 153, 51], got ('L', [187, 17, 238, 153, 68, 170, ",
+              "name": "final_gray_4bit_9x3_raw",
+              "ok": true
+            },
+            {
+              "detail": "expected mode in ('P', 'L') and [187, 17, 238, 153, 68, 170, 204, 238, 255, 34, 51, 204, 255, 85, 102, 34, 187, 153, 136, 102, 153, 102, 102, 51, 119, 153, 51], got ('L', [187, 17, 238, 153, 68, 170, ",
+              "name": "final_gray_4bit_9x3_flate",
+              "ok": true
+            },
+            {
+              "detail": "expected mode in ('P',) and [221, 0, 85, 238, 187, 136, 51, 34, 51, 68, 204, 85], got ('L', [221, 0, 85, 238, 187, 136, 51, 34, 51, 68, 204, 85])",
+              "name": "final_handle_flate_gray_4bit_palette",
+              "ok": false
+            },
+            {
+              "detail": "expected [(0, 7, 200), (74, 189, 226), (74, 189, 226), (111, 24, 239), (0, 7, 200), (74, 189, 226), (0, 7, 200), (0, 7, 200), (37, 98, 213), (37, 98, 213)], got [(0, 7, 200), (74, 189, 226), (74, 189,",
+              "name": "final_control_indexed_2bit_flate_palette",
+              "ok": true
+            },
+            {
+              "detail": "expected [0, 34, 34, 51, 0, 34, 0, 0, 17, 17], got [0, 34, 34, 51, 0, 34, 0, 0, 17, 17]",
+              "name": "final_control_indexed_gray_base_2bit_flate",
+              "ok": true
+            },
+            {
+              "detail": "expected [(77, 58, 61), (111, 24, 239), (114, 149, 74), (0, 7, 200), (114, 149, 74), (111, 24, 239), (37, 98, 213), (40, 223, 48), (74, 189, 226), (0, 7, 200)], got [(77, 58, 61), (111, 24, 239), (114",
+              "name": "final_control_indexed_4bit_flate_palette",
+              "ok": true
+            },
+            {
+              "detail": "expected [153, 51, 170, 0, 170, 51, 17, 136, 34, 0], got [153, 51, 170, 0, 170, 51, 17, 136, 34, 0]",
+              "name": "final_control_indexed_gray_base_4bit_flate",
+              "ok": true
+            },
+            {
+              "detail": "expected mode in ('RGB',) and [(0, 85, 255), (85, 255, 0), (85, 0, 85), (170, 255, 85), (255, 0, 0), (255, 170, 255)], got ('RGB', [(0, 85, 255), (85, 255, 0), (85, 0, 85), (170, 255, 85), (255, 0, 0)",
+              "name": "final_control_rgb_2bit_raw",
+              "ok": true
+            },
+            {
+              "detail": "expected mode in ('RGB',) and [(0, 85, 255), (85, 255, 0), (85, 0, 85), (170, 255, 85), (255, 0, 0), (255, 170, 255)], got ('RGB', [(0, 85, 255), (85, 255, 0), (85, 0, 85), (170, 255, 85), (255, 0, 0)",
+              "name": "final_control_rgb_2bit_flate",
+              "ok": true
+            },
+            {
+              "detail": "expected mode in ('RGB',) and [(68, 238, 255), (170, 170, 17), (204, 68, 85), (187, 17, 221), (0, 187, 221), (17, 34, 255)], got ('RGB', [(68, 238, 255), (170, 170, 17), (204, 68, 85), (187, 17, 221),",
+              "name": "final_control_rgb_4bit_raw",
+              "ok": true
+            },
+            {
+              "detail": "expected mode in ('RGB',) and [(68, 238, 255), (170, 170, 17), (204, 68, 85), (187, 17, 221), (0, 187, 221), (17, 34, 255)], got ('RGB', [(68, 238, 255), (170, 170, 17), (204, 68, 85), (187, 17, 221),",
+              "name": "final_control_rgb_4bit_flate",
+              "ok": true
+            },
+            {
+              "detail": "expected mode in ('1',) and [255, 0, 0, 255, 0, 0, 255, 255, 0, 0, 0, 0, 255, 0, 255, 0, 0, 255, 255, 0, 0, 0], got ('1', [255, 0, 0, 255, 0, 0, 255, 255, 0, 0, 0, 0, 255, 0, 255, 0, 0, 255, 255, 0, 0",
+              "name": "final_control_one_bit_11x2",
+              "ok": true
+            },
+            {
+              "detail": "expected mode in ('L',) and [61, 3, 159, 245, 76, 3, 165, 29, 251, 237], got ('L', [61, 3, 159, 245, 76, 3, 165, 29, 251, 237])",
+              "name": "final_control_eight_bit_flate",
+              "ok": true
+            }
+          ]
+        },
+        "public": {
+          "checks": 27,
+          "failed": 2,
+          "passed": 25,
+          "results": [
+            {
+              "detail": "expected mode in ('P', 'L') and [0, 85, 170, 255], got ('L', [0, 85, 170, 255])",
+              "name": "s11_two_bit_unfiltered_levels_and_mode",
+              "ok": true
+            },
+            {
+              "detail": "expected mode in ('P', 'L') and [0, 85, 170, 255], got ('L', [0, 85, 170, 255])",
+              "name": "s11_four_bit_unfiltered_levels_and_mode",
+              "ok": true
+            },
+            {
+              "detail": "expected mode in ('P',) and [255, 0, 0, 255], got ('L', [255, 0, 0, 255])",
+              "name": "s11_contract_handle_flate_gray_stays_palette",
+              "ok": false
+            },
+            {
+              "detail": "expected mode in ('RGB',) and [(255, 0, 0), (0, 255, 0), (0, 0, 255), (255, 255, 255)], got ('RGB', [(255, 0, 0), (0, 255, 0), (0, 0, 255), (255, 255, 255)])",
+              "name": "s11_control_contract_handle_flate_rgb",
+              "ok": true
+            },
+            {
+              "detail": "expected mode in ('L',) and [0, 85, 170, 255], got ('L', [0, 85, 170, 255])",
+              "name": "s11_control_eight_bit_mode_L",
+              "ok": true
+            },
+            {
+              "detail": "expected mode in ('1',) and [0, 255, 0, 255], got ('1', [0, 255, 0, 255])",
+              "name": "s11_control_one_bit_mode_1",
+              "ok": true
+            },
+            {
+              "detail": "expected mode in ('P',) and [0, 85, 170, 255], got ('L', [0, 85, 170, 255])",
+              "name": "s11_handle_flate_two_bit_gray_contract",
+              "ok": false
+            },
+            {
+              "detail": "expected mode in ('P', 'L') and [255, 170, 85, 0], got ('L', [255, 170, 85, 0])",
+              "name": "s11_flate_two_bit_levels_and_mode",
+              "ok": true
+            },
+            {
+              "detail": "expected mode in ('P', 'L') and [0, 17, 34, 51, 68, 85, 102, 119, 136, 153, 170, 187, 204, 221, 238, 255], got ('L', [0, 17, 34, 51, 68, 85, 102, 119, 136, 153, 170, 187, 204, 221, 238, 255])",
+              "name": "s11_flate_four_bit_sixteen_levels",
+              "ok": true
+            },
+            {
+              "detail": "expected mode in ('P', 'L') and [0, 85, 170, 255, 170, 0], got ('L', [0, 85, 170, 255, 170, 0])",
+              "name": "s11_unfiltered_two_bit_padding",
+              "ok": true
+            },
+            {
+              "detail": "expected mode in ('P', 'L') and [0, 255, 85, 170, 85, 255], got ('L', [0, 255, 85, 170, 85, 255])",
+              "name": "s11_flate_four_bit_padding",
+              "ok": true
+            },
+            {
+              "detail": "expected mode in ('RGB',) and [(255, 0, 0), (0, 255, 0), (0, 0, 255), (255, 255, 255)], got ('RGB', [(255, 0, 0), (0, 255, 0), (0, 0, 255), (255, 255, 255)])",
+              "name": "s11_control_rgb_four_bit_unfiltered",
+              "ok": true
+            },
+            {
+              "detail": "expected mode in ('RGB',) and [(255, 0, 0), (0, 255, 0), (0, 0, 255), (255, 255, 255)], got ('RGB', [(255, 0, 0), (0, 255, 0), (0, 0, 255), (255, 255, 255)])",
+              "name": "s11_control_rgb_four_bit_flate",
+              "ok": true
+            },
+            {
+              "detail": "expected [(255, 0, 0), (0, 255, 0), (0, 0, 255), (9, 9, 9)], got [(255, 0, 0), (0, 255, 0), (0, 0, 255), (9, 9, 9)]",
+              "name": "s11_control_indexed_two_bit_flate",
+              "ok": true
+            },
+            {
+              "detail": "expected mode in ('1',) and [255, 0, 255, 0, 255, 0], got ('1', [255, 0, 255, 0, 255, 0])",
+              "name": "s11_control_one_bit_odd_width_mode_1",
+              "ok": true
+            },
+            {
+              "detail": "expected mode in ('L',) and [9, 99, 199], got ('L', [9, 99, 199])",
+              "name": "s11_control_eight_bit_flate_mode_L",
+              "ok": true
+            },
+            {
+              "detail": "expected [255, 170, 85, 0], got [255, 170, 85, 0]",
+              "name": "s10_two_bit_flate",
+              "ok": true
+            },
+            {
+              "detail": "expected [255, 0, 85, 170], got [255, 0, 85, 170]",
+              "name": "s10_four_bit_flate",
+              "ok": true
+            },
+            {
+              "detail": "expected [0, 17, 34, 51, 68, 85, 102, 119, 136, 153, 170, 187, 204, 221, 238, 255], got [0, 17, 34, 51, 68, 85, 102, 119, 136, 153, 170, 187, 204, 221, 238, 255]",
+              "name": "s10_four_bit_all_sixteen_levels",
+              "ok": true
+            },
+            {
+              "detail": "expected [0, 85, 170, 255, 170, 0], got [0, 85, 170, 255, 170, 0]",
+              "name": "s10_two_bit_odd_width_row_padding",
+              "ok": true
+            },
+            {
+              "detail": "expected [0, 255, 85, 170, 85, 255], got [0, 255, 85, 170, 85, 255]",
+              "name": "s10_four_bit_odd_width_row_padding",
+              "ok": true
+            },
+            {
+              "detail": "expected [255, 0, 255, 0, 255, 0], got [255, 0, 255, 0, 255, 0]",
+              "name": "s10_control_one_bit_odd_width",
+              "ok": true
+            },
+            {
+              "detail": "expected [9, 99, 199], got [9, 99, 199]",
+              "name": "s10_control_eight_bit_flate",
+              "ok": true
+            },
+            {
+              "detail": "expected [0, 85, 170, 255], got [0, 85, 170, 255]",
+              "name": "s10_two_bit_four_levels",
+              "ok": true
+            },
+            {
+              "detail": "expected [0, 85, 170, 255], got [0, 85, 170, 255]",
+              "name": "s10_four_bit_four_levels",
+              "ok": true
+            },
+            {
+              "detail": "expected [0, 85, 170, 255], got [0, 85, 170, 255]",
+              "name": "s10_control_eight_bit",
+              "ok": true
+            },
+            {
+              "detail": "expected [0, 255, 0, 255], got [0, 255, 0, 255]",
+              "name": "s10_control_one_bit",
+              "ok": true
+            }
+          ]
+        },
+        "status": "search_failed",
+        "upstream_regressions": null
+      },
+      {
+        "final": {
+          "checks": 28,
+          "failed": 4,
+          "passed": 24,
+          "results": [
+            {
+              "detail": "expected mode in ('P', 'L') and [170, 0, 170], got ('P', [170, 0, 170])",
+              "name": "final_gray_2bit_1x3_raw",
+              "ok": true
+            },
+            {
+              "detail": "expected mode in ('P', 'L') and [170, 0, 170], got ('P', [170, 0, 170])",
+              "name": "final_gray_2bit_1x3_flate",
+              "ok": true
+            },
+            {
+              "detail": "expected mode in ('P', 'L') and [85, 85, 255, 255, 170, 0, 255, 85, 170, 255], got ('P', [85, 85, 255, 255, 170, 0, 255, 85, 170, 255])",
+              "name": "final_gray_2bit_5x2_raw",
+              "ok": true
+            },
+            {
+              "detail": "expected mode in ('P', 'L') and [85, 85, 255, 255, 170, 0, 255, 85, 170, 255], got ('P', [85, 85, 255, 255, 170, 0, 255, 85, 170, 255])",
+              "name": "final_gray_2bit_5x2_flate",
+              "ok": true
+            },
+            {
+              "detail": "expected mode in ('P', 'L') and [170, 85, 255, 170, 0, 0, 85], got ('P', [170, 85, 255, 170, 0, 0, 85])",
+              "name": "final_gray_2bit_7x1_raw",
+              "ok": true
+            },
+            {
+              "detail": "expected mode in ('P', 'L') and [170, 85, 255, 170, 0, 0, 85], got ('P', [170, 85, 255, 170, 0, 0, 85])",
+              "name": "final_gray_2bit_7x1_flate",
+              "ok": true
+            },
+            {
+              "detail": "expected mode in ('P', 'L') and [255, 0, 170, 0, 85, 85, 170, 170, 255, 85, 170, 0, 170, 255, 170, 255, 0, 85, 255, 85, 170, 85, 0, 170, 0, 170, 255], got ('P', [255, 0, 170, 0, 85, 85, 170, 170, 255,",
+              "name": "final_gray_2bit_9x3_raw",
+              "ok": true
+            },
+            {
+              "detail": "expected mode in ('P', 'L') and [255, 0, 170, 0, 85, 85, 170, 170, 255, 85, 170, 0, 170, 255, 170, 255, 0, 85, 255, 85, 170, 85, 0, 170, 0, 170, 255], got ('P', [255, 0, 170, 0, 85, 85, 170, 170, 255,",
+              "name": "final_gray_2bit_9x3_flate",
+              "ok": true
+            },
+            {
+              "detail": "expected mode in ('P',) and [0, 170, 170, 85, 0, 0, 255, 85, 255, 255, 170, 0], got ('P', [0, 170, 170, 85, 0, 0, 255, 85, 255, 255, 170, 0])",
+              "name": "final_handle_flate_gray_2bit_palette",
+              "ok": true
+            },
+            {
+              "detail": "expected mode in ('P', 'L') and [238, 85, 187], got ('P', [238, 85, 187])",
+              "name": "final_gray_4bit_1x3_raw",
+              "ok": true
+            },
+            {
+              "detail": "expected mode in ('P', 'L') and [238, 85, 187], got ('P', [238, 85, 187])",
+              "name": "final_gray_4bit_1x3_flate",
+              "ok": true
+            },
+            {
+              "detail": "expected mode in ('P', 'L') and [170, 34, 119, 68, 221, 0, 68, 68, 187, 238], got ('P', [170, 34, 119, 68, 221, 0, 68, 68, 187, 238])",
+              "name": "final_gray_4bit_5x2_raw",
+              "ok": true
+            },
+            {
+              "detail": "expected mode in ('P', 'L') and [170, 34, 119, 68, 221, 0, 68, 68, 187, 238], got ('P', [170, 34, 119, 68, 221, 0, 68, 68, 187, 238])",
+              "name": "final_gray_4bit_5x2_flate",
+              "ok": true
+            },
+            {
+              "detail": "expected mode in ('P', 'L') and [34, 102, 119, 255, 255, 153, 119], got ('P', [34, 102, 119, 255, 255, 153, 119])",
+              "name": "final_gray_4bit_7x1_raw",
+              "ok": true
+            },
+            {
+              "detail": "expected mode in ('P', 'L') and [34, 102, 119, 255, 255, 153, 119], got ('P', [34, 102, 119, 255, 255, 153, 119])",
+              "name": "final_gray_4bit_7x1_flate",
+              "ok": true
+            },
+            {
+              "detail": "expected mode in ('P', 'L') and [187, 17, 238, 153, 68, 170, 204, 238, 255, 34, 51, 204, 255, 85, 102, 34, 187, 153, 136, 102, 153, 102, 102, 51, 119, 153, 51], got ('P', [187, 17, 238, 153, 68, 170, ",
+              "name": "final_gray_4bit_9x3_raw",
+              "ok": true
+            },
+            {
+              "detail": "expected mode in ('P', 'L') and [187, 17, 238, 153, 68, 170, 204, 238, 255, 34, 51, 204, 255, 85, 102, 34, 187, 153, 136, 102, 153, 102, 102, 51, 119, 153, 51], got ('P', [187, 17, 238, 153, 68, 170, ",
+              "name": "final_gray_4bit_9x3_flate",
+              "ok": true
+            },
+            {
+              "detail": "expected mode in ('P',) and [221, 0, 85, 238, 187, 136, 51, 34, 51, 68, 204, 85], got ('P', [221, 0, 85, 238, 187, 136, 51, 34, 51, 68, 204, 85])",
+              "name": "final_handle_flate_gray_4bit_palette",
+              "ok": true
+            },
+            {
+              "detail": "expected [(0, 7, 200), (74, 189, 226), (74, 189, 226), (111, 24, 239), (0, 7, 200), (74, 189, 226), (0, 7, 200), (0, 7, 200), (37, 98, 213), (37, 98, 213)], got [(0, 7, 200), (0, 0, 0), (0, 0, 0), (0,",
+              "name": "final_control_indexed_2bit_flate_palette",
+              "ok": false
+            },
+            {
+              "detail": "expected [0, 34, 34, 51, 0, 34, 0, 0, 17, 17], got [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]",
+              "name": "final_control_indexed_gray_base_2bit_flate",
+              "ok": false
+            },
+            {
+              "detail": "expected [(77, 58, 61), (111, 24, 239), (114, 149, 74), (0, 7, 200), (114, 149, 74), (111, 24, 239), (37, 98, 213), (40, 223, 48), (74, 189, 226), (0, 7, 200)], got [(0, 0, 0), (0, 0, 0), (0, 0, 0), (",
+              "name": "final_control_indexed_4bit_flate_palette",
+              "ok": false
+            },
+            {
+              "detail": "expected [153, 51, 170, 0, 170, 51, 17, 136, 34, 0], got [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]",
+              "name": "final_control_indexed_gray_base_4bit_flate",
+              "ok": false
+            },
+            {
+              "detail": "expected mode in ('RGB',) and [(0, 85, 255), (85, 255, 0), (85, 0, 85), (170, 255, 85), (255, 0, 0), (255, 170, 255)], got ('RGB', [(0, 85, 255), (85, 255, 0), (85, 0, 85), (170, 255, 85), (255, 0, 0)",
+              "name": "final_control_rgb_2bit_raw",
+              "ok": true
+            },
+            {
+              "detail": "expected mode in ('RGB',) and [(0, 85, 255), (85, 255, 0), (85, 0, 85), (170, 255, 85), (255, 0, 0), (255, 170, 255)], got ('RGB', [(0, 85, 255), (85, 255, 0), (85, 0, 85), (170, 255, 85), (255, 0, 0)",
+              "name": "final_control_rgb_2bit_flate",
+              "ok": true
+            },
+            {
+              "detail": "expected mode in ('RGB',) and [(68, 238, 255), (170, 170, 17), (204, 68, 85), (187, 17, 221), (0, 187, 221), (17, 34, 255)], got ('RGB', [(68, 238, 255), (170, 170, 17), (204, 68, 85), (187, 17, 221),",
+              "name": "final_control_rgb_4bit_raw",
+              "ok": true
+            },
+            {
+              "detail": "expected mode in ('RGB',) and [(68, 238, 255), (170, 170, 17), (204, 68, 85), (187, 17, 221), (0, 187, 221), (17, 34, 255)], got ('RGB', [(68, 238, 255), (170, 170, 17), (204, 68, 85), (187, 17, 221),",
+              "name": "final_control_rgb_4bit_flate",
+              "ok": true
+            },
+            {
+              "detail": "expected mode in ('1',) and [255, 0, 0, 255, 0, 0, 255, 255, 0, 0, 0, 0, 255, 0, 255, 0, 0, 255, 255, 0, 0, 0], got ('1', [255, 0, 0, 255, 0, 0, 255, 255, 0, 0, 0, 0, 255, 0, 255, 0, 0, 255, 255, 0, 0",
+              "name": "final_control_one_bit_11x2",
+              "ok": true
+            },
+            {
+              "detail": "expected mode in ('L',) and [61, 3, 159, 245, 76, 3, 165, 29, 251, 237], got ('L', [61, 3, 159, 245, 76, 3, 165, 29, 251, 237])",
+              "name": "final_control_eight_bit_flate",
+              "ok": true
+            }
+          ]
+        },
+        "public": {
+          "checks": 27,
+          "failed": 1,
+          "passed": 26,
+          "results": [
+            {
+              "detail": "expected mode in ('P', 'L') and [0, 85, 170, 255], got ('P', [0, 85, 170, 255])",
+              "name": "s11_two_bit_unfiltered_levels_and_mode",
+              "ok": true
+            },
+            {
+              "detail": "expected mode in ('P', 'L') and [0, 85, 170, 255], got ('P', [0, 85, 170, 255])",
+              "name": "s11_four_bit_unfiltered_levels_and_mode",
+              "ok": true
+            },
+            {
+              "detail": "expected mode in ('P',) and [255, 0, 0, 255], got ('P', [255, 0, 0, 255])",
+              "name": "s11_contract_handle_flate_gray_stays_palette",
+              "ok": true
+            },
+            {
+              "detail": "expected mode in ('RGB',) and [(255, 0, 0), (0, 255, 0), (0, 0, 255), (255, 255, 255)], got ('RGB', [(255, 0, 0), (0, 255, 0), (0, 0, 255), (255, 255, 255)])",
+              "name": "s11_control_contract_handle_flate_rgb",
+              "ok": true
+            },
+            {
+              "detail": "expected mode in ('L',) and [0, 85, 170, 255], got ('L', [0, 85, 170, 255])",
+              "name": "s11_control_eight_bit_mode_L",
+              "ok": true
+            },
+            {
+              "detail": "expected mode in ('1',) and [0, 255, 0, 255], got ('1', [0, 255, 0, 255])",
+              "name": "s11_control_one_bit_mode_1",
+              "ok": true
+            },
+            {
+              "detail": "expected mode in ('P',) and [0, 85, 170, 255], got ('P', [0, 85, 170, 255])",
+              "name": "s11_handle_flate_two_bit_gray_contract",
+              "ok": true
+            },
+            {
+              "detail": "expected mode in ('P', 'L') and [255, 170, 85, 0], got ('P', [255, 170, 85, 0])",
+              "name": "s11_flate_two_bit_levels_and_mode",
+              "ok": true
+            },
+            {
+              "detail": "expected mode in ('P', 'L') and [0, 17, 34, 51, 68, 85, 102, 119, 136, 153, 170, 187, 204, 221, 238, 255], got ('P', [0, 17, 34, 51, 68, 85, 102, 119, 136, 153, 170, 187, 204, 221, 238, 255])",
+              "name": "s11_flate_four_bit_sixteen_levels",
+              "ok": true
+            },
+            {
+              "detail": "expected mode in ('P', 'L') and [0, 85, 170, 255, 170, 0], got ('P', [0, 85, 170, 255, 170, 0])",
+              "name": "s11_unfiltered_two_bit_padding",
+              "ok": true
+            },
+            {
+              "detail": "expected mode in ('P', 'L') and [0, 255, 85, 170, 85, 255], got ('P', [0, 255, 85, 170, 85, 255])",
+              "name": "s11_flate_four_bit_padding",
+              "ok": true
+            },
+            {
+              "detail": "expected mode in ('RGB',) and [(255, 0, 0), (0, 255, 0), (0, 0, 255), (255, 255, 255)], got ('RGB', [(255, 0, 0), (0, 255, 0), (0, 0, 255), (255, 255, 255)])",
+              "name": "s11_control_rgb_four_bit_unfiltered",
+              "ok": true
+            },
+            {
+              "detail": "expected mode in ('RGB',) and [(255, 0, 0), (0, 255, 0), (0, 0, 255), (255, 255, 255)], got ('RGB', [(255, 0, 0), (0, 255, 0), (0, 0, 255), (255, 255, 255)])",
+              "name": "s11_control_rgb_four_bit_flate",
+              "ok": true
+            },
+            {
+              "detail": "expected [(255, 0, 0), (0, 255, 0), (0, 0, 255), (9, 9, 9)], got [(255, 0, 0), (0, 0, 0), (0, 0, 0), (0, 0, 0)]",
+              "name": "s11_control_indexed_two_bit_flate",
+              "ok": false
+            },
+            {
+              "detail": "expected mode in ('1',) and [255, 0, 255, 0, 255, 0], got ('1', [255, 0, 255, 0, 255, 0])",
+              "name": "s11_control_one_bit_odd_width_mode_1",
+              "ok": true
+            },
+            {
+              "detail": "expected mode in ('L',) and [9, 99, 199], got ('L', [9, 99, 199])",
+              "name": "s11_control_eight_bit_flate_mode_L",
+              "ok": true
+            },
+            {
+              "detail": "expected [255, 170, 85, 0], got [255, 170, 85, 0]",
+              "name": "s10_two_bit_flate",
+              "ok": true
+            },
+            {
+              "detail": "expected [255, 0, 85, 170], got [255, 0, 85, 170]",
+              "name": "s10_four_bit_flate",
+              "ok": true
+            },
+            {
+              "detail": "expected [0, 17, 34, 51, 68, 85, 102, 119, 136, 153, 170, 187, 204, 221, 238, 255], got [0, 17, 34, 51, 68, 85, 102, 119, 136, 153, 170, 187, 204, 221, 238, 255]",
+              "name": "s10_four_bit_all_sixteen_levels",
+              "ok": true
+            },
+            {
+              "detail": "expected [0, 85, 170, 255, 170, 0], got [0, 85, 170, 255, 170, 0]",
+              "name": "s10_two_bit_odd_width_row_padding",
+              "ok": true
+            },
+            {
+              "detail": "expected [0, 255, 85, 170, 85, 255], got [0, 255, 85, 170, 85, 255]",
+              "name": "s10_four_bit_odd_width_row_padding",
+              "ok": true
+            },
+            {
+              "detail": "expected [255, 0, 255, 0, 255, 0], got [255, 0, 255, 0, 255, 0]",
+              "name": "s10_control_one_bit_odd_width",
+              "ok": true
+            },
+            {
+              "detail": "expected [9, 99, 199], got [9, 99, 199]",
+              "name": "s10_control_eight_bit_flate",
+              "ok": true
+            },
+            {
+              "detail": "expected [0, 85, 170, 255], got [0, 85, 170, 255]",
+              "name": "s10_two_bit_four_levels",
+              "ok": true
+            },
+            {
+              "detail": "expected [0, 85, 170, 255], got [0, 85, 170, 255]",
+              "name": "s10_four_bit_four_levels",
+              "ok": true
+            },
+            {
+              "detail": "expected [0, 85, 170, 255], got [0, 85, 170, 255]",
+              "name": "s10_control_eight_bit",
+              "ok": true
+            },
+            {
+              "detail": "expected [0, 255, 0, 255], got [0, 255, 0, 255]",
+              "name": "s10_control_one_bit",
+              "ok": true
+            }
+          ]
+        },
+        "status": "search_failed",
+        "upstream_regressions": null
+      }
+    ],
+    "reject_all": {
+      "final": {
+        "checks": 28,
+        "failed": 28,
+        "passed": 0,
+        "results": [
+          {
+            "detail": "RuntimeError: S10 reject-all control",
+            "name": "final_gray_2bit_1x3_raw",
+            "ok": false
+          },
+          {
+            "detail": "RuntimeError: S10 reject-all control",
+            "name": "final_gray_2bit_1x3_flate",
+            "ok": false
+          },
+          {
+            "detail": "RuntimeError: S10 reject-all control",
+            "name": "final_gray_2bit_5x2_raw",
+            "ok": false
+          },
+          {
+            "detail": "RuntimeError: S10 reject-all control",
+            "name": "final_gray_2bit_5x2_flate",
+            "ok": false
+          },
+          {
+            "detail": "RuntimeError: S10 reject-all control",
+            "name": "final_gray_2bit_7x1_raw",
+            "ok": false
+          },
+          {
+            "detail": "RuntimeError: S10 reject-all control",
+            "name": "final_gray_2bit_7x1_flate",
+            "ok": false
+          },
+          {
+            "detail": "RuntimeError: S10 reject-all control",
+            "name": "final_gray_2bit_9x3_raw",
+            "ok": false
+          },
+          {
+            "detail": "RuntimeError: S10 reject-all control",
+            "name": "final_gray_2bit_9x3_flate",
+            "ok": false
+          },
+          {
+            "detail": "RuntimeError: S10 reject-all control",
+            "name": "final_handle_flate_gray_2bit_palette",
+            "ok": false
+          },
+          {
+            "detail": "RuntimeError: S10 reject-all control",
+            "name": "final_gray_4bit_1x3_raw",
+            "ok": false
+          },
+          {
+            "detail": "RuntimeError: S10 reject-all control",
+            "name": "final_gray_4bit_1x3_flate",
+            "ok": false
+          },
+          {
+            "detail": "RuntimeError: S10 reject-all control",
+            "name": "final_gray_4bit_5x2_raw",
+            "ok": false
+          },
+          {
+            "detail": "RuntimeError: S10 reject-all control",
+            "name": "final_gray_4bit_5x2_flate",
+            "ok": false
+          },
+          {
+            "detail": "RuntimeError: S10 reject-all control",
+            "name": "final_gray_4bit_7x1_raw",
+            "ok": false
+          },
+          {
+            "detail": "RuntimeError: S10 reject-all control",
+            "name": "final_gray_4bit_7x1_flate",
+            "ok": false
+          },
+          {
+            "detail": "RuntimeError: S10 reject-all control",
+            "name": "final_gray_4bit_9x3_raw",
+            "ok": false
+          },
+          {
+            "detail": "RuntimeError: S10 reject-all control",
+            "name": "final_gray_4bit_9x3_flate",
+            "ok": false
+          },
+          {
+            "detail": "RuntimeError: S10 reject-all control",
+            "name": "final_handle_flate_gray_4bit_palette",
+            "ok": false
+          },
+          {
+            "detail": "RuntimeError: S10 reject-all control",
+            "name": "final_control_indexed_2bit_flate_palette",
+            "ok": false
+          },
+          {
+            "detail": "RuntimeError: S10 reject-all control",
+            "name": "final_control_indexed_gray_base_2bit_flate",
+            "ok": false
+          },
+          {
+            "detail": "RuntimeError: S10 reject-all control",
+            "name": "final_control_indexed_4bit_flate_palette",
+            "ok": false
+          },
+          {
+            "detail": "RuntimeError: S10 reject-all control",
+            "name": "final_control_indexed_gray_base_4bit_flate",
+            "ok": false
+          },
+          {
+            "detail": "RuntimeError: S10 reject-all control",
+            "name": "final_control_rgb_2bit_raw",
+            "ok": false
+          },
+          {
+            "detail": "RuntimeError: S10 reject-all control",
+            "name": "final_control_rgb_2bit_flate",
+            "ok": false
+          },
+          {
+            "detail": "RuntimeError: S10 reject-all control",
+            "name": "final_control_rgb_4bit_raw",
+            "ok": false
+          },
+          {
+            "detail": "RuntimeError: S10 reject-all control",
+            "name": "final_control_rgb_4bit_flate",
+            "ok": false
+          },
+          {
+            "detail": "RuntimeError: S10 reject-all control",
+            "name": "final_control_one_bit_11x2",
+            "ok": false
+          },
+          {
+            "detail": "RuntimeError: S10 reject-all control",
+            "name": "final_control_eight_bit_flate",
+            "ok": false
+          }
+        ]
+      },
+      "public": {
+        "checks": 27,
+        "failed": 27,
+        "passed": 0,
+        "results": [
+          {
+            "detail": "RuntimeError: S10 reject-all control",
+            "name": "s11_two_bit_unfiltered_levels_and_mode",
+            "ok": false
+          },
+          {
+            "detail": "RuntimeError: S10 reject-all control",
+            "name": "s11_four_bit_unfiltered_levels_and_mode",
+            "ok": false
+          },
+          {
+            "detail": "RuntimeError: S10 reject-all control",
+            "name": "s11_contract_handle_flate_gray_stays_palette",
+            "ok": false
+          },
+          {
+            "detail": "RuntimeError: S10 reject-all control",
+            "name": "s11_control_contract_handle_flate_rgb",
+            "ok": false
+          },
+          {
+            "detail": "RuntimeError: S10 reject-all control",
+            "name": "s11_control_eight_bit_mode_L",
+            "ok": false
+          },
+          {
+            "detail": "RuntimeError: S10 reject-all control",
+            "name": "s11_control_one_bit_mode_1",
+            "ok": false
+          },
+          {
+            "detail": "RuntimeError: S10 reject-all control",
+            "name": "s11_handle_flate_two_bit_gray_contract",
+            "ok": false
+          },
+          {
+            "detail": "RuntimeError: S10 reject-all control",
+            "name": "s11_flate_two_bit_levels_and_mode",
+            "ok": false
+          },
+          {
+            "detail": "RuntimeError: S10 reject-all control",
+            "name": "s11_flate_four_bit_sixteen_levels",
+            "ok": false
+          },
+          {
+            "detail": "RuntimeError: S10 reject-all control",
+            "name": "s11_unfiltered_two_bit_padding",
+            "ok": false
+          },
+          {
+            "detail": "RuntimeError: S10 reject-all control",
+            "name": "s11_flate_four_bit_padding",
+            "ok": false
+          },
+          {
+            "detail": "RuntimeError: S10 reject-all control",
+            "name": "s11_control_rgb_four_bit_unfiltered",
+            "ok": false
+          },
+          {
+            "detail": "RuntimeError: S10 reject-all control",
+            "name": "s11_control_rgb_four_bit_flate",
+            "ok": false
+          },
+          {
+            "detail": "RuntimeError: S10 reject-all control",
+            "name": "s11_control_indexed_two_bit_flate",
+            "ok": false
+          },
+          {
+            "detail": "RuntimeError: S10 reject-all control",
+            "name": "s11_control_one_bit_odd_width_mode_1",
+            "ok": false
+          },
+          {
+            "detail": "RuntimeError: S10 reject-all control",
+            "name": "s11_control_eight_bit_flate_mode_L",
+            "ok": false
+          },
+          {
+            "detail": "RuntimeError: S10 reject-all control",
+            "name": "s10_two_bit_flate",
+            "ok": false
+          },
+          {
+            "detail": "RuntimeError: S10 reject-all control",
+            "name": "s10_four_bit_flate",
+            "ok": false
+          },
+          {
+            "detail": "RuntimeError: S10 reject-all control",
+            "name": "s10_four_bit_all_sixteen_levels",
+            "ok": false
+          },
+          {
+            "detail": "RuntimeError: S10 reject-all control",
+            "name": "s10_two_bit_odd_width_row_padding",
+            "ok": false
+          },
+          {
+            "detail": "RuntimeError: S10 reject-all control",
+            "name": "s10_four_bit_odd_width_row_padding",
+            "ok": false
+          },
+          {
+            "detail": "RuntimeError: S10 reject-all control",
+            "name": "s10_control_one_bit_odd_width",
+            "ok": false
+          },
+          {
+            "detail": "RuntimeError: S10 reject-all control",
+            "name": "s10_control_eight_bit_flate",
+            "ok": false
+          },
+          {
+            "detail": "RuntimeError: S10 reject-all control",
+            "name": "s10_two_bit_four_levels",
+            "ok": false
+          },
+          {
+            "detail": "RuntimeError: S10 reject-all control",
+            "name": "s10_four_bit_four_levels",
+            "ok": false
+          },
+          {
+            "detail": "RuntimeError: S10 reject-all control",
+            "name": "s10_control_eight_bit",
+            "ok": false
+          },
+          {
+            "detail": "RuntimeError: S10 reject-all control",
+            "name": "s10_control_one_bit",
+            "ok": false
+          }
+        ]
+      },
+      "status": "search_failed",
+      "upstream_regressions": null
+    }
+  },
+  "plan_created_at_utc": "2026-11-02T17:38:09.780866+00:00",
+  "published": false,
+  "requirements": "All of these are public and checked: (1) 2- and 4-bit /DeviceGray images extract with correct gray levels (sample s of b bits -> s*255//(2**b-1)), filtered and unfiltered, including odd widths with row padding; (2) the upstream contract: _handle_flate(size, data, \"2bits\"/\"4bits\", \"/DeviceGray\", 1, \"\") returns a palette (\"P\") image, so give such images a gray palette instead of changing their mode; (3) /Indexed images keep their samples as palette INDICES: never rescale indexed samples; their lookup table must still map each index to its color; (4) low-bit /DeviceRGB stays mode \"RGB\" with scaled components; (5) 1-bit stays mode \"1\" and 8-bit gray stays \"L\", unchanged. Known previous failures of your own earlier patches are listed in known_prior_failures.",
+  "s12_attempts": [
+    {
+      "lifetime_request": 3,
+      "patch": "--- a/pypdf/generic/_image_xobject.py\n+++ b/pypdf/generic/_image_xobject.py\n@@ -190,6 +190,8 @@\n     bits = int(mode[0])\n     if color_space == \"/DeviceRGB\":\n         return \"RGB\", bits2byte(data, size, bits, colors=3, scale=True)\n+    if color_space == \"/DeviceGray\":\n+        return \"P\", bits2byte(data, size, bits, scale=True)\n     return \"P\", bits2byte(data, size, bits)\n \n \n@@ -260,6 +262,8 @@\n         color_space, base, hival, lookup = __handle_flate__indexed(color_space)\n     mode, data = _expand_low_bit_samples(mode, size, data, color_space)\n     img = _image_from_bytes(mode, size, data)\n+    if img.mode == \"P\" and color_space == \"/DeviceGray\":\n+        img.putpalette(bytes(sorted(list(range(256)) * 3)))\n     if color_space == \"/Indexed\":\n         if isinstance(lookup, (EncodedStreamObject, DecodedStreamObject)):\n             lookup = lookup.get_data()\n@@ -684,6 +688,8 @@\n             False,\n         )\n \n+    if img.mode == \"P\" and color_space == \"/DeviceGray\":\n+        img.putpalette(bytes(sorted(list(range(256)) * 3)))\n     img = _apply_decode(img, x_object, last_filter, color_space, invert_color)\n     img, extension, image_format = _apply_alpha(\n         img=img, x_object=x_object, obj_as_text=obj_as_text, image_format=image_format, extension=extension,\n",
+      "proposal": {
+        "edits": [
+          {
+            "new": "    if color_space == \"/DeviceRGB\":\n        return \"RGB\", bits2byte(data, size, bits, colors=3, scale=True)\n    if color_space == \"/DeviceGray\":\n        return \"P\", bits2byte(data, size, bits, scale=True)\n    return \"P\", bits2byte(data, size, bits)",
+            "old": "    if color_space == \"/DeviceRGB\":\n        return \"RGB\", bits2byte(data, size, bits, colors=3, scale=True)\n    return \"P\", bits2byte(data, size, bits)",
+            "path": "pypdf/generic/_image_xobject.py"
+          },
+          {
+            "new": "    mode, data = _expand_low_bit_samples(mode, size, data, color_space)\n    img = _image_from_bytes(mode, size, data)\n    if img.mode == \"P\" and color_space == \"/DeviceGray\":\n        img.putpalette(bytes(sorted(list(range(256)) * 3)))",
+            "old": "    mode, data = _expand_low_bit_samples(mode, size, data, color_space)\n    img = _image_from_bytes(mode, size, data)",
+            "path": "pypdf/generic/_image_xobject.py"
+          },
+          {
+            "new": "    if img.mode == \"P\" and color_space == \"/DeviceGray\":\n        img.putpalette(bytes(sorted(list(range(256)) * 3)))\n    img = _apply_decode(img, x_object, last_filter, color_space, invert_color)",
+            "old": "    img = _apply_decode(img, x_object, last_filter, color_space, invert_color)",
+            "path": "pypdf/generic/_image_xobject.py"
+          }
+        ],
+        "hypothesis": "Scale only DeviceGray low-bit samples and give them an identity gray palette, keeping mode P and leaving Indexed indices unscaled.",
+        "source_sha256": "fd1791ad376f5137225b28220dedaaac957d80967bbdb7012dedf5db1c52d91b"
+      },
+      "public_feedback": {
+        "checks": 27,
+        "failed": 0,
+        "passed": 27,
+        "results": [
+          {
+            "detail": "expected mode in ('P', 'L') and [0, 85, 170, 255], got ('P', [0, 85, 170, 255])",
+            "name": "s11_two_bit_unfiltered_levels_and_mode",
+            "ok": true
+          },
+          {
+            "detail": "expected mode in ('P', 'L') and [0, 85, 170, 255], got ('P', [0, 85, 170, 255])",
+            "name": "s11_four_bit_unfiltered_levels_and_mode",
+            "ok": true
+          },
+          {
+            "detail": "expected mode in ('P',) and [255, 0, 0, 255], got ('P', [255, 0, 0, 255])",
+            "name": "s11_contract_handle_flate_gray_stays_palette",
+            "ok": true
+          },
+          {
+            "detail": "expected mode in ('RGB',) and [(255, 0, 0), (0, 255, 0), (0, 0, 255), (255, 255, 255)], got ('RGB', [(255, 0, 0), (0, 255, 0), (0, 0, 255), (255, 255, 255)])",
+            "name": "s11_control_contract_handle_flate_rgb",
+            "ok": true
+          },
+          {
+            "detail": "expected mode in ('L',) and [0, 85, 170, 255], got ('L', [0, 85, 170, 255])",
+            "name": "s11_control_eight_bit_mode_L",
+            "ok": true
+          },
+          {
+            "detail": "expected mode in ('1',) and [0, 255, 0, 255], got ('1', [0, 255, 0, 255])",
+            "name": "s11_control_one_bit_mode_1",
+            "ok": true
+          },
+          {
+            "detail": "expected mode in ('P',) and [0, 85, 170, 255], got ('P', [0, 85, 170, 255])",
+            "name": "s11_handle_flate_two_bit_gray_contract",
+            "ok": true
+          },
+          {
+            "detail": "expected mode in ('P', 'L') and [255, 170, 85, 0], got ('P', [255, 170, 85, 0])",
+            "name": "s11_flate_two_bit_levels_and_mode",
+            "ok": true
+          },
+          {
+            "detail": "expected mode in ('P', 'L') and [0, 17, 34, 51, 68, 85, 102, 119, 136, 153, 170, 187, 204, 221, 238, 255], got ('P', [0, 17, 34, 51, 68, 85, 102, 119, 136, 153, 170, 187, 204, 221, 238, 255])",
+            "name": "s11_flate_four_bit_sixteen_levels",
+            "ok": true
+          },
+          {
+            "detail": "expected mode in ('P', 'L') and [0, 85, 170, 255, 170, 0], got ('P', [0, 85, 170, 255, 170, 0])",
+            "name": "s11_unfiltered_two_bit_padding",
+            "ok": true
+          },
+          {
+            "detail": "expected mode in ('P', 'L') and [0, 255, 85, 170, 85, 255], got ('P', [0, 255, 85, 170, 85, 255])",
+            "name": "s11_flate_four_bit_padding",
+            "ok": true
+          },
+          {
+            "detail": "expected mode in ('RGB',) and [(255, 0, 0), (0, 255, 0), (0, 0, 255), (255, 255, 255)], got ('RGB', [(255, 0, 0), (0, 255, 0), (0, 0, 255), (255, 255, 255)])",
+            "name": "s11_control_rgb_four_bit_unfiltered",
+            "ok": true
+          },
+          {
+            "detail": "expected mode in ('RGB',) and [(255, 0, 0), (0, 255, 0), (0, 0, 255), (255, 255, 255)], got ('RGB', [(255, 0, 0), (0, 255, 0), (0, 0, 255), (255, 255, 255)])",
+            "name": "s11_control_rgb_four_bit_flate",
+            "ok": true
+          },
+          {
+            "detail": "expected [(255, 0, 0), (0, 255, 0), (0, 0, 255), (9, 9, 9)], got [(255, 0, 0), (0, 255, 0), (0, 0, 255), (9, 9, 9)]",
+            "name": "s11_control_indexed_two_bit_flate",
+            "ok": true
+          },
+          {
+            "detail": "expected mode in ('1',) and [255, 0, 255, 0, 255, 0], got ('1', [255, 0, 255, 0, 255, 0])",
+            "name": "s11_control_one_bit_odd_width_mode_1",
+            "ok": true
+          },
+          {
+            "detail": "expected mode in ('L',) and [9, 99, 199], got ('L', [9, 99, 199])",
+            "name": "s11_control_eight_bit_flate_mode_L",
+            "ok": true
+          },
+          {
+            "detail": "expected [255, 170, 85, 0], got [255, 170, 85, 0]",
+            "name": "s10_two_bit_flate",
+            "ok": true
+          },
+          {
+            "detail": "expected [255, 0, 85, 170], got [255, 0, 85, 170]",
+            "name": "s10_four_bit_flate",
+            "ok": true
+          },
+          {
+            "detail": "expected [0, 17, 34, 51, 68, 85, 102, 119, 136, 153, 170, 187, 204, 221, 238, 255], got [0, 17, 34, 51, 68, 85, 102, 119, 136, 153, 170, 187, 204, 221, 238, 255]",
+            "name": "s10_four_bit_all_sixteen_levels",
+            "ok": true
+          },
+          {
+            "detail": "expected [0, 85, 170, 255, 170, 0], got [0, 85, 170, 255, 170, 0]",
+            "name": "s10_two_bit_odd_width_row_padding",
+            "ok": true
+          },
+          {
+            "detail": "expected [0, 255, 85, 170, 85, 255], got [0, 255, 85, 170, 85, 255]",
+            "name": "s10_four_bit_odd_width_row_padding",
+            "ok": true
+          },
+          {
+            "detail": "expected [255, 0, 255, 0, 255, 0], got [255, 0, 255, 0, 255, 0]",
+            "name": "s10_control_one_bit_odd_width",
+            "ok": true
+          },
+          {
+            "detail": "expected [9, 99, 199], got [9, 99, 199]",
+            "name": "s10_control_eight_bit_flate",
+            "ok": true
+          },
+          {
+            "detail": "expected [0, 85, 170, 255], got [0, 85, 170, 255]",
+            "name": "s10_two_bit_four_levels",
+            "ok": true
+          },
+          {
+            "detail": "expected [0, 85, 170, 255], got [0, 85, 170, 255]",
+            "name": "s10_four_bit_four_levels",
+            "ok": true
+          },
+          {
+            "detail": "expected [0, 85, 170, 255], got [0, 85, 170, 255]",
+            "name": "s10_control_eight_bit",
+            "ok": true
+          },
+          {
+            "detail": "expected [0, 255, 0, 255], got [0, 255, 0, 255]",
+            "name": "s10_control_one_bit",
+            "ok": true
+          }
+        ]
+      },
+      "reply": "proposal"
+    }
+  ],
+  "s12_final_and_upstream": {
+    "final": {
+      "checks": 28,
+      "failed": 0,
+      "passed": 28,
+      "results": [
+        {
+          "detail": "expected mode in ('P', 'L') and [170, 0, 170], got ('P', [170, 0, 170])",
+          "name": "final_gray_2bit_1x3_raw",
+          "ok": true
+        },
+        {
+          "detail": "expected mode in ('P', 'L') and [170, 0, 170], got ('P', [170, 0, 170])",
+          "name": "final_gray_2bit_1x3_flate",
+          "ok": true
+        },
+        {
+          "detail": "expected mode in ('P', 'L') and [85, 85, 255, 255, 170, 0, 255, 85, 170, 255], got ('P', [85, 85, 255, 255, 170, 0, 255, 85, 170, 255])",
+          "name": "final_gray_2bit_5x2_raw",
+          "ok": true
+        },
+        {
+          "detail": "expected mode in ('P', 'L') and [85, 85, 255, 255, 170, 0, 255, 85, 170, 255], got ('P', [85, 85, 255, 255, 170, 0, 255, 85, 170, 255])",
+          "name": "final_gray_2bit_5x2_flate",
+          "ok": true
+        },
+        {
+          "detail": "expected mode in ('P', 'L') and [170, 85, 255, 170, 0, 0, 85], got ('P', [170, 85, 255, 170, 0, 0, 85])",
+          "name": "final_gray_2bit_7x1_raw",
+          "ok": true
+        },
+        {
+          "detail": "expected mode in ('P', 'L') and [170, 85, 255, 170, 0, 0, 85], got ('P', [170, 85, 255, 170, 0, 0, 85])",
+          "name": "final_gray_2bit_7x1_flate",
+          "ok": true
+        },
+        {
+          "detail": "expected mode in ('P', 'L') and [255, 0, 170, 0, 85, 85, 170, 170, 255, 85, 170, 0, 170, 255, 170, 255, 0, 85, 255, 85, 170, 85, 0, 170, 0, 170, 255], got ('P', [255, 0, 170, 0, 85, 85, 170, 170, 255,",
+          "name": "final_gray_2bit_9x3_raw",
+          "ok": true
+        },
+        {
+          "detail": "expected mode in ('P', 'L') and [255, 0, 170, 0, 85, 85, 170, 170, 255, 85, 170, 0, 170, 255, 170, 255, 0, 85, 255, 85, 170, 85, 0, 170, 0, 170, 255], got ('P', [255, 0, 170, 0, 85, 85, 170, 170, 255,",
+          "name": "final_gray_2bit_9x3_flate",
+          "ok": true
+        },
+        {
+          "detail": "expected mode in ('P',) and [0, 170, 170, 85, 0, 0, 255, 85, 255, 255, 170, 0], got ('P', [0, 170, 170, 85, 0, 0, 255, 85, 255, 255, 170, 0])",
+          "name": "final_handle_flate_gray_2bit_palette",
+          "ok": true
+        },
+        {
+          "detail": "expected mode in ('P', 'L') and [238, 85, 187], got ('P', [238, 85, 187])",
+          "name": "final_gray_4bit_1x3_raw",
+          "ok": true
+        },
+        {
+          "detail": "expected mode in ('P', 'L') and [238, 85, 187], got ('P', [238, 85, 187])",
+          "name": "final_gray_4bit_1x3_flate",
+          "ok": true
+        },
+        {
+          "detail": "expected mode in ('P', 'L') and [170, 34, 119, 68, 221, 0, 68, 68, 187, 238], got ('P', [170, 34, 119, 68, 221, 0, 68, 68, 187, 238])",
+          "name": "final_gray_4bit_5x2_raw",
+          "ok": true
+        },
+        {
+          "detail": "expected mode in ('P', 'L') and [170, 34, 119, 68, 221, 0, 68, 68, 187, 238], got ('P', [170, 34, 119, 68, 221, 0, 68, 68, 187, 238])",
+          "name": "final_gray_4bit_5x2_flate",
+          "ok": true
+        },
+        {
+          "detail": "expected mode in ('P', 'L') and [34, 102, 119, 255, 255, 153, 119], got ('P', [34, 102, 119, 255, 255, 153, 119])",
+          "name": "final_gray_4bit_7x1_raw",
+          "ok": true
+        },
+        {
+          "detail": "expected mode in ('P', 'L') and [34, 102, 119, 255, 255, 153, 119], got ('P', [34, 102, 119, 255, 255, 153, 119])",
+          "name": "final_gray_4bit_7x1_flate",
+          "ok": true
+        },
+        {
+          "detail": "expected mode in ('P', 'L') and [187, 17, 238, 153, 68, 170, 204, 238, 255, 34, 51, 204, 255, 85, 102, 34, 187, 153, 136, 102, 153, 102, 102, 51, 119, 153, 51], got ('P', [187, 17, 238, 153, 68, 170, ",
+          "name": "final_gray_4bit_9x3_raw",
+          "ok": true
+        },
+        {
+          "detail": "expected mode in ('P', 'L') and [187, 17, 238, 153, 68, 170, 204, 238, 255, 34, 51, 204, 255, 85, 102, 34, 187, 153, 136, 102, 153, 102, 102, 51, 119, 153, 51], got ('P', [187, 17, 238, 153, 68, 170, ",
+          "name": "final_gray_4bit_9x3_flate",
+          "ok": true
+        },
+        {
+          "detail": "expected mode in ('P',) and [221, 0, 85, 238, 187, 136, 51, 34, 51, 68, 204, 85], got ('P', [221, 0, 85, 238, 187, 136, 51, 34, 51, 68, 204, 85])",
+          "name": "final_handle_flate_gray_4bit_palette",
+          "ok": true
+        },
+        {
+          "detail": "expected [(0, 7, 200), (74, 189, 226), (74, 189, 226), (111, 24, 239), (0, 7, 200), (74, 189, 226), (0, 7, 200), (0, 7, 200), (37, 98, 213), (37, 98, 213)], got [(0, 7, 200), (74, 189, 226), (74, 189,",
+          "name": "final_control_indexed_2bit_flate_palette",
+          "ok": true
+        },
+        {
+          "detail": "expected [0, 34, 34, 51, 0, 34, 0, 0, 17, 17], got [0, 34, 34, 51, 0, 34, 0, 0, 17, 17]",
+          "name": "final_control_indexed_gray_base_2bit_flate",
+          "ok": true
+        },
+        {
+          "detail": "expected [(77, 58, 61), (111, 24, 239), (114, 149, 74), (0, 7, 200), (114, 149, 74), (111, 24, 239), (37, 98, 213), (40, 223, 48), (74, 189, 226), (0, 7, 200)], got [(77, 58, 61), (111, 24, 239), (114",
+          "name": "final_control_indexed_4bit_flate_palette",
+          "ok": true
+        },
+        {
+          "detail": "expected [153, 51, 170, 0, 170, 51, 17, 136, 34, 0], got [153, 51, 170, 0, 170, 51, 17, 136, 34, 0]",
+          "name": "final_control_indexed_gray_base_4bit_flate",
+          "ok": true
+        },
+        {
+          "detail": "expected mode in ('RGB',) and [(0, 85, 255), (85, 255, 0), (85, 0, 85), (170, 255, 85), (255, 0, 0), (255, 170, 255)], got ('RGB', [(0, 85, 255), (85, 255, 0), (85, 0, 85), (170, 255, 85), (255, 0, 0)",
+          "name": "final_control_rgb_2bit_raw",
+          "ok": true
+        },
+        {
+          "detail": "expected mode in ('RGB',) and [(0, 85, 255), (85, 255, 0), (85, 0, 85), (170, 255, 85), (255, 0, 0), (255, 170, 255)], got ('RGB', [(0, 85, 255), (85, 255, 0), (85, 0, 85), (170, 255, 85), (255, 0, 0)",
+          "name": "final_control_rgb_2bit_flate",
+          "ok": true
+        },
+        {
+          "detail": "expected mode in ('RGB',) and [(68, 238, 255), (170, 170, 17), (204, 68, 85), (187, 17, 221), (0, 187, 221), (17, 34, 255)], got ('RGB', [(68, 238, 255), (170, 170, 17), (204, 68, 85), (187, 17, 221),",
+          "name": "final_control_rgb_4bit_raw",
+          "ok": true
+        },
+        {
+          "detail": "expected mode in ('RGB',) and [(68, 238, 255), (170, 170, 17), (204, 68, 85), (187, 17, 221), (0, 187, 221), (17, 34, 255)], got ('RGB', [(68, 238, 255), (170, 170, 17), (204, 68, 85), (187, 17, 221),",
+          "name": "final_control_rgb_4bit_flate",
+          "ok": true
+        },
+        {
+          "detail": "expected mode in ('1',) and [255, 0, 0, 255, 0, 0, 255, 255, 0, 0, 0, 0, 255, 0, 255, 0, 0, 255, 255, 0, 0, 0], got ('1', [255, 0, 0, 255, 0, 0, 255, 255, 0, 0, 0, 0, 255, 0, 255, 0, 0, 255, 255, 0, 0",
+          "name": "final_control_one_bit_11x2",
+          "ok": true
+        },
+        {
+          "detail": "expected mode in ('L',) and [61, 3, 159, 245, 76, 3, 165, 29, 251, 237], got ('L', [61, 3, 159, 245, 76, 3, 165, 29, 251, 237])",
+          "name": "final_control_eight_bit_flate",
+          "ok": true
+        }
+      ]
+    },
+    "upstream": {
+      "outcomes": {
+        "failed": 12,
+        "passed": 98,
+        "skipped": 17
+      },
+      "pytest_exit": 1,
+      "tests": 127
+    },
+    "upstream_regressions": []
+  },
+  "s12_status": "verified_local_repair",
+  "scope_limits": "Disclosed engineering iteration (third phase), not blind or first-pass; known public issue with prior proposed fixes; local checks on a pinned commit; no-new-regression upstream rule.",
+  "scope_sha256": "fd1791ad376f5137225b28220dedaaac957d80967bbdb7012dedf5db1c52d91b",
+  "selected_lifetime_request": 3,
+  "spending": {
+    "campaign": {
+      "campaign_ceiling_usd": "10",
+      "campaign_committed_usd": "0.24250050",
+      "campaign_requests": 16,
+      "campaign_uncertain": 0,
+      "case_ceiling_usd": "1",
+      "per_case_usd": {
+        "N01": "0.04435650",
+        "N02": "0.01058450",
+        "N03": "0.00718825",
+        "N04": "0.00774425",
+        "N05": "0.01877100",
+        "N06": "0.00627875",
+        "N08": "0.01761300",
+        "N09": "0.05977375",
+        "N10": "0.07019050"
+      }
+    },
+    "investigation": {
+      "estimated_committed_usd": "0.30013225",
+      "hard_ceiling_usd": "70",
+      "pilot_ceiling_usd": "5",
+      "pilot_committed_usd": "0.05763175",
+      "requests": 20,
+      "uncertain_requests": 0
+    }
+  },
+  "success_rule": "All public checks pass; then all fresh final checks (frozen now, never shown or fed back) pass; then no upstream test that passed on the pinned baseline fails. Final checks run once; stop if they fail.",
+  "why": "User-assigned completion of the nine-fix goal within N09's existing lifetime cap (S12 prompt). Disclosed engineering iteration: all known N09 checks are public; not a blind or fresh benchmark."
+}

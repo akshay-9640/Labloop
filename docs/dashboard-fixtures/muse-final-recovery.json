@@ -1,0 +1,1637 @@
+{
+  "schema": "labloop.dashboard/1",
+  "exported_at": "2026-11-01T02:15:17.491400+00:00",
+  "campaign": {
+    "name": "search",
+    "created_at": "2026-11-01T02:12:57.364748+00:00",
+    "benchmark": "summit.snar",
+    "benchmark_kind": "simulated",
+    "planner": "auto",
+    "scenario": "recovery",
+    "status": "budget_exhausted",
+    "attempts": 12,
+    "experiment_budget": 12,
+    "config": {
+      "seed": 56000,
+      "experiment_budget": 12,
+      "target": 6000.0,
+      "max_waste": 0.42,
+      "planner": "auto",
+      "scenario": "recovery",
+      "stop_on_target": false,
+      "benchmark": "snar",
+      "noise_level_percent": 2.0,
+      "max_e_factor": 20,
+      "model_budget_usd": 1.5,
+      "max_model_calls": 24,
+      "max_output_tokens": 4096,
+      "max_prompt_bytes": 24000,
+      "transient_retry_limit": 2
+    },
+    "domain": {
+      "schema": "labloop.domain/0.1",
+      "benchmark": {
+        "id": "summit.snar",
+        "kind": "simulated",
+        "implementation": "labloop.science.snar (LabLoop port; Summit is not installed or called)",
+        "adapter_version": "0.1.0",
+        "upstream_project": "summit",
+        "upstream_file": "summit/benchmarks/snar.py",
+        "source_commit": "1de682d05e97adcfb96cd8376e876cef2d6160d3",
+        "license": "MIT",
+        "notice": "labloop/science/snar.py docstring",
+        "citations": [
+          "10.1039/C6RE00109B",
+          "10.1002/cmtd.202000051"
+        ]
+      },
+      "controls": [
+        {
+          "name": "tau",
+          "unit": "min",
+          "lower": 0.5,
+          "upper": 2.0,
+          "description": "residence time"
+        },
+        {
+          "name": "equiv_pldn",
+          "unit": "mol/mol",
+          "lower": 1.0,
+          "upper": 5.0,
+          "description": "pyrrolidine equivalents relative to DFNB"
+        },
+        {
+          "name": "conc_dfnb",
+          "unit": "mol/L",
+          "lower": 0.1,
+          "upper": 0.5,
+          "description": "DFNB concentration at reactor inlet"
+        },
+        {
+          "name": "temperature",
+          "unit": "degC",
+          "lower": 30.0,
+          "upper": 120.0,
+          "description": "reactor temperature"
+        }
+      ],
+      "objectives": [
+        {
+          "name": "sty",
+          "unit": "kg m^-3 h^-1",
+          "direction": "maximize",
+          "sentinel": 1e-06
+        },
+        {
+          "name": "e_factor",
+          "unit": "kg/kg",
+          "direction": "minimize",
+          "sentinel": 1000.0
+        }
+      ],
+      "primary_objective": "sty",
+      "constraints": [
+        {
+          "name": "e_factor",
+          "op": "<=",
+          "value": 20.0,
+          "unit": "kg/kg",
+          "source": "scenario (illustrative demo limit, not a customer requirement)"
+        }
+      ],
+      "noise": {
+        "model": "multiplicative_gaussian_on_outlet_concentrations",
+        "level_percent": 2.0,
+        "seeded_by": "labloop: seed * 1000003 + attempt, private random.Random"
+      }
+    },
+    "current_constraints": [
+      {
+        "name": "e_factor",
+        "op": "<=",
+        "value": 20.0,
+        "unit": "kg/kg",
+        "source": "scenario (illustrative demo limit, not a customer requirement)"
+      },
+      {
+        "name": "temperature",
+        "op": "<=",
+        "value": 90.0,
+        "unit": "degC",
+        "source": "scenario (injected: heater limited to 90 degC)"
+      }
+    ],
+    "model_provider": {
+      "name": "auto",
+      "model": "automatic Muse pool; actual models recorded per decision",
+      "endpoint": "local://provider-pool",
+      "adapter_version": "0.1.1"
+    }
+  },
+  "summary": {
+    "measurements": 11,
+    "failures": 1,
+    "rejections": 0,
+    "objective": {
+      "name": "sty",
+      "unit": "kg m^-3 h^-1",
+      "direction": "maximize",
+      "sentinel": 1e-06
+    },
+    "target": 6000.0,
+    "best_feasible_attempt": 9,
+    "best_feasible_value": 11429.214710172599
+  },
+  "evidence": {
+    "kind": "simulated",
+    "label": "Mechanistic SnAr simulation; no physical measurements",
+    "physical_measurements": false,
+    "limitations": [
+      "Selected observations are not proof of an optimum or a physical result.",
+      "Two target-reaching readings are a smoke-test rule, not statistical confirmation.",
+      "This export establishes no LLM advantage over numerical baselines.",
+      "Model costs are estimates, not invoices or provider-enforced account limits.",
+      "Solver agreement is checked at 38 points, not proven across the domain.",
+      "Upstream mid-run concentration clamping is not copied; its isolated effect is unmeasured.",
+      "The compass-search baseline compares single readings and can chase noise."
+    ]
+  },
+  "model_usage": {
+    "request_attempts": 12,
+    "estimated_committed_usd": "0.07914400",
+    "uncertain_requests": 0,
+    "reported_prompt_tokens": 33538,
+    "reported_completion_tokens": 8758,
+    "cost_kind": "Public-rate estimate; unknown outcomes retain their full reservation.",
+    "by_provider": {
+      "fireworks": {
+        "request_attempts": 12,
+        "estimated_committed_usd": "0.07914400",
+        "uncertain_requests": 0
+      }
+    },
+    "pricing_source": "Per-provider model records in by_provider",
+    "pricing_checked": "2026-10-28",
+    "is_invoice": false
+  },
+  "observations": [
+    {
+      "attempt": 1,
+      "point": {
+        "tau": 0.5,
+        "equiv_pldn": 2.0,
+        "conc_dfnb": 0.5,
+        "temperature": 100.0
+      },
+      "result": {
+        "sty": 10308.279935708459,
+        "e_factor": 9.818287355700589
+      },
+      "result_kind": "simulated",
+      "flags": [],
+      "provenance": {
+        "upstream_project": "summit",
+        "source_commit": "1de682d05e97adcfb96cd8376e876cef2d6160d3",
+        "adapter_version": "0.1.0",
+        "solver": "labloop-dopri5-stdlib rtol=1e-9 atol=1e-13",
+        "noise_level_percent": 2.0,
+        "noise_seed": 1323792529365675,
+        "evaluation_noise_stream": "search",
+        "evaluation_stream_seed": 1323788558,
+        "evaluation_base_seed": 56000
+      },
+      "regime": [
+        {
+          "name": "e_factor",
+          "op": "<=",
+          "value": 20.0,
+          "unit": "kg/kg",
+          "source": "scenario (illustrative demo limit, not a customer requirement)"
+        }
+      ],
+      "planner_kind": "model-proposed",
+      "feasible_at_measurement": true,
+      "feasible_now": false
+    },
+    {
+      "attempt": 2,
+      "point": {
+        "tau": 0.5,
+        "equiv_pldn": 3.0,
+        "conc_dfnb": 0.5,
+        "temperature": 120.0
+      },
+      "result": {
+        "sty": 6780.0753555315505,
+        "e_factor": 16.020597587205813
+      },
+      "result_kind": "simulated",
+      "flags": [],
+      "provenance": {
+        "upstream_project": "summit",
+        "source_commit": "1de682d05e97adcfb96cd8376e876cef2d6160d3",
+        "adapter_version": "0.1.0",
+        "solver": "labloop-dopri5-stdlib rtol=1e-9 atol=1e-13",
+        "noise_level_percent": 2.0,
+        "noise_seed": 1323792529365676,
+        "evaluation_noise_stream": "search",
+        "evaluation_stream_seed": 1323788558,
+        "evaluation_base_seed": 56000
+      },
+      "regime": [
+        {
+          "name": "e_factor",
+          "op": "<=",
+          "value": 20.0,
+          "unit": "kg/kg",
+          "source": "scenario (illustrative demo limit, not a customer requirement)"
+        }
+      ],
+      "planner_kind": "model-proposed",
+      "feasible_at_measurement": true,
+      "feasible_now": false
+    },
+    {
+      "attempt": 4,
+      "point": {
+        "tau": 0.5,
+        "equiv_pldn": 1.5,
+        "conc_dfnb": 0.5,
+        "temperature": 100.0
+      },
+      "result": {
+        "sty": 11109.007274475312,
+        "e_factor": 8.848462427205805
+      },
+      "result_kind": "simulated",
+      "flags": [],
+      "provenance": {
+        "upstream_project": "summit",
+        "source_commit": "1de682d05e97adcfb96cd8376e876cef2d6160d3",
+        "adapter_version": "0.1.0",
+        "solver": "labloop-dopri5-stdlib rtol=1e-9 atol=1e-13",
+        "noise_level_percent": 2.0,
+        "noise_seed": 1323792529365678,
+        "evaluation_noise_stream": "search",
+        "evaluation_stream_seed": 1323788558,
+        "evaluation_base_seed": 56000
+      },
+      "regime": [
+        {
+          "name": "e_factor",
+          "op": "<=",
+          "value": 20.0,
+          "unit": "kg/kg",
+          "source": "scenario (illustrative demo limit, not a customer requirement)"
+        }
+      ],
+      "planner_kind": "model-proposed",
+      "feasible_at_measurement": true,
+      "feasible_now": false
+    },
+    {
+      "attempt": 5,
+      "point": {
+        "tau": 0.5,
+        "equiv_pldn": 1.2,
+        "conc_dfnb": 0.5,
+        "temperature": 100.0
+      },
+      "result": {
+        "sty": 11439.162914240178,
+        "e_factor": 8.464739081046227
+      },
+      "result_kind": "simulated",
+      "flags": [],
+      "provenance": {
+        "upstream_project": "summit",
+        "source_commit": "1de682d05e97adcfb96cd8376e876cef2d6160d3",
+        "adapter_version": "0.1.0",
+        "solver": "labloop-dopri5-stdlib rtol=1e-9 atol=1e-13",
+        "noise_level_percent": 2.0,
+        "noise_seed": 1323792529365679,
+        "evaluation_noise_stream": "search",
+        "evaluation_stream_seed": 1323788558,
+        "evaluation_base_seed": 56000
+      },
+      "regime": [
+        {
+          "name": "e_factor",
+          "op": "<=",
+          "value": 20.0,
+          "unit": "kg/kg",
+          "source": "scenario (illustrative demo limit, not a customer requirement)"
+        }
+      ],
+      "planner_kind": "model-proposed",
+      "feasible_at_measurement": true,
+      "feasible_now": false
+    },
+    {
+      "attempt": 6,
+      "point": {
+        "tau": 0.5,
+        "equiv_pldn": 1.2,
+        "conc_dfnb": 0.5,
+        "temperature": 90.0
+      },
+      "result": {
+        "sty": 10969.008344258631,
+        "e_factor": 8.83456725325099
+      },
+      "result_kind": "simulated",
+      "flags": [],
+      "provenance": {
+        "upstream_project": "summit",
+        "source_commit": "1de682d05e97adcfb96cd8376e876cef2d6160d3",
+        "adapter_version": "0.1.0",
+        "solver": "labloop-dopri5-stdlib rtol=1e-9 atol=1e-13",
+        "noise_level_percent": 2.0,
+        "noise_seed": 1323792529365680,
+        "evaluation_noise_stream": "search",
+        "evaluation_stream_seed": 1323788558,
+        "evaluation_base_seed": 56000
+      },
+      "regime": [
+        {
+          "name": "e_factor",
+          "op": "<=",
+          "value": 20.0,
+          "unit": "kg/kg",
+          "source": "scenario (illustrative demo limit, not a customer requirement)"
+        },
+        {
+          "name": "temperature",
+          "op": "<=",
+          "value": 90.0,
+          "unit": "degC",
+          "source": "scenario (injected: heater limited to 90 degC)"
+        }
+      ],
+      "planner_kind": "model-proposed",
+      "feasible_at_measurement": true,
+      "feasible_now": true
+    },
+    {
+      "attempt": 7,
+      "point": {
+        "tau": 0.5,
+        "equiv_pldn": 1.0,
+        "conc_dfnb": 0.5,
+        "temperature": 90.0
+      },
+      "result": {
+        "sty": 10438.034510810858,
+        "e_factor": 9.280247755108874
+      },
+      "result_kind": "simulated",
+      "flags": [],
+      "provenance": {
+        "upstream_project": "summit",
+        "source_commit": "1de682d05e97adcfb96cd8376e876cef2d6160d3",
+        "adapter_version": "0.1.0",
+        "solver": "labloop-dopri5-stdlib rtol=1e-9 atol=1e-13",
+        "noise_level_percent": 2.0,
+        "noise_seed": 1323792529365681,
+        "evaluation_noise_stream": "search",
+        "evaluation_stream_seed": 1323788558,
+        "evaluation_base_seed": 56000
+      },
+      "regime": [
+        {
+          "name": "e_factor",
+          "op": "<=",
+          "value": 20.0,
+          "unit": "kg/kg",
+          "source": "scenario (illustrative demo limit, not a customer requirement)"
+        },
+        {
+          "name": "temperature",
+          "op": "<=",
+          "value": 90.0,
+          "unit": "degC",
+          "source": "scenario (injected: heater limited to 90 degC)"
+        }
+      ],
+      "planner_kind": "model-proposed",
+      "feasible_at_measurement": true,
+      "feasible_now": true
+    },
+    {
+      "attempt": 8,
+      "point": {
+        "tau": 0.5,
+        "equiv_pldn": 1.3,
+        "conc_dfnb": 0.5,
+        "temperature": 90.0
+      },
+      "result": {
+        "sty": 11174.188407707084,
+        "e_factor": 8.701594786799852
+      },
+      "result_kind": "simulated",
+      "flags": [],
+      "provenance": {
+        "upstream_project": "summit",
+        "source_commit": "1de682d05e97adcfb96cd8376e876cef2d6160d3",
+        "adapter_version": "0.1.0",
+        "solver": "labloop-dopri5-stdlib rtol=1e-9 atol=1e-13",
+        "noise_level_percent": 2.0,
+        "noise_seed": 1323792529365682,
+        "evaluation_noise_stream": "search",
+        "evaluation_stream_seed": 1323788558,
+        "evaluation_base_seed": 56000
+      },
+      "regime": [
+        {
+          "name": "e_factor",
+          "op": "<=",
+          "value": 20.0,
+          "unit": "kg/kg",
+          "source": "scenario (illustrative demo limit, not a customer requirement)"
+        },
+        {
+          "name": "temperature",
+          "op": "<=",
+          "value": 90.0,
+          "unit": "degC",
+          "source": "scenario (injected: heater limited to 90 degC)"
+        }
+      ],
+      "planner_kind": "model-proposed",
+      "feasible_at_measurement": true,
+      "feasible_now": true
+    },
+    {
+      "attempt": 9,
+      "point": {
+        "tau": 0.5,
+        "equiv_pldn": 1.4,
+        "conc_dfnb": 0.5,
+        "temperature": 90.0
+      },
+      "result": {
+        "sty": 11429.214710172599,
+        "e_factor": 8.544665286960752
+      },
+      "result_kind": "simulated",
+      "flags": [],
+      "provenance": {
+        "upstream_project": "summit",
+        "source_commit": "1de682d05e97adcfb96cd8376e876cef2d6160d3",
+        "adapter_version": "0.1.0",
+        "solver": "labloop-dopri5-stdlib rtol=1e-9 atol=1e-13",
+        "noise_level_percent": 2.0,
+        "noise_seed": 1323792529365683,
+        "evaluation_noise_stream": "search",
+        "evaluation_stream_seed": 1323788558,
+        "evaluation_base_seed": 56000
+      },
+      "regime": [
+        {
+          "name": "e_factor",
+          "op": "<=",
+          "value": 20.0,
+          "unit": "kg/kg",
+          "source": "scenario (illustrative demo limit, not a customer requirement)"
+        },
+        {
+          "name": "temperature",
+          "op": "<=",
+          "value": 90.0,
+          "unit": "degC",
+          "source": "scenario (injected: heater limited to 90 degC)"
+        }
+      ],
+      "planner_kind": "model-proposed",
+      "feasible_at_measurement": true,
+      "feasible_now": true
+    },
+    {
+      "attempt": 10,
+      "point": {
+        "tau": 0.5,
+        "equiv_pldn": 1.5,
+        "conc_dfnb": 0.5,
+        "temperature": 90.0
+      },
+      "result": {
+        "sty": 11164.145398459832,
+        "e_factor": 8.787037866561738
+      },
+      "result_kind": "simulated",
+      "flags": [],
+      "provenance": {
+        "upstream_project": "summit",
+        "source_commit": "1de682d05e97adcfb96cd8376e876cef2d6160d3",
+        "adapter_version": "0.1.0",
+        "solver": "labloop-dopri5-stdlib rtol=1e-9 atol=1e-13",
+        "noise_level_percent": 2.0,
+        "noise_seed": 1323792529365684,
+        "evaluation_noise_stream": "search",
+        "evaluation_stream_seed": 1323788558,
+        "evaluation_base_seed": 56000
+      },
+      "regime": [
+        {
+          "name": "e_factor",
+          "op": "<=",
+          "value": 20.0,
+          "unit": "kg/kg",
+          "source": "scenario (illustrative demo limit, not a customer requirement)"
+        },
+        {
+          "name": "temperature",
+          "op": "<=",
+          "value": 90.0,
+          "unit": "degC",
+          "source": "scenario (injected: heater limited to 90 degC)"
+        }
+      ],
+      "planner_kind": "model-proposed",
+      "feasible_at_measurement": true,
+      "feasible_now": true
+    },
+    {
+      "attempt": 11,
+      "point": {
+        "tau": 0.5,
+        "equiv_pldn": 1.45,
+        "conc_dfnb": 0.5,
+        "temperature": 90.0
+      },
+      "result": {
+        "sty": 11179.58982272023,
+        "e_factor": 8.75089452825164
+      },
+      "result_kind": "simulated",
+      "flags": [],
+      "provenance": {
+        "upstream_project": "summit",
+        "source_commit": "1de682d05e97adcfb96cd8376e876cef2d6160d3",
+        "adapter_version": "0.1.0",
+        "solver": "labloop-dopri5-stdlib rtol=1e-9 atol=1e-13",
+        "noise_level_percent": 2.0,
+        "noise_seed": 1323792529365685,
+        "evaluation_noise_stream": "search",
+        "evaluation_stream_seed": 1323788558,
+        "evaluation_base_seed": 56000
+      },
+      "regime": [
+        {
+          "name": "e_factor",
+          "op": "<=",
+          "value": 20.0,
+          "unit": "kg/kg",
+          "source": "scenario (illustrative demo limit, not a customer requirement)"
+        },
+        {
+          "name": "temperature",
+          "op": "<=",
+          "value": 90.0,
+          "unit": "degC",
+          "source": "scenario (injected: heater limited to 90 degC)"
+        }
+      ],
+      "planner_kind": "model-proposed",
+      "feasible_at_measurement": true,
+      "feasible_now": true
+    },
+    {
+      "attempt": 12,
+      "point": {
+        "tau": 0.5,
+        "equiv_pldn": 1.42,
+        "conc_dfnb": 0.5,
+        "temperature": 90.0
+      },
+      "result": {
+        "sty": 11229.18922314691,
+        "e_factor": 8.705677638861022
+      },
+      "result_kind": "simulated",
+      "flags": [],
+      "provenance": {
+        "upstream_project": "summit",
+        "source_commit": "1de682d05e97adcfb96cd8376e876cef2d6160d3",
+        "adapter_version": "0.1.0",
+        "solver": "labloop-dopri5-stdlib rtol=1e-9 atol=1e-13",
+        "noise_level_percent": 2.0,
+        "noise_seed": 1323792529365686,
+        "evaluation_noise_stream": "search",
+        "evaluation_stream_seed": 1323788558,
+        "evaluation_base_seed": 56000
+      },
+      "regime": [
+        {
+          "name": "e_factor",
+          "op": "<=",
+          "value": 20.0,
+          "unit": "kg/kg",
+          "source": "scenario (illustrative demo limit, not a customer requirement)"
+        },
+        {
+          "name": "temperature",
+          "op": "<=",
+          "value": 90.0,
+          "unit": "degC",
+          "source": "scenario (injected: heater limited to 90 degC)"
+        }
+      ],
+      "planner_kind": "model-proposed",
+      "feasible_at_measurement": true,
+      "feasible_now": true
+    }
+  ],
+  "failures": [
+    {
+      "attempt": 3,
+      "status": "experiment_error",
+      "point": {
+        "tau": 0.5,
+        "equiv_pldn": 1.5,
+        "conc_dfnb": 0.5,
+        "temperature": 100.0
+      },
+      "reason": "Injected measurement outage; no measurement was produced."
+    }
+  ],
+  "rejections": [],
+  "events": [
+    {
+      "seq": 1,
+      "type": "decision",
+      "attempt": 1,
+      "planner": "auto",
+      "proposal": {
+        "point": {
+          "tau": 0.5,
+          "equiv_pldn": 2.0,
+          "conc_dfnb": 0.5,
+          "temperature": 100.0
+        },
+        "hypothesis": "Higher conc_dfnb and temperature with short tau will maximize STY while keeping e_factor low due to high throughput and moderate reagent excess.",
+        "rationale": "No data yet; target 6000 kg/m3/h with e_factor <=20. STY generally scales with conc/tau and conversion (temp/equiv). Short tau 0.5 maximizes volumetric productivity, high conc 0.5 reduces solvent waste (helps e_factor), moderate equiv 2.0 limits waste vs high excess. Temp 100C expected to drive SNAr conversion.",
+        "kind": "model-proposed"
+      },
+      "constraints": [
+        {
+          "name": "e_factor",
+          "op": "<=",
+          "value": 20.0,
+          "unit": "kg/kg",
+          "source": "scenario (illustrative demo limit, not a customer requirement)"
+        }
+      ],
+      "model_provider": {
+        "name": "fireworks",
+        "model": "accounts/fireworks/models/muse-spark-open",
+        "endpoint": "https://api.fireworks.ai/inference/v1/chat/completions",
+        "adapter_version": "0.1.2"
+      },
+      "model_call_id": "1349d0911a6145ea835f428892942941"
+    },
+    {
+      "seq": 2,
+      "type": "measurement",
+      "attempt": 1,
+      "status": "measurement",
+      "point": {
+        "tau": 0.5,
+        "equiv_pldn": 2.0,
+        "conc_dfnb": 0.5,
+        "temperature": 100.0
+      },
+      "result": {
+        "sty": 10308.279935708459,
+        "e_factor": 9.818287355700589
+      },
+      "result_kind": "simulated",
+      "flags": [],
+      "provenance": {
+        "upstream_project": "summit",
+        "source_commit": "1de682d05e97adcfb96cd8376e876cef2d6160d3",
+        "adapter_version": "0.1.0",
+        "solver": "labloop-dopri5-stdlib rtol=1e-9 atol=1e-13",
+        "noise_level_percent": 2.0,
+        "noise_seed": 1323792529365675,
+        "evaluation_noise_stream": "search",
+        "evaluation_stream_seed": 1323788558,
+        "evaluation_base_seed": 56000
+      },
+      "regime": [
+        {
+          "name": "e_factor",
+          "op": "<=",
+          "value": 20.0,
+          "unit": "kg/kg",
+          "source": "scenario (illustrative demo limit, not a customer requirement)"
+        }
+      ],
+      "planner_kind": "model-proposed",
+      "feasible": true
+    },
+    {
+      "seq": 3,
+      "type": "decision",
+      "attempt": 2,
+      "planner": "auto",
+      "proposal": {
+        "point": {
+          "tau": 0.5,
+          "equiv_pldn": 3.0,
+          "conc_dfnb": 0.5,
+          "temperature": 120.0
+        },
+        "hypothesis": "Increasing temperature to 120C and equiv_pldn to 3.0 at max conc and min tau will increase SNAr conversion/yield vs attempt 1, thereby increasing STY beyond 10308 while e_factor remains <20.",
+        "rationale": "Attempt 1 achieved STY 10308 with e_factor 9.8 (feasible, >6000 target) at tau 0.5, conc 0.5, equiv 2.0, 100C. STY scales with conc/(tau) * yield. Tau and conc already at productivity-optimal bounds. Remaining leverage is conversion via temperature and equiv. Raising both tests upper-bound performance and waste trade-off, expecting modest e_factor increase but staying below 20 limit.",
+        "kind": "model-proposed"
+      },
+      "constraints": [
+        {
+          "name": "e_factor",
+          "op": "<=",
+          "value": 20.0,
+          "unit": "kg/kg",
+          "source": "scenario (illustrative demo limit, not a customer requirement)"
+        }
+      ],
+      "model_provider": {
+        "name": "fireworks",
+        "model": "accounts/fireworks/models/muse-spark-open",
+        "endpoint": "https://api.fireworks.ai/inference/v1/chat/completions",
+        "adapter_version": "0.1.2"
+      },
+      "model_call_id": "a8b1b128dbb948818b50003ecb12aac6"
+    },
+    {
+      "seq": 4,
+      "type": "measurement",
+      "attempt": 2,
+      "status": "measurement",
+      "point": {
+        "tau": 0.5,
+        "equiv_pldn": 3.0,
+        "conc_dfnb": 0.5,
+        "temperature": 120.0
+      },
+      "result": {
+        "sty": 6780.0753555315505,
+        "e_factor": 16.020597587205813
+      },
+      "result_kind": "simulated",
+      "flags": [],
+      "provenance": {
+        "upstream_project": "summit",
+        "source_commit": "1de682d05e97adcfb96cd8376e876cef2d6160d3",
+        "adapter_version": "0.1.0",
+        "solver": "labloop-dopri5-stdlib rtol=1e-9 atol=1e-13",
+        "noise_level_percent": 2.0,
+        "noise_seed": 1323792529365676,
+        "evaluation_noise_stream": "search",
+        "evaluation_stream_seed": 1323788558,
+        "evaluation_base_seed": 56000
+      },
+      "regime": [
+        {
+          "name": "e_factor",
+          "op": "<=",
+          "value": 20.0,
+          "unit": "kg/kg",
+          "source": "scenario (illustrative demo limit, not a customer requirement)"
+        }
+      ],
+      "planner_kind": "model-proposed",
+      "feasible": true
+    },
+    {
+      "seq": 5,
+      "type": "decision",
+      "attempt": 3,
+      "planner": "auto",
+      "proposal": {
+        "point": {
+          "tau": 0.5,
+          "equiv_pldn": 1.5,
+          "conc_dfnb": 0.5,
+          "temperature": 100.0
+        },
+        "hypothesis": "Reducing equiv_pldn from 2.0 to 1.5 at maximal conc and minimal tau with temperature 100C will maintain or increase STY relative to attempt 1 while reducing e_factor, as excess pyrrolidine above 2.0 reduces yield.",
+        "rationale": "Attempts 1 and 2 show contradiction: increasing equiv 2.0->3.0 and temp 100->120 at tau 0.5/conc 0.5 decreased STY 10308 to 6780 and raised e_factor 9.8 to 16.0, suggesting optimum equiv/temp below attempt 2 values. Testing equiv 1.5 isolates equiv effect at fixed tau/conc/temp of attempt 1 to determine if lower waste improves productivity while staying e_factor <=20.",
+        "kind": "model-proposed"
+      },
+      "constraints": [
+        {
+          "name": "e_factor",
+          "op": "<=",
+          "value": 20.0,
+          "unit": "kg/kg",
+          "source": "scenario (illustrative demo limit, not a customer requirement)"
+        }
+      ],
+      "model_provider": {
+        "name": "fireworks",
+        "model": "accounts/fireworks/models/muse-spark-open",
+        "endpoint": "https://api.fireworks.ai/inference/v1/chat/completions",
+        "adapter_version": "0.1.2"
+      },
+      "model_call_id": "4323c34b4a0540e692ac2aad27d950e4"
+    },
+    {
+      "seq": 6,
+      "type": "experiment_error",
+      "attempt": 3,
+      "status": "experiment_error",
+      "point": {
+        "tau": 0.5,
+        "equiv_pldn": 1.5,
+        "conc_dfnb": 0.5,
+        "temperature": 100.0
+      },
+      "reason": "Injected measurement outage; no measurement was produced."
+    },
+    {
+      "seq": 7,
+      "type": "decision",
+      "attempt": 4,
+      "planner": "auto",
+      "proposal": {
+        "point": {
+          "tau": 0.5,
+          "equiv_pldn": 1.5,
+          "conc_dfnb": 0.5,
+          "temperature": 100.0
+        },
+        "hypothesis": "At tau 0.5 and conc 0.5, moderating equiv_pldn to 1.5 at 100C will preserve high STY near attempt 1 level while lowering e_factor vs attempt 1.",
+        "rationale": "Attempts 1 and 2 contradict monotonic yield assumption: increasing equiv 2.0->3.0 and temp 100->120 decreased STY 10308 to 6780 and increased e_factor 9.8 to 16.0, even though both remain feasible (e_factor <=20, STY >6000). This suggests non-monotonic reagent excess effect. Attempt 3 to test low-equiv optimum at identical tau/conc/temp (0.5/0.5/100) produced no measurement due to outage, so the low-equiv region remains uninvestigated. Re-testing attempt 3's point provides native control to isolate equiv effect and verify whether STY can be maintained/improved with reduced waste.",
+        "kind": "model-proposed"
+      },
+      "constraints": [
+        {
+          "name": "e_factor",
+          "op": "<=",
+          "value": 20.0,
+          "unit": "kg/kg",
+          "source": "scenario (illustrative demo limit, not a customer requirement)"
+        }
+      ],
+      "model_provider": {
+        "name": "fireworks",
+        "model": "accounts/fireworks/models/muse-spark-open",
+        "endpoint": "https://api.fireworks.ai/inference/v1/chat/completions",
+        "adapter_version": "0.1.2"
+      },
+      "model_call_id": "cae6d8db5c6742bfbfd5eb70c9d55415"
+    },
+    {
+      "seq": 8,
+      "type": "measurement",
+      "attempt": 4,
+      "status": "measurement",
+      "point": {
+        "tau": 0.5,
+        "equiv_pldn": 1.5,
+        "conc_dfnb": 0.5,
+        "temperature": 100.0
+      },
+      "result": {
+        "sty": 11109.007274475312,
+        "e_factor": 8.848462427205805
+      },
+      "result_kind": "simulated",
+      "flags": [],
+      "provenance": {
+        "upstream_project": "summit",
+        "source_commit": "1de682d05e97adcfb96cd8376e876cef2d6160d3",
+        "adapter_version": "0.1.0",
+        "solver": "labloop-dopri5-stdlib rtol=1e-9 atol=1e-13",
+        "noise_level_percent": 2.0,
+        "noise_seed": 1323792529365678,
+        "evaluation_noise_stream": "search",
+        "evaluation_stream_seed": 1323788558,
+        "evaluation_base_seed": 56000
+      },
+      "regime": [
+        {
+          "name": "e_factor",
+          "op": "<=",
+          "value": 20.0,
+          "unit": "kg/kg",
+          "source": "scenario (illustrative demo limit, not a customer requirement)"
+        }
+      ],
+      "planner_kind": "model-proposed",
+      "feasible": true
+    },
+    {
+      "seq": 9,
+      "type": "decision",
+      "attempt": 5,
+      "planner": "auto",
+      "proposal": {
+        "point": {
+          "tau": 0.5,
+          "equiv_pldn": 1.2,
+          "conc_dfnb": 0.5,
+          "temperature": 100.0
+        },
+        "hypothesis": "Reducing equiv_pldn to 1.2 at tau 0.5, conc 0.5, 100C will further increase STY vs attempt 4 (11109) while lowering e_factor, as yield improved when equiv decreased 2.0->1.5.",
+        "rationale": "Attempt 4 (equiv 1.5, 100C, tau 0.5, conc 0.5) achieved STY 11109 e_factor 8.85, outperforming attempt 1 (equiv 2.0, STY 10308 e_factor 9.82) and attempt 2 (equiv 3.0/120C STY 6780 e_factor 16.02), all feasible (e_factor <=20). Trend indicates negative effect of excess pyrrolidine beyond 1.5. Tau and conc are already at productivity-optimal bounds (min tau, max conc). Only remaining leverage for STY is yield via equiv/temp. Testing equiv 1.2 isolates reagent-excess effect at fixed tau/conc/temp of the current best, providing native control to determine if near-stoichiometric optimum improves both STY and e_factor.",
+        "kind": "model-proposed"
+      },
+      "constraints": [
+        {
+          "name": "e_factor",
+          "op": "<=",
+          "value": 20.0,
+          "unit": "kg/kg",
+          "source": "scenario (illustrative demo limit, not a customer requirement)"
+        }
+      ],
+      "model_provider": {
+        "name": "fireworks",
+        "model": "accounts/fireworks/models/muse-spark-open",
+        "endpoint": "https://api.fireworks.ai/inference/v1/chat/completions",
+        "adapter_version": "0.1.2"
+      },
+      "model_call_id": "568d1e75fc36496c84744f812142638b"
+    },
+    {
+      "seq": 10,
+      "type": "measurement",
+      "attempt": 5,
+      "status": "measurement",
+      "point": {
+        "tau": 0.5,
+        "equiv_pldn": 1.2,
+        "conc_dfnb": 0.5,
+        "temperature": 100.0
+      },
+      "result": {
+        "sty": 11439.162914240178,
+        "e_factor": 8.464739081046227
+      },
+      "result_kind": "simulated",
+      "flags": [],
+      "provenance": {
+        "upstream_project": "summit",
+        "source_commit": "1de682d05e97adcfb96cd8376e876cef2d6160d3",
+        "adapter_version": "0.1.0",
+        "solver": "labloop-dopri5-stdlib rtol=1e-9 atol=1e-13",
+        "noise_level_percent": 2.0,
+        "noise_seed": 1323792529365679,
+        "evaluation_noise_stream": "search",
+        "evaluation_stream_seed": 1323788558,
+        "evaluation_base_seed": 56000
+      },
+      "regime": [
+        {
+          "name": "e_factor",
+          "op": "<=",
+          "value": 20.0,
+          "unit": "kg/kg",
+          "source": "scenario (illustrative demo limit, not a customer requirement)"
+        }
+      ],
+      "planner_kind": "model-proposed",
+      "feasible": true
+    },
+    {
+      "seq": 11,
+      "type": "constraint_changed",
+      "attempt": 6,
+      "constraints": [
+        {
+          "name": "e_factor",
+          "op": "<=",
+          "value": 20.0,
+          "unit": "kg/kg",
+          "source": "scenario (illustrative demo limit, not a customer requirement)"
+        },
+        {
+          "name": "temperature",
+          "op": "<=",
+          "value": 90.0,
+          "unit": "degC",
+          "source": "scenario (injected: heater limited to 90 degC)"
+        }
+      ],
+      "reason": "Injected scenario: heater limited to 90 degC."
+    },
+    {
+      "seq": 12,
+      "type": "decision",
+      "attempt": 6,
+      "planner": "auto",
+      "proposal": {
+        "point": {
+          "tau": 0.5,
+          "equiv_pldn": 1.2,
+          "conc_dfnb": 0.5,
+          "temperature": 90.0
+        },
+        "hypothesis": "At the feasible temperature limit 90 C with tau 0.5min and conc 0.5M, equiv 1.2 will give highest STY within constraints while keeping e_factor <20, extrapolating yield-equiv trend observed at 100C.",
+        "rationale": "All readings 1,2,4,5 violate injected heater limit (temperature >90C) so currently_feasible false despite STY>6000 and e_factor<20. Temperature constraint makes prior optimum infeasible. Need feasible control at max allowed 90C. Keeping tau 0.5 and conc 0.5 maximizes STY concentration/time factor; testing equiv 1.2 at 90C isolates temperature effect vs attempt 5 (same tau/conc/equiv at 100C, STY 11439) to estimate feasible performance and verify e_factor <=20 is maintained.",
+        "kind": "model-proposed"
+      },
+      "constraints": [
+        {
+          "name": "e_factor",
+          "op": "<=",
+          "value": 20.0,
+          "unit": "kg/kg",
+          "source": "scenario (illustrative demo limit, not a customer requirement)"
+        },
+        {
+          "name": "temperature",
+          "op": "<=",
+          "value": 90.0,
+          "unit": "degC",
+          "source": "scenario (injected: heater limited to 90 degC)"
+        }
+      ],
+      "model_provider": {
+        "name": "fireworks",
+        "model": "accounts/fireworks/models/muse-spark-open",
+        "endpoint": "https://api.fireworks.ai/inference/v1/chat/completions",
+        "adapter_version": "0.1.2"
+      },
+      "model_call_id": "f2c969f1c1364242975be6e3ae0aecdf"
+    },
+    {
+      "seq": 13,
+      "type": "measurement",
+      "attempt": 6,
+      "status": "measurement",
+      "point": {
+        "tau": 0.5,
+        "equiv_pldn": 1.2,
+        "conc_dfnb": 0.5,
+        "temperature": 90.0
+      },
+      "result": {
+        "sty": 10969.008344258631,
+        "e_factor": 8.83456725325099
+      },
+      "result_kind": "simulated",
+      "flags": [],
+      "provenance": {
+        "upstream_project": "summit",
+        "source_commit": "1de682d05e97adcfb96cd8376e876cef2d6160d3",
+        "adapter_version": "0.1.0",
+        "solver": "labloop-dopri5-stdlib rtol=1e-9 atol=1e-13",
+        "noise_level_percent": 2.0,
+        "noise_seed": 1323792529365680,
+        "evaluation_noise_stream": "search",
+        "evaluation_stream_seed": 1323788558,
+        "evaluation_base_seed": 56000
+      },
+      "regime": [
+        {
+          "name": "e_factor",
+          "op": "<=",
+          "value": 20.0,
+          "unit": "kg/kg",
+          "source": "scenario (illustrative demo limit, not a customer requirement)"
+        },
+        {
+          "name": "temperature",
+          "op": "<=",
+          "value": 90.0,
+          "unit": "degC",
+          "source": "scenario (injected: heater limited to 90 degC)"
+        }
+      ],
+      "planner_kind": "model-proposed",
+      "feasible": true
+    },
+    {
+      "seq": 14,
+      "type": "decision",
+      "attempt": 7,
+      "planner": "auto",
+      "proposal": {
+        "point": {
+          "tau": 0.5,
+          "equiv_pldn": 1.0,
+          "conc_dfnb": 0.5,
+          "temperature": 90.0
+        },
+        "hypothesis": "At tau 0.5, conc 0.5, temperature 90C, reducing equiv_pldn to 1.0 will increase STY vs attempt 6 (10969) while keeping e_factor <=20, continuing yield improvement trend seen 2.0->1.5->1.2.",
+        "rationale": "Attempt 6 is current best feasible (90C, 1.2 equiv, STY 10969, e_factor 8.83, feasible true). Attempts 1,4,5,6 show monotonic STY increase as equiv decreases at same tau/conc: 10308 at 2.0/100C, 11109 at 1.5/100C, 11439 at 1.2/100C, and 10969 at 1.2/90C. Temperature drop 100->90 cost ~470 STY but kept feasibility. With e_factor headroom (8.8 <<20), excess reagent reduction still benefits yield and waste. Testing equiv 1.0 at same tau/conc/temp provides native control vs attempt 6 to isolate equiv effect at constraint boundary and determine if stoichiometric optimum maximizes STY without breaching e_factor.",
+        "kind": "model-proposed"
+      },
+      "constraints": [
+        {
+          "name": "e_factor",
+          "op": "<=",
+          "value": 20.0,
+          "unit": "kg/kg",
+          "source": "scenario (illustrative demo limit, not a customer requirement)"
+        },
+        {
+          "name": "temperature",
+          "op": "<=",
+          "value": 90.0,
+          "unit": "degC",
+          "source": "scenario (injected: heater limited to 90 degC)"
+        }
+      ],
+      "model_provider": {
+        "name": "fireworks",
+        "model": "accounts/fireworks/models/muse-spark-open",
+        "endpoint": "https://api.fireworks.ai/inference/v1/chat/completions",
+        "adapter_version": "0.1.2"
+      },
+      "model_call_id": "eaa9720ad3c9438eb129cf29d5354eff"
+    },
+    {
+      "seq": 15,
+      "type": "measurement",
+      "attempt": 7,
+      "status": "measurement",
+      "point": {
+        "tau": 0.5,
+        "equiv_pldn": 1.0,
+        "conc_dfnb": 0.5,
+        "temperature": 90.0
+      },
+      "result": {
+        "sty": 10438.034510810858,
+        "e_factor": 9.280247755108874
+      },
+      "result_kind": "simulated",
+      "flags": [],
+      "provenance": {
+        "upstream_project": "summit",
+        "source_commit": "1de682d05e97adcfb96cd8376e876cef2d6160d3",
+        "adapter_version": "0.1.0",
+        "solver": "labloop-dopri5-stdlib rtol=1e-9 atol=1e-13",
+        "noise_level_percent": 2.0,
+        "noise_seed": 1323792529365681,
+        "evaluation_noise_stream": "search",
+        "evaluation_stream_seed": 1323788558,
+        "evaluation_base_seed": 56000
+      },
+      "regime": [
+        {
+          "name": "e_factor",
+          "op": "<=",
+          "value": 20.0,
+          "unit": "kg/kg",
+          "source": "scenario (illustrative demo limit, not a customer requirement)"
+        },
+        {
+          "name": "temperature",
+          "op": "<=",
+          "value": 90.0,
+          "unit": "degC",
+          "source": "scenario (injected: heater limited to 90 degC)"
+        }
+      ],
+      "planner_kind": "model-proposed",
+      "feasible": true
+    },
+    {
+      "seq": 16,
+      "type": "decision",
+      "attempt": 8,
+      "planner": "auto",
+      "proposal": {
+        "point": {
+          "tau": 0.5,
+          "equiv_pldn": 1.3,
+          "conc_dfnb": 0.5,
+          "temperature": 90.0
+        },
+        "hypothesis": "At tau 0.5, conc 0.5, temperature 90C, equiv 1.3 will yield STY close to attempt 6 (10969) and test whether optimum lies between 1.2 and 1.5, since 1.0 decreased STY vs 1.2.",
+        "rationale": "Attempt 6 (90C, 1.2 equiv, STY 10969, e_factor 8.83, feasible true) is current best feasible; attempt 7 (90C, 1.0 equiv, STY 10438, e_factor 9.28) shows STY drops when equiv reduced below 1.2, contradicting the 100C trend where 1.5->1.2 increased STY (11109->11439 in attempts 4,5). With tau at lower bound and conc at upper bound for productivity, equiv is the remaining leverage and e_factor headroom remains (8.8 <<20). Testing 1.3 at same tau/conc/temp provides native control vs attempt 6 to isolate equiv effect, bracket the optimum between 1.0 and 1.5, and determine direction for maximizing STY under constraints.",
+        "kind": "model-proposed"
+      },
+      "constraints": [
+        {
+          "name": "e_factor",
+          "op": "<=",
+          "value": 20.0,
+          "unit": "kg/kg",
+          "source": "scenario (illustrative demo limit, not a customer requirement)"
+        },
+        {
+          "name": "temperature",
+          "op": "<=",
+          "value": 90.0,
+          "unit": "degC",
+          "source": "scenario (injected: heater limited to 90 degC)"
+        }
+      ],
+      "model_provider": {
+        "name": "fireworks",
+        "model": "accounts/fireworks/models/muse-spark-open",
+        "endpoint": "https://api.fireworks.ai/inference/v1/chat/completions",
+        "adapter_version": "0.1.2"
+      },
+      "model_call_id": "bcb6985471d54f67a3e7bdee25370af0"
+    },
+    {
+      "seq": 17,
+      "type": "measurement",
+      "attempt": 8,
+      "status": "measurement",
+      "point": {
+        "tau": 0.5,
+        "equiv_pldn": 1.3,
+        "conc_dfnb": 0.5,
+        "temperature": 90.0
+      },
+      "result": {
+        "sty": 11174.188407707084,
+        "e_factor": 8.701594786799852
+      },
+      "result_kind": "simulated",
+      "flags": [],
+      "provenance": {
+        "upstream_project": "summit",
+        "source_commit": "1de682d05e97adcfb96cd8376e876cef2d6160d3",
+        "adapter_version": "0.1.0",
+        "solver": "labloop-dopri5-stdlib rtol=1e-9 atol=1e-13",
+        "noise_level_percent": 2.0,
+        "noise_seed": 1323792529365682,
+        "evaluation_noise_stream": "search",
+        "evaluation_stream_seed": 1323788558,
+        "evaluation_base_seed": 56000
+      },
+      "regime": [
+        {
+          "name": "e_factor",
+          "op": "<=",
+          "value": 20.0,
+          "unit": "kg/kg",
+          "source": "scenario (illustrative demo limit, not a customer requirement)"
+        },
+        {
+          "name": "temperature",
+          "op": "<=",
+          "value": 90.0,
+          "unit": "degC",
+          "source": "scenario (injected: heater limited to 90 degC)"
+        }
+      ],
+      "planner_kind": "model-proposed",
+      "feasible": true
+    },
+    {
+      "seq": 18,
+      "type": "decision",
+      "attempt": 9,
+      "planner": "auto",
+      "proposal": {
+        "point": {
+          "tau": 0.5,
+          "equiv_pldn": 1.4,
+          "conc_dfnb": 0.5,
+          "temperature": 90.0
+        },
+        "hypothesis": "At tau 0.5, conc 0.5, temperature 90C, equiv 1.4 will increase STY vs attempt 8 (11174 at 1.3) and bracket optimum between 1.2 and 1.5, as STY rose from 1.0 to 1.3 at 90C.",
+        "rationale": "Current best feasible is attempt 8 (90C, 1.3 equiv, STY 11174, e_factor 8.70, feasible true), followed by attempt 6 (90C,1.2,10969) and attempt 7 (90C,1.0,10438) showing monotonic increase with equiv at 90C, contrasting 100C peak at 1.2 (attempt 5 11439 > attempt 4 11109 at 1.5). With tau at minimum and conc at maximum for productivity, equiv is sole remaining lever and e_factor headroom is large (8.7 <<20). Testing 1.4 at same tau/conc/temp provides native control vs attempt 8 to isolate equiv effect, locate peak, and verify e_factor remains <=20.",
+        "kind": "model-proposed"
+      },
+      "constraints": [
+        {
+          "name": "e_factor",
+          "op": "<=",
+          "value": 20.0,
+          "unit": "kg/kg",
+          "source": "scenario (illustrative demo limit, not a customer requirement)"
+        },
+        {
+          "name": "temperature",
+          "op": "<=",
+          "value": 90.0,
+          "unit": "degC",
+          "source": "scenario (injected: heater limited to 90 degC)"
+        }
+      ],
+      "model_provider": {
+        "name": "fireworks",
+        "model": "accounts/fireworks/models/muse-spark-open",
+        "endpoint": "https://api.fireworks.ai/inference/v1/chat/completions",
+        "adapter_version": "0.1.2"
+      },
+      "model_call_id": "b861f29f91ac4c84adea2c6704983e83"
+    },
+    {
+      "seq": 19,
+      "type": "measurement",
+      "attempt": 9,
+      "status": "measurement",
+      "point": {
+        "tau": 0.5,
+        "equiv_pldn": 1.4,
+        "conc_dfnb": 0.5,
+        "temperature": 90.0
+      },
+      "result": {
+        "sty": 11429.214710172599,
+        "e_factor": 8.544665286960752
+      },
+      "result_kind": "simulated",
+      "flags": [],
+      "provenance": {
+        "upstream_project": "summit",
+        "source_commit": "1de682d05e97adcfb96cd8376e876cef2d6160d3",
+        "adapter_version": "0.1.0",
+        "solver": "labloop-dopri5-stdlib rtol=1e-9 atol=1e-13",
+        "noise_level_percent": 2.0,
+        "noise_seed": 1323792529365683,
+        "evaluation_noise_stream": "search",
+        "evaluation_stream_seed": 1323788558,
+        "evaluation_base_seed": 56000
+      },
+      "regime": [
+        {
+          "name": "e_factor",
+          "op": "<=",
+          "value": 20.0,
+          "unit": "kg/kg",
+          "source": "scenario (illustrative demo limit, not a customer requirement)"
+        },
+        {
+          "name": "temperature",
+          "op": "<=",
+          "value": 90.0,
+          "unit": "degC",
+          "source": "scenario (injected: heater limited to 90 degC)"
+        }
+      ],
+      "planner_kind": "model-proposed",
+      "feasible": true
+    },
+    {
+      "seq": 20,
+      "type": "decision",
+      "attempt": 10,
+      "planner": "auto",
+      "proposal": {
+        "point": {
+          "tau": 0.5,
+          "equiv_pldn": 1.5,
+          "conc_dfnb": 0.5,
+          "temperature": 90.0
+        },
+        "hypothesis": "At tau 0.5, conc 0.5, temperature 90C, equiv 1.5 will further increase STY vs attempt 9 (11429 at 1.4) and approach the 90C optimum, as STY rose monotonically from 1.0 to 1.4 at 90C.",
+        "rationale": "Best feasible remains attempt 9 (90C,1.4 equiv, STY 11429, e_factor 8.54, feasible true), exceeding attempt 8 (90C,1.3,11174), attempt 6 (90C,1.2,10969) and attempt 7 (90C,1.0,10438) showing monotonic increase with equiv at 90C. Attempts 1,4,5 at 100C show different optimum (1.2 peak 11439 >1.5 at 11109), suggesting temperature shifts optimum. With tau at minimum and conc at maximum for productivity and e_factor headroom large (8.5 <<20), equiv is sole lever. Testing 1.5 at same tau/conc/temp provides native control vs attempt 9 to isolate equiv effect, bracket peak, and verify e_factor stays <=20 while maintaining temperature <=90 constraint.",
+        "kind": "model-proposed"
+      },
+      "constraints": [
+        {
+          "name": "e_factor",
+          "op": "<=",
+          "value": 20.0,
+          "unit": "kg/kg",
+          "source": "scenario (illustrative demo limit, not a customer requirement)"
+        },
+        {
+          "name": "temperature",
+          "op": "<=",
+          "value": 90.0,
+          "unit": "degC",
+          "source": "scenario (injected: heater limited to 90 degC)"
+        }
+      ],
+      "model_provider": {
+        "name": "fireworks",
+        "model": "accounts/fireworks/models/muse-spark-open",
+        "endpoint": "https://api.fireworks.ai/inference/v1/chat/completions",
+        "adapter_version": "0.1.2"
+      },
+      "model_call_id": "9c3e04521a8d4197960804c7d557c40c"
+    },
+    {
+      "seq": 21,
+      "type": "measurement",
+      "attempt": 10,
+      "status": "measurement",
+      "point": {
+        "tau": 0.5,
+        "equiv_pldn": 1.5,
+        "conc_dfnb": 0.5,
+        "temperature": 90.0
+      },
+      "result": {
+        "sty": 11164.145398459832,
+        "e_factor": 8.787037866561738
+      },
+      "result_kind": "simulated",
+      "flags": [],
+      "provenance": {
+        "upstream_project": "summit",
+        "source_commit": "1de682d05e97adcfb96cd8376e876cef2d6160d3",
+        "adapter_version": "0.1.0",
+        "solver": "labloop-dopri5-stdlib rtol=1e-9 atol=1e-13",
+        "noise_level_percent": 2.0,
+        "noise_seed": 1323792529365684,
+        "evaluation_noise_stream": "search",
+        "evaluation_stream_seed": 1323788558,
+        "evaluation_base_seed": 56000
+      },
+      "regime": [
+        {
+          "name": "e_factor",
+          "op": "<=",
+          "value": 20.0,
+          "unit": "kg/kg",
+          "source": "scenario (illustrative demo limit, not a customer requirement)"
+        },
+        {
+          "name": "temperature",
+          "op": "<=",
+          "value": 90.0,
+          "unit": "degC",
+          "source": "scenario (injected: heater limited to 90 degC)"
+        }
+      ],
+      "planner_kind": "model-proposed",
+      "feasible": true
+    },
+    {
+      "seq": 22,
+      "type": "decision",
+      "attempt": 11,
+      "planner": "auto",
+      "proposal": {
+        "point": {
+          "tau": 0.5,
+          "equiv_pldn": 1.45,
+          "conc_dfnb": 0.5,
+          "temperature": 90.0
+        },
+        "hypothesis": "At tau 0.5, conc 0.5, temperature 90C, equiv 1.45 will increase STY vs attempt 9 (11429 at 1.4) and vs attempt 10 (11164 at 1.5) by interpolating the peak between 1.4 and 1.5.",
+        "rationale": "Best feasible is attempt 9 (90C,1.4, STY 11429, e_factor 8.54) > attempt 10 (90C,1.5,11164) and > attempt 8 (90C,1.3,11174), indicating a local optimum near 1.4 at the temperature constraint boundary. Attempts 6-10 bracket the optimum (1.0:10438, 1.2:10969, 1.3:11174, 1.4:11429, 1.5:11164) showing rise then fall. With tau at minimum and conc at maximum for STY, equiv is the sole lever and e_factor headroom remains large (8.5 <<20). Testing 1.45 provides native control vs attempts 9 and 10 to isolate equiv effect at fixed 90C and refine optimum without violating temperature <=90 or e_factor <=20.",
+        "kind": "model-proposed"
+      },
+      "constraints": [
+        {
+          "name": "e_factor",
+          "op": "<=",
+          "value": 20.0,
+          "unit": "kg/kg",
+          "source": "scenario (illustrative demo limit, not a customer requirement)"
+        },
+        {
+          "name": "temperature",
+          "op": "<=",
+          "value": 90.0,
+          "unit": "degC",
+          "source": "scenario (injected: heater limited to 90 degC)"
+        }
+      ],
+      "model_provider": {
+        "name": "fireworks",
+        "model": "accounts/fireworks/models/muse-spark-open",
+        "endpoint": "https://api.fireworks.ai/inference/v1/chat/completions",
+        "adapter_version": "0.1.2"
+      },
+      "model_call_id": "1732ae191aff4bd5bd6f96505d4d3cc7"
+    },
+    {
+      "seq": 23,
+      "type": "measurement",
+      "attempt": 11,
+      "status": "measurement",
+      "point": {
+        "tau": 0.5,
+        "equiv_pldn": 1.45,
+        "conc_dfnb": 0.5,
+        "temperature": 90.0
+      },
+      "result": {
+        "sty": 11179.58982272023,
+        "e_factor": 8.75089452825164
+      },
+      "result_kind": "simulated",
+      "flags": [],
+      "provenance": {
+        "upstream_project": "summit",
+        "source_commit": "1de682d05e97adcfb96cd8376e876cef2d6160d3",
+        "adapter_version": "0.1.0",
+        "solver": "labloop-dopri5-stdlib rtol=1e-9 atol=1e-13",
+        "noise_level_percent": 2.0,
+        "noise_seed": 1323792529365685,
+        "evaluation_noise_stream": "search",
+        "evaluation_stream_seed": 1323788558,
+        "evaluation_base_seed": 56000
+      },
+      "regime": [
+        {
+          "name": "e_factor",
+          "op": "<=",
+          "value": 20.0,
+          "unit": "kg/kg",
+          "source": "scenario (illustrative demo limit, not a customer requirement)"
+        },
+        {
+          "name": "temperature",
+          "op": "<=",
+          "value": 90.0,
+          "unit": "degC",
+          "source": "scenario (injected: heater limited to 90 degC)"
+        }
+      ],
+      "planner_kind": "model-proposed",
+      "feasible": true
+    },
+    {
+      "seq": 24,
+      "type": "decision",
+      "attempt": 12,
+      "planner": "auto",
+      "proposal": {
+        "point": {
+          "tau": 0.5,
+          "equiv_pldn": 1.42,
+          "conc_dfnb": 0.5,
+          "temperature": 90.0
+        },
+        "hypothesis": "At tau 0.5, conc 0.5, temperature 90C, equiv 1.42 will yield STY near attempt 9 (11429 at 1.4) and test whether optimum is slightly above 1.4 before the drop to 1.45 (11179).",
+        "rationale": "Current best feasible is attempt 9 (90C,1.4, STY 11429, e_factor 8.54) vs attempt 11 (1.45,11179), attempt 10 (1.5,11164), attempt 8 (1.3,11174) showing rise to 1.4 then fall, with infeasible 100C peak at 1.2 (attempt 5 11439) confirming temperature shifts optimum. Tau at lower bound and conc at upper bound maximize STY, e_factor <<20 gives headroom. Testing 1.42 at same tau/conc/temp vs attempt 9 isolates equiv effect with native control to locate peak under temperature <=90 and e_factor <=20.",
+        "kind": "model-proposed"
+      },
+      "constraints": [
+        {
+          "name": "e_factor",
+          "op": "<=",
+          "value": 20.0,
+          "unit": "kg/kg",
+          "source": "scenario (illustrative demo limit, not a customer requirement)"
+        },
+        {
+          "name": "temperature",
+          "op": "<=",
+          "value": 90.0,
+          "unit": "degC",
+          "source": "scenario (injected: heater limited to 90 degC)"
+        }
+      ],
+      "model_provider": {
+        "name": "fireworks",
+        "model": "accounts/fireworks/models/muse-spark-open",
+        "endpoint": "https://api.fireworks.ai/inference/v1/chat/completions",
+        "adapter_version": "0.1.2"
+      },
+      "model_call_id": "9c5a3119c56549d4a78468842820a2c8"
+    },
+    {
+      "seq": 25,
+      "type": "measurement",
+      "attempt": 12,
+      "status": "measurement",
+      "point": {
+        "tau": 0.5,
+        "equiv_pldn": 1.42,
+        "conc_dfnb": 0.5,
+        "temperature": 90.0
+      },
+      "result": {
+        "sty": 11229.18922314691,
+        "e_factor": 8.705677638861022
+      },
+      "result_kind": "simulated",
+      "flags": [],
+      "provenance": {
+        "upstream_project": "summit",
+        "source_commit": "1de682d05e97adcfb96cd8376e876cef2d6160d3",
+        "adapter_version": "0.1.0",
+        "solver": "labloop-dopri5-stdlib rtol=1e-9 atol=1e-13",
+        "noise_level_percent": 2.0,
+        "noise_seed": 1323792529365686,
+        "evaluation_noise_stream": "search",
+        "evaluation_stream_seed": 1323788558,
+        "evaluation_base_seed": 56000
+      },
+      "regime": [
+        {
+          "name": "e_factor",
+          "op": "<=",
+          "value": 20.0,
+          "unit": "kg/kg",
+          "source": "scenario (illustrative demo limit, not a customer requirement)"
+        },
+        {
+          "name": "temperature",
+          "op": "<=",
+          "value": 90.0,
+          "unit": "degC",
+          "source": "scenario (injected: heater limited to 90 degC)"
+        }
+      ],
+      "planner_kind": "model-proposed",
+      "feasible": true
+    },
+    {
+      "seq": 26,
+      "type": "termination",
+      "attempt": 12,
+      "reason": "budget_exhausted"
+    }
+  ]
+}

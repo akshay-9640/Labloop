@@ -1,0 +1,644 @@
+{
+  "schema": "labloop.dashboard/1",
+  "exported_at": "2026-10-27T18:45:56.099681+00:00",
+  "campaign": {
+    "name": "synthetic-recovery",
+    "created_at": "2026-10-27T18:45:56.036704+00:00",
+    "benchmark": "synthetic-process-v1",
+    "benchmark_kind": "synthetic_smoke_test",
+    "planner": "local-adaptive",
+    "scenario": "recovery",
+    "status": "target_observed_twice",
+    "attempts": 10,
+    "experiment_budget": 20,
+    "config": {
+      "seed": 7,
+      "experiment_budget": 20,
+      "target": 0.82,
+      "max_waste": 0.42,
+      "planner": "local-adaptive",
+      "scenario": "recovery",
+      "stop_on_target": true,
+      "benchmark": "synthetic",
+      "noise_level_percent": 0.0,
+      "max_e_factor": 20.0,
+      "model_budget_usd": 0.0,
+      "max_model_calls": 3,
+      "max_output_tokens": 2048,
+      "max_prompt_bytes": 24000
+    },
+    "domain": null,
+    "current_constraints": {
+      "max_control_a": 0.6,
+      "max_waste": 0.42
+    },
+    "model_provider": null
+  },
+  "summary": {
+    "measurements": 9,
+    "failures": 1,
+    "rejections": 0,
+    "objective": {
+      "name": "productivity",
+      "unit": "dimensionless",
+      "direction": "maximize"
+    },
+    "target": 0.82,
+    "best_feasible_attempt": 10,
+    "best_feasible_value": 0.853615
+  },
+  "evidence": {
+    "kind": "synthetic_smoke_test",
+    "label": "Invented synthetic smoke test; no physical measurements",
+    "physical_measurements": false,
+    "limitations": [
+      "Selected observations are not proof of an optimum or a physical result.",
+      "Two target-reaching readings are a smoke-test rule, not statistical confirmation.",
+      "This export establishes no LLM advantage over numerical baselines.",
+      "Model costs are estimates, not invoices or provider-enforced account limits."
+    ]
+  },
+  "model_usage": {
+    "request_attempts": 0,
+    "estimated_committed_usd": "0",
+    "uncertain_requests": 0,
+    "reported_prompt_tokens": 0,
+    "reported_completion_tokens": 0,
+    "is_invoice": false
+  },
+  "observations": [
+    {
+      "attempt": 1,
+      "point": {
+        "control_a": 0.15,
+        "control_b": 0.15
+      },
+      "result": {
+        "productivity": 0.14783,
+        "waste": 0.117125
+      },
+      "regime": {
+        "max_control_a": 1.0,
+        "max_waste": 0.42
+      },
+      "planner_kind": "explore",
+      "feasible_at_measurement": true,
+      "feasible_now": true
+    },
+    {
+      "attempt": 2,
+      "point": {
+        "control_a": 0.85,
+        "control_b": 0.85
+      },
+      "result": {
+        "productivity": 0.233927,
+        "waste": 0.558125
+      },
+      "regime": {
+        "max_control_a": 1.0,
+        "max_waste": 0.42
+      },
+      "planner_kind": "explore",
+      "feasible_at_measurement": false,
+      "feasible_now": false
+    },
+    {
+      "attempt": 4,
+      "point": {
+        "control_a": 0.35,
+        "control_b": 0.65
+      },
+      "result": {
+        "productivity": 0.217923,
+        "waste": 0.252125
+      },
+      "regime": {
+        "max_control_a": 1.0,
+        "max_waste": 0.42
+      },
+      "planner_kind": "repeat",
+      "feasible_at_measurement": true,
+      "feasible_now": true
+    },
+    {
+      "attempt": 5,
+      "point": {
+        "control_a": 0.75,
+        "control_b": 0.35
+      },
+      "result": {
+        "productivity": 0.50421,
+        "waste": 0.396125
+      },
+      "regime": {
+        "max_control_a": 1.0,
+        "max_waste": 0.42
+      },
+      "planner_kind": "explore",
+      "feasible_at_measurement": true,
+      "feasible_now": false
+    },
+    {
+      "attempt": 6,
+      "point": {
+        "control_a": 0.6,
+        "control_b": 0.85
+      },
+      "result": {
+        "productivity": 0.380259,
+        "waste": 0.395
+      },
+      "regime": {
+        "max_control_a": 0.6,
+        "max_waste": 0.42
+      },
+      "planner_kind": "explore",
+      "feasible_at_measurement": true,
+      "feasible_now": true
+    },
+    {
+      "attempt": 7,
+      "point": {
+        "control_a": 0.6,
+        "control_b": 0.35
+      },
+      "result": {
+        "productivity": 0.58304,
+        "waste": 0.305
+      },
+      "regime": {
+        "max_control_a": 0.6,
+        "max_waste": 0.42
+      },
+      "planner_kind": "explore",
+      "feasible_at_measurement": true,
+      "feasible_now": true
+    },
+    {
+      "attempt": 8,
+      "point": {
+        "control_a": 0.5,
+        "control_b": 0.5
+      },
+      "result": {
+        "productivity": 0.569309,
+        "waste": 0.2825
+      },
+      "regime": {
+        "max_control_a": 0.6,
+        "max_waste": 0.42
+      },
+      "planner_kind": "explore",
+      "feasible_at_measurement": true,
+      "feasible_now": true
+    },
+    {
+      "attempt": 9,
+      "point": {
+        "control_a": 0.6,
+        "control_b": 0.55
+      },
+      "result": {
+        "productivity": 0.853007,
+        "waste": 0.341
+      },
+      "regime": {
+        "max_control_a": 0.6,
+        "max_waste": 0.42
+      },
+      "planner_kind": "refine",
+      "feasible_at_measurement": true,
+      "feasible_now": true
+    },
+    {
+      "attempt": 10,
+      "point": {
+        "control_a": 0.6,
+        "control_b": 0.55
+      },
+      "result": {
+        "productivity": 0.853615,
+        "waste": 0.341
+      },
+      "regime": {
+        "max_control_a": 0.6,
+        "max_waste": 0.42
+      },
+      "planner_kind": "repeat",
+      "feasible_at_measurement": true,
+      "feasible_now": true
+    }
+  ],
+  "failures": [
+    {
+      "attempt": 3,
+      "status": "experiment_error",
+      "point": {
+        "control_a": 0.35,
+        "control_b": 0.65
+      },
+      "reason": "Injected measurement outage; no measurement was produced."
+    }
+  ],
+  "rejections": [],
+  "events": [
+    {
+      "seq": 1,
+      "type": "decision",
+      "attempt": 1,
+      "planner": "local-adaptive",
+      "proposal": {
+        "point": {
+          "control_a": 0.15,
+          "control_b": 0.15
+        },
+        "hypothesis": "A broad initial survey can reveal promising settings.",
+        "rationale": "Sample an unmeasured initial setting within current bounds.",
+        "kind": "explore"
+      },
+      "constraints": {
+        "max_control_a": 1.0,
+        "max_waste": 0.42
+      }
+    },
+    {
+      "seq": 2,
+      "type": "measurement",
+      "attempt": 1,
+      "status": "measurement",
+      "point": {
+        "control_a": 0.15,
+        "control_b": 0.15
+      },
+      "result": {
+        "productivity": 0.14783,
+        "waste": 0.117125
+      },
+      "regime": {
+        "max_control_a": 1.0,
+        "max_waste": 0.42
+      },
+      "planner_kind": "explore",
+      "feasible": true
+    },
+    {
+      "seq": 3,
+      "type": "decision",
+      "attempt": 2,
+      "planner": "local-adaptive",
+      "proposal": {
+        "point": {
+          "control_a": 0.85,
+          "control_b": 0.85
+        },
+        "hypothesis": "A broad initial survey can reveal promising settings.",
+        "rationale": "Sample an unmeasured initial setting within current bounds.",
+        "kind": "explore"
+      },
+      "constraints": {
+        "max_control_a": 1.0,
+        "max_waste": 0.42
+      }
+    },
+    {
+      "seq": 4,
+      "type": "measurement",
+      "attempt": 2,
+      "status": "measurement",
+      "point": {
+        "control_a": 0.85,
+        "control_b": 0.85
+      },
+      "result": {
+        "productivity": 0.233927,
+        "waste": 0.558125
+      },
+      "regime": {
+        "max_control_a": 1.0,
+        "max_waste": 0.42
+      },
+      "planner_kind": "explore",
+      "feasible": false
+    },
+    {
+      "seq": 5,
+      "type": "decision",
+      "attempt": 3,
+      "planner": "local-adaptive",
+      "proposal": {
+        "point": {
+          "control_a": 0.35,
+          "control_b": 0.65
+        },
+        "hypothesis": "A broad initial survey can reveal promising settings.",
+        "rationale": "Sample an unmeasured initial setting within current bounds.",
+        "kind": "explore"
+      },
+      "constraints": {
+        "max_control_a": 1.0,
+        "max_waste": 0.42
+      }
+    },
+    {
+      "seq": 6,
+      "type": "experiment_error",
+      "attempt": 3,
+      "status": "experiment_error",
+      "point": {
+        "control_a": 0.35,
+        "control_b": 0.65
+      },
+      "reason": "Injected measurement outage; no measurement was produced."
+    },
+    {
+      "seq": 7,
+      "type": "decision",
+      "attempt": 4,
+      "planner": "local-adaptive",
+      "proposal": {
+        "point": {
+          "control_a": 0.35,
+          "control_b": 0.65
+        },
+        "hypothesis": "The missing reading may be a transient measurement outage.",
+        "rationale": "Repeat once to distinguish missing evidence from a poor setting.",
+        "kind": "repeat"
+      },
+      "constraints": {
+        "max_control_a": 1.0,
+        "max_waste": 0.42
+      }
+    },
+    {
+      "seq": 8,
+      "type": "measurement",
+      "attempt": 4,
+      "status": "measurement",
+      "point": {
+        "control_a": 0.35,
+        "control_b": 0.65
+      },
+      "result": {
+        "productivity": 0.217923,
+        "waste": 0.252125
+      },
+      "regime": {
+        "max_control_a": 1.0,
+        "max_waste": 0.42
+      },
+      "planner_kind": "repeat",
+      "feasible": true
+    },
+    {
+      "seq": 9,
+      "type": "decision",
+      "attempt": 5,
+      "planner": "local-adaptive",
+      "proposal": {
+        "point": {
+          "control_a": 0.75,
+          "control_b": 0.35
+        },
+        "hypothesis": "A broad initial survey can reveal promising settings.",
+        "rationale": "Sample an unmeasured initial setting within current bounds.",
+        "kind": "explore"
+      },
+      "constraints": {
+        "max_control_a": 1.0,
+        "max_waste": 0.42
+      }
+    },
+    {
+      "seq": 10,
+      "type": "measurement",
+      "attempt": 5,
+      "status": "measurement",
+      "point": {
+        "control_a": 0.75,
+        "control_b": 0.35
+      },
+      "result": {
+        "productivity": 0.50421,
+        "waste": 0.396125
+      },
+      "regime": {
+        "max_control_a": 1.0,
+        "max_waste": 0.42
+      },
+      "planner_kind": "explore",
+      "feasible": true
+    },
+    {
+      "seq": 11,
+      "type": "constraint_changed",
+      "attempt": 6,
+      "constraints": {
+        "max_control_a": 0.6,
+        "max_waste": 0.42
+      },
+      "reason": "Injected scenario: control_a availability is now limited to 0.6."
+    },
+    {
+      "seq": 12,
+      "type": "decision",
+      "attempt": 6,
+      "planner": "local-adaptive",
+      "proposal": {
+        "point": {
+          "control_a": 0.6,
+          "control_b": 0.85
+        },
+        "hypothesis": "A broad initial survey can reveal promising settings.",
+        "rationale": "Sample an unmeasured initial setting within current bounds.",
+        "kind": "explore"
+      },
+      "constraints": {
+        "max_control_a": 0.6,
+        "max_waste": 0.42
+      }
+    },
+    {
+      "seq": 13,
+      "type": "measurement",
+      "attempt": 6,
+      "status": "measurement",
+      "point": {
+        "control_a": 0.6,
+        "control_b": 0.85
+      },
+      "result": {
+        "productivity": 0.380259,
+        "waste": 0.395
+      },
+      "regime": {
+        "max_control_a": 0.6,
+        "max_waste": 0.42
+      },
+      "planner_kind": "explore",
+      "feasible": true
+    },
+    {
+      "seq": 14,
+      "type": "decision",
+      "attempt": 7,
+      "planner": "local-adaptive",
+      "proposal": {
+        "point": {
+          "control_a": 0.6,
+          "control_b": 0.35
+        },
+        "hypothesis": "A broad initial survey can reveal promising settings.",
+        "rationale": "Sample an unmeasured initial setting within current bounds.",
+        "kind": "explore"
+      },
+      "constraints": {
+        "max_control_a": 0.6,
+        "max_waste": 0.42
+      }
+    },
+    {
+      "seq": 15,
+      "type": "measurement",
+      "attempt": 7,
+      "status": "measurement",
+      "point": {
+        "control_a": 0.6,
+        "control_b": 0.35
+      },
+      "result": {
+        "productivity": 0.58304,
+        "waste": 0.305
+      },
+      "regime": {
+        "max_control_a": 0.6,
+        "max_waste": 0.42
+      },
+      "planner_kind": "explore",
+      "feasible": true
+    },
+    {
+      "seq": 16,
+      "type": "decision",
+      "attempt": 8,
+      "planner": "local-adaptive",
+      "proposal": {
+        "point": {
+          "control_a": 0.5,
+          "control_b": 0.5
+        },
+        "hypothesis": "A broad initial survey can reveal promising settings.",
+        "rationale": "Sample an unmeasured initial setting within current bounds.",
+        "kind": "explore"
+      },
+      "constraints": {
+        "max_control_a": 0.6,
+        "max_waste": 0.42
+      }
+    },
+    {
+      "seq": 17,
+      "type": "measurement",
+      "attempt": 8,
+      "status": "measurement",
+      "point": {
+        "control_a": 0.5,
+        "control_b": 0.5
+      },
+      "result": {
+        "productivity": 0.569309,
+        "waste": 0.2825
+      },
+      "regime": {
+        "max_control_a": 0.6,
+        "max_waste": 0.42
+      },
+      "planner_kind": "explore",
+      "feasible": true
+    },
+    {
+      "seq": 18,
+      "type": "decision",
+      "attempt": 9,
+      "planner": "local-adaptive",
+      "proposal": {
+        "point": {
+          "control_a": 0.6,
+          "control_b": 0.55
+        },
+        "hypothesis": "A nearby setting may improve the best currently feasible observation.",
+        "rationale": "Explore an unmeasured neighbor; no simulator lookahead was used.",
+        "kind": "refine"
+      },
+      "constraints": {
+        "max_control_a": 0.6,
+        "max_waste": 0.42
+      }
+    },
+    {
+      "seq": 19,
+      "type": "measurement",
+      "attempt": 9,
+      "status": "measurement",
+      "point": {
+        "control_a": 0.6,
+        "control_b": 0.55
+      },
+      "result": {
+        "productivity": 0.853007,
+        "waste": 0.341
+      },
+      "regime": {
+        "max_control_a": 0.6,
+        "max_waste": 0.42
+      },
+      "planner_kind": "refine",
+      "feasible": true
+    },
+    {
+      "seq": 20,
+      "type": "decision",
+      "attempt": 10,
+      "planner": "local-adaptive",
+      "proposal": {
+        "point": {
+          "control_a": 0.6,
+          "control_b": 0.55
+        },
+        "hypothesis": "The target-reaching measurement may be reproducible.",
+        "rationale": "Obtain a second reading before recording an observed target.",
+        "kind": "repeat"
+      },
+      "constraints": {
+        "max_control_a": 0.6,
+        "max_waste": 0.42
+      }
+    },
+    {
+      "seq": 21,
+      "type": "measurement",
+      "attempt": 10,
+      "status": "measurement",
+      "point": {
+        "control_a": 0.6,
+        "control_b": 0.55
+      },
+      "result": {
+        "productivity": 0.853615,
+        "waste": 0.341
+      },
+      "regime": {
+        "max_control_a": 0.6,
+        "max_waste": 0.42
+      },
+      "planner_kind": "repeat",
+      "feasible": true
+    },
+    {
+      "seq": 22,
+      "type": "termination",
+      "attempt": 10,
+      "reason": "target_observed_twice"
+    }
+  ]
+}

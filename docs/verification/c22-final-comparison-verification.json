@@ -1,0 +1,69 @@
+{
+  "kind": "completed_final_frozen_comparison_verification",
+  "results_sha256": "8b7e3527eb80596e56ce263bca31e861129cd5c6f3115effb66a8f5d80919faa",
+  "plan_sha256": "a92f5bc679a1871e46e7d37ba8a4c8ef49555dfb48d0176a722c5519191b3073",
+  "runtime_sources_unchanged": true,
+  "all_campaigns_complete_and_validation_feasible": true,
+  "campaigns": 27,
+  "model_campaigns": 9,
+  "final_model_statuses": {
+    "succeeded": 108,
+    "unknown": 7
+  },
+  "all_rounds": [
+    {
+      "round": "e03-final-v1",
+      "calls": 2,
+      "estimated_commitment_usd": "0.03352075",
+      "statuses": {
+        "succeeded": 1,
+        "unknown": 1
+      }
+    },
+    {
+      "round": "e03-final-v2",
+      "calls": 39,
+      "estimated_commitment_usd": "0.50735075",
+      "statuses": {
+        "succeeded": 35,
+        "response_rejected": 3,
+        "unknown": 1
+      }
+    },
+    {
+      "round": "e03-final-v3",
+      "calls": 3,
+      "estimated_commitment_usd": "0.03763375",
+      "statuses": {
+        "succeeded": 2,
+        "unknown": 1
+      }
+    },
+    {
+      "round": "e03-final-v4",
+      "calls": 115,
+      "estimated_commitment_usd": "0.91474225",
+      "statuses": {
+        "succeeded": 108,
+        "unknown": 7
+      }
+    }
+  ],
+  "all_round_estimated_commitment_usd": "1.49324750",
+  "all_round_requests": 159,
+  "all_round_retained_unknown_usd": "0.30485125",
+  "costs_are_invoices": false,
+  "final_study_model_calls": 115,
+  "final_study_model_cost_usd": "0.91474225",
+  "search_attempts": 324,
+  "search_simulator_calls": 315,
+  "validation_simulator_calls": 99,
+  "diagnostics_outside_quotas": 27,
+  "all_three_model_recovery_cases_lost_reading_and_post_change_limit_verified": true,
+  "all_unattainable_cases_stopped_at_budget_without_success_claim": true,
+  "python_tests": 195,
+  "javascript_tests": 22,
+  "browser_receipt": "runs/c22-final-browser-checks-v2/browser-results.json",
+  "browser_recorded_data_verified": true,
+  "release_and_submission": "Final local package preparation next; not published, recorded or submitted."
+}

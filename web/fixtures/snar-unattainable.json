@@ -1,0 +1,950 @@
+{
+  "schema": "labloop.dashboard/1",
+  "exported_at": "2026-10-27T18:41:15.191924+00:00",
+  "campaign": {
+    "name": "snar-unattainable",
+    "created_at": "2026-10-27T18:41:15.156214+00:00",
+    "benchmark": "summit.snar",
+    "benchmark_kind": "simulated",
+    "planner": "compass-search",
+    "scenario": "unattainable",
+    "status": "budget_exhausted",
+    "attempts": 8,
+    "experiment_budget": 8,
+    "config": {
+      "seed": 43002,
+      "experiment_budget": 8,
+      "target": 13000.0,
+      "max_waste": 0.42,
+      "planner": "compass-search",
+      "scenario": "unattainable",
+      "stop_on_target": false,
+      "benchmark": "snar",
+      "noise_level_percent": 0.0,
+      "max_e_factor": 20.0,
+      "model_budget_usd": 0.0,
+      "max_model_calls": 3,
+      "max_output_tokens": 2048,
+      "max_prompt_bytes": 24000
+    },
+    "domain": {
+      "schema": "labloop.domain/0.1",
+      "benchmark": {
+        "id": "summit.snar",
+        "kind": "simulated",
+        "implementation": "labloop.science.snar (LabLoop port; Summit is not installed or called)",
+        "adapter_version": "0.1.0",
+        "upstream_project": "summit",
+        "upstream_file": "summit/benchmarks/snar.py",
+        "source_commit": "1de682d05e97adcfb96cd8376e876cef2d6160d3",
+        "license": "MIT",
+        "notice": "labloop/science/snar.py docstring",
+        "citations": [
+          "10.1039/C6RE00109B",
+          "10.1002/cmtd.202000051"
+        ]
+      },
+      "controls": [
+        {
+          "name": "tau",
+          "unit": "min",
+          "lower": 0.5,
+          "upper": 2.0,
+          "description": "residence time"
+        },
+        {
+          "name": "equiv_pldn",
+          "unit": "mol/mol",
+          "lower": 1.0,
+          "upper": 5.0,
+          "description": "pyrrolidine equivalents relative to DFNB"
+        },
+        {
+          "name": "conc_dfnb",
+          "unit": "mol/L",
+          "lower": 0.1,
+          "upper": 0.5,
+          "description": "DFNB concentration at reactor inlet"
+        },
+        {
+          "name": "temperature",
+          "unit": "degC",
+          "lower": 30.0,
+          "upper": 120.0,
+          "description": "reactor temperature"
+        }
+      ],
+      "objectives": [
+        {
+          "name": "sty",
+          "unit": "kg m^-3 h^-1",
+          "direction": "maximize",
+          "sentinel": 1e-06
+        },
+        {
+          "name": "e_factor",
+          "unit": "kg/kg",
+          "direction": "minimize",
+          "sentinel": 1000.0
+        }
+      ],
+      "primary_objective": "sty",
+      "constraints": [
+        {
+          "name": "e_factor",
+          "op": "<=",
+          "value": 20.0,
+          "unit": "kg/kg",
+          "source": "scenario (illustrative demo limit, not a customer requirement)"
+        }
+      ],
+      "noise": {
+        "model": "multiplicative_gaussian_on_outlet_concentrations",
+        "level_percent": 0.0,
+        "seeded_by": "labloop: seed * 1000003 + attempt, private random.Random"
+      }
+    },
+    "current_constraints": [
+      {
+        "name": "e_factor",
+        "op": "<=",
+        "value": 20.0,
+        "unit": "kg/kg",
+        "source": "scenario (illustrative demo limit, not a customer requirement)"
+      }
+    ],
+    "model_provider": null
+  },
+  "summary": {
+    "measurements": 8,
+    "failures": 0,
+    "rejections": 0,
+    "objective": {
+      "name": "sty",
+      "unit": "kg m^-3 h^-1",
+      "direction": "maximize",
+      "sentinel": 1e-06
+    },
+    "target": 13000.0,
+    "best_feasible_attempt": 6,
+    "best_feasible_value": 6824.972881651313
+  },
+  "evidence": {
+    "kind": "simulated",
+    "label": "Mechanistic SnAr simulation; no physical measurements",
+    "physical_measurements": false,
+    "limitations": [
+      "Selected observations are not proof of an optimum or a physical result.",
+      "Two target-reaching readings are a smoke-test rule, not statistical confirmation.",
+      "This export establishes no LLM advantage over numerical baselines.",
+      "Model costs are estimates, not invoices or provider-enforced account limits.",
+      "Solver agreement is checked at 38 points, not proven across the domain.",
+      "Upstream mid-run concentration clamping is not copied; its isolated effect is unmeasured.",
+      "The compass-search baseline compares single readings and can chase noise."
+    ]
+  },
+  "model_usage": {
+    "request_attempts": 0,
+    "estimated_committed_usd": "0",
+    "uncertain_requests": 0,
+    "reported_prompt_tokens": 0,
+    "reported_completion_tokens": 0,
+    "is_invoice": false
+  },
+  "observations": [
+    {
+      "attempt": 1,
+      "point": {
+        "tau": 1.25,
+        "equiv_pldn": 3.0,
+        "conc_dfnb": 0.3,
+        "temperature": 75.0
+      },
+      "result": {
+        "sty": 2358.8654558251637,
+        "e_factor": 17.183514151746834
+      },
+      "result_kind": "simulated",
+      "flags": [],
+      "provenance": {
+        "upstream_project": "summit",
+        "source_commit": "1de682d05e97adcfb96cd8376e876cef2d6160d3",
+        "adapter_version": "0.1.0",
+        "solver": "labloop-dopri5-stdlib rtol=1e-9 atol=1e-13",
+        "noise_level_percent": 0.0,
+        "noise_seed": null
+      },
+      "regime": [
+        {
+          "name": "e_factor",
+          "op": "<=",
+          "value": 20.0,
+          "unit": "kg/kg",
+          "source": "scenario (illustrative demo limit, not a customer requirement)"
+        }
+      ],
+      "planner_kind": "explore",
+      "feasible_at_measurement": true,
+      "feasible_now": true
+    },
+    {
+      "attempt": 2,
+      "point": {
+        "tau": 1.625,
+        "equiv_pldn": 3.0,
+        "conc_dfnb": 0.3,
+        "temperature": 75.0
+      },
+      "result": {
+        "sty": 1708.9569695677394,
+        "e_factor": 18.30036634738692
+      },
+      "result_kind": "simulated",
+      "flags": [],
+      "provenance": {
+        "upstream_project": "summit",
+        "source_commit": "1de682d05e97adcfb96cd8376e876cef2d6160d3",
+        "adapter_version": "0.1.0",
+        "solver": "labloop-dopri5-stdlib rtol=1e-9 atol=1e-13",
+        "noise_level_percent": 0.0,
+        "noise_seed": null
+      },
+      "regime": [
+        {
+          "name": "e_factor",
+          "op": "<=",
+          "value": 20.0,
+          "unit": "kg/kg",
+          "source": "scenario (illustrative demo limit, not a customer requirement)"
+        }
+      ],
+      "planner_kind": "refine",
+      "feasible_at_measurement": true,
+      "feasible_now": true
+    },
+    {
+      "attempt": 3,
+      "point": {
+        "tau": 0.875,
+        "equiv_pldn": 3.0,
+        "conc_dfnb": 0.3,
+        "temperature": 75.0
+      },
+      "result": {
+        "sty": 3584.000931304661,
+        "e_factor": 16.102881049596228
+      },
+      "result_kind": "simulated",
+      "flags": [],
+      "provenance": {
+        "upstream_project": "summit",
+        "source_commit": "1de682d05e97adcfb96cd8376e876cef2d6160d3",
+        "adapter_version": "0.1.0",
+        "solver": "labloop-dopri5-stdlib rtol=1e-9 atol=1e-13",
+        "noise_level_percent": 0.0,
+        "noise_seed": null
+      },
+      "regime": [
+        {
+          "name": "e_factor",
+          "op": "<=",
+          "value": 20.0,
+          "unit": "kg/kg",
+          "source": "scenario (illustrative demo limit, not a customer requirement)"
+        }
+      ],
+      "planner_kind": "refine",
+      "feasible_at_measurement": true,
+      "feasible_now": true
+    },
+    {
+      "attempt": 4,
+      "point": {
+        "tau": 0.5,
+        "equiv_pldn": 3.0,
+        "conc_dfnb": 0.3,
+        "temperature": 75.0
+      },
+      "result": {
+        "sty": 6676.988443330853,
+        "e_factor": 15.071894945493835
+      },
+      "result_kind": "simulated",
+      "flags": [],
+      "provenance": {
+        "upstream_project": "summit",
+        "source_commit": "1de682d05e97adcfb96cd8376e876cef2d6160d3",
+        "adapter_version": "0.1.0",
+        "solver": "labloop-dopri5-stdlib rtol=1e-9 atol=1e-13",
+        "noise_level_percent": 0.0,
+        "noise_seed": null
+      },
+      "regime": [
+        {
+          "name": "e_factor",
+          "op": "<=",
+          "value": 20.0,
+          "unit": "kg/kg",
+          "source": "scenario (illustrative demo limit, not a customer requirement)"
+        }
+      ],
+      "planner_kind": "refine",
+      "feasible_at_measurement": true,
+      "feasible_now": true
+    },
+    {
+      "attempt": 5,
+      "point": {
+        "tau": 0.5,
+        "equiv_pldn": 4.0,
+        "conc_dfnb": 0.3,
+        "temperature": 75.0
+      },
+      "result": {
+        "sty": 6406.043458685635,
+        "e_factor": 16.14682717697751
+      },
+      "result_kind": "simulated",
+      "flags": [],
+      "provenance": {
+        "upstream_project": "summit",
+        "source_commit": "1de682d05e97adcfb96cd8376e876cef2d6160d3",
+        "adapter_version": "0.1.0",
+        "solver": "labloop-dopri5-stdlib rtol=1e-9 atol=1e-13",
+        "noise_level_percent": 0.0,
+        "noise_seed": null
+      },
+      "regime": [
+        {
+          "name": "e_factor",
+          "op": "<=",
+          "value": 20.0,
+          "unit": "kg/kg",
+          "source": "scenario (illustrative demo limit, not a customer requirement)"
+        }
+      ],
+      "planner_kind": "refine",
+      "feasible_at_measurement": true,
+      "feasible_now": true
+    },
+    {
+      "attempt": 6,
+      "point": {
+        "tau": 0.5,
+        "equiv_pldn": 2.0,
+        "conc_dfnb": 0.3,
+        "temperature": 75.0
+      },
+      "result": {
+        "sty": 6824.972881651313,
+        "e_factor": 14.354196506805193
+      },
+      "result_kind": "simulated",
+      "flags": [],
+      "provenance": {
+        "upstream_project": "summit",
+        "source_commit": "1de682d05e97adcfb96cd8376e876cef2d6160d3",
+        "adapter_version": "0.1.0",
+        "solver": "labloop-dopri5-stdlib rtol=1e-9 atol=1e-13",
+        "noise_level_percent": 0.0,
+        "noise_seed": null
+      },
+      "regime": [
+        {
+          "name": "e_factor",
+          "op": "<=",
+          "value": 20.0,
+          "unit": "kg/kg",
+          "source": "scenario (illustrative demo limit, not a customer requirement)"
+        }
+      ],
+      "planner_kind": "refine",
+      "feasible_at_measurement": true,
+      "feasible_now": true
+    },
+    {
+      "attempt": 7,
+      "point": {
+        "tau": 0.875,
+        "equiv_pldn": 2.0,
+        "conc_dfnb": 0.3,
+        "temperature": 75.0
+      },
+      "result": {
+        "sty": 3844.4682598358745,
+        "e_factor": 14.570846671056945
+      },
+      "result_kind": "simulated",
+      "flags": [],
+      "provenance": {
+        "upstream_project": "summit",
+        "source_commit": "1de682d05e97adcfb96cd8376e876cef2d6160d3",
+        "adapter_version": "0.1.0",
+        "solver": "labloop-dopri5-stdlib rtol=1e-9 atol=1e-13",
+        "noise_level_percent": 0.0,
+        "noise_seed": null
+      },
+      "regime": [
+        {
+          "name": "e_factor",
+          "op": "<=",
+          "value": 20.0,
+          "unit": "kg/kg",
+          "source": "scenario (illustrative demo limit, not a customer requirement)"
+        }
+      ],
+      "planner_kind": "refine",
+      "feasible_at_measurement": true,
+      "feasible_now": true
+    },
+    {
+      "attempt": 8,
+      "point": {
+        "tau": 0.5,
+        "equiv_pldn": 1.0,
+        "conc_dfnb": 0.3,
+        "temperature": 75.0
+      },
+      "result": {
+        "sty": 5504.884776148777,
+        "e_factor": 17.602876207470903
+      },
+      "result_kind": "simulated",
+      "flags": [],
+      "provenance": {
+        "upstream_project": "summit",
+        "source_commit": "1de682d05e97adcfb96cd8376e876cef2d6160d3",
+        "adapter_version": "0.1.0",
+        "solver": "labloop-dopri5-stdlib rtol=1e-9 atol=1e-13",
+        "noise_level_percent": 0.0,
+        "noise_seed": null
+      },
+      "regime": [
+        {
+          "name": "e_factor",
+          "op": "<=",
+          "value": 20.0,
+          "unit": "kg/kg",
+          "source": "scenario (illustrative demo limit, not a customer requirement)"
+        }
+      ],
+      "planner_kind": "refine",
+      "feasible_at_measurement": true,
+      "feasible_now": true
+    }
+  ],
+  "failures": [],
+  "rejections": [],
+  "events": [
+    {
+      "seq": 1,
+      "type": "decision",
+      "attempt": 1,
+      "planner": "compass-search",
+      "proposal": {
+        "point": {
+          "tau": 1.25,
+          "equiv_pldn": 3.0,
+          "conc_dfnb": 0.3,
+          "temperature": 75.0
+        },
+        "hypothesis": "The centre of the current bounds is a neutral starting point.",
+        "rationale": "Compass search start: no observation inside the current bounds yet.",
+        "kind": "explore"
+      },
+      "constraints": [
+        {
+          "name": "e_factor",
+          "op": "<=",
+          "value": 20.0,
+          "unit": "kg/kg",
+          "source": "scenario (illustrative demo limit, not a customer requirement)"
+        }
+      ]
+    },
+    {
+      "seq": 2,
+      "type": "measurement",
+      "attempt": 1,
+      "status": "measurement",
+      "point": {
+        "tau": 1.25,
+        "equiv_pldn": 3.0,
+        "conc_dfnb": 0.3,
+        "temperature": 75.0
+      },
+      "result": {
+        "sty": 2358.8654558251637,
+        "e_factor": 17.183514151746834
+      },
+      "result_kind": "simulated",
+      "flags": [],
+      "provenance": {
+        "upstream_project": "summit",
+        "source_commit": "1de682d05e97adcfb96cd8376e876cef2d6160d3",
+        "adapter_version": "0.1.0",
+        "solver": "labloop-dopri5-stdlib rtol=1e-9 atol=1e-13",
+        "noise_level_percent": 0.0,
+        "noise_seed": null
+      },
+      "regime": [
+        {
+          "name": "e_factor",
+          "op": "<=",
+          "value": 20.0,
+          "unit": "kg/kg",
+          "source": "scenario (illustrative demo limit, not a customer requirement)"
+        }
+      ],
+      "planner_kind": "explore",
+      "feasible": true
+    },
+    {
+      "seq": 3,
+      "type": "decision",
+      "attempt": 2,
+      "planner": "compass-search",
+      "proposal": {
+        "point": {
+          "tau": 1.625,
+          "equiv_pldn": 3.0,
+          "conc_dfnb": 0.3,
+          "temperature": 75.0
+        },
+        "hypothesis": "Moving tau by +0.25 (normalized) may improve the best observation.",
+        "rationale": "Compass poll around attempt 1 at step 0.25; observed results only.",
+        "kind": "refine"
+      },
+      "constraints": [
+        {
+          "name": "e_factor",
+          "op": "<=",
+          "value": 20.0,
+          "unit": "kg/kg",
+          "source": "scenario (illustrative demo limit, not a customer requirement)"
+        }
+      ]
+    },
+    {
+      "seq": 4,
+      "type": "measurement",
+      "attempt": 2,
+      "status": "measurement",
+      "point": {
+        "tau": 1.625,
+        "equiv_pldn": 3.0,
+        "conc_dfnb": 0.3,
+        "temperature": 75.0
+      },
+      "result": {
+        "sty": 1708.9569695677394,
+        "e_factor": 18.30036634738692
+      },
+      "result_kind": "simulated",
+      "flags": [],
+      "provenance": {
+        "upstream_project": "summit",
+        "source_commit": "1de682d05e97adcfb96cd8376e876cef2d6160d3",
+        "adapter_version": "0.1.0",
+        "solver": "labloop-dopri5-stdlib rtol=1e-9 atol=1e-13",
+        "noise_level_percent": 0.0,
+        "noise_seed": null
+      },
+      "regime": [
+        {
+          "name": "e_factor",
+          "op": "<=",
+          "value": 20.0,
+          "unit": "kg/kg",
+          "source": "scenario (illustrative demo limit, not a customer requirement)"
+        }
+      ],
+      "planner_kind": "refine",
+      "feasible": true
+    },
+    {
+      "seq": 5,
+      "type": "decision",
+      "attempt": 3,
+      "planner": "compass-search",
+      "proposal": {
+        "point": {
+          "tau": 0.875,
+          "equiv_pldn": 3.0,
+          "conc_dfnb": 0.3,
+          "temperature": 75.0
+        },
+        "hypothesis": "Moving tau by -0.25 (normalized) may improve the best observation.",
+        "rationale": "Compass poll around attempt 1 at step 0.25; observed results only.",
+        "kind": "refine"
+      },
+      "constraints": [
+        {
+          "name": "e_factor",
+          "op": "<=",
+          "value": 20.0,
+          "unit": "kg/kg",
+          "source": "scenario (illustrative demo limit, not a customer requirement)"
+        }
+      ]
+    },
+    {
+      "seq": 6,
+      "type": "measurement",
+      "attempt": 3,
+      "status": "measurement",
+      "point": {
+        "tau": 0.875,
+        "equiv_pldn": 3.0,
+        "conc_dfnb": 0.3,
+        "temperature": 75.0
+      },
+      "result": {
+        "sty": 3584.000931304661,
+        "e_factor": 16.102881049596228
+      },
+      "result_kind": "simulated",
+      "flags": [],
+      "provenance": {
+        "upstream_project": "summit",
+        "source_commit": "1de682d05e97adcfb96cd8376e876cef2d6160d3",
+        "adapter_version": "0.1.0",
+        "solver": "labloop-dopri5-stdlib rtol=1e-9 atol=1e-13",
+        "noise_level_percent": 0.0,
+        "noise_seed": null
+      },
+      "regime": [
+        {
+          "name": "e_factor",
+          "op": "<=",
+          "value": 20.0,
+          "unit": "kg/kg",
+          "source": "scenario (illustrative demo limit, not a customer requirement)"
+        }
+      ],
+      "planner_kind": "refine",
+      "feasible": true
+    },
+    {
+      "seq": 7,
+      "type": "decision",
+      "attempt": 4,
+      "planner": "compass-search",
+      "proposal": {
+        "point": {
+          "tau": 0.5,
+          "equiv_pldn": 3.0,
+          "conc_dfnb": 0.3,
+          "temperature": 75.0
+        },
+        "hypothesis": "Moving tau by -0.25 (normalized) may improve the best observation.",
+        "rationale": "Compass poll around attempt 3 at step 0.25; observed results only.",
+        "kind": "refine"
+      },
+      "constraints": [
+        {
+          "name": "e_factor",
+          "op": "<=",
+          "value": 20.0,
+          "unit": "kg/kg",
+          "source": "scenario (illustrative demo limit, not a customer requirement)"
+        }
+      ]
+    },
+    {
+      "seq": 8,
+      "type": "measurement",
+      "attempt": 4,
+      "status": "measurement",
+      "point": {
+        "tau": 0.5,
+        "equiv_pldn": 3.0,
+        "conc_dfnb": 0.3,
+        "temperature": 75.0
+      },
+      "result": {
+        "sty": 6676.988443330853,
+        "e_factor": 15.071894945493835
+      },
+      "result_kind": "simulated",
+      "flags": [],
+      "provenance": {
+        "upstream_project": "summit",
+        "source_commit": "1de682d05e97adcfb96cd8376e876cef2d6160d3",
+        "adapter_version": "0.1.0",
+        "solver": "labloop-dopri5-stdlib rtol=1e-9 atol=1e-13",
+        "noise_level_percent": 0.0,
+        "noise_seed": null
+      },
+      "regime": [
+        {
+          "name": "e_factor",
+          "op": "<=",
+          "value": 20.0,
+          "unit": "kg/kg",
+          "source": "scenario (illustrative demo limit, not a customer requirement)"
+        }
+      ],
+      "planner_kind": "refine",
+      "feasible": true
+    },
+    {
+      "seq": 9,
+      "type": "decision",
+      "attempt": 5,
+      "planner": "compass-search",
+      "proposal": {
+        "point": {
+          "tau": 0.5,
+          "equiv_pldn": 4.0,
+          "conc_dfnb": 0.3,
+          "temperature": 75.0
+        },
+        "hypothesis": "Moving equiv_pldn by +0.25 (normalized) may improve the best observation.",
+        "rationale": "Compass poll around attempt 4 at step 0.25; observed results only.",
+        "kind": "refine"
+      },
+      "constraints": [
+        {
+          "name": "e_factor",
+          "op": "<=",
+          "value": 20.0,
+          "unit": "kg/kg",
+          "source": "scenario (illustrative demo limit, not a customer requirement)"
+        }
+      ]
+    },
+    {
+      "seq": 10,
+      "type": "measurement",
+      "attempt": 5,
+      "status": "measurement",
+      "point": {
+        "tau": 0.5,
+        "equiv_pldn": 4.0,
+        "conc_dfnb": 0.3,
+        "temperature": 75.0
+      },
+      "result": {
+        "sty": 6406.043458685635,
+        "e_factor": 16.14682717697751
+      },
+      "result_kind": "simulated",
+      "flags": [],
+      "provenance": {
+        "upstream_project": "summit",
+        "source_commit": "1de682d05e97adcfb96cd8376e876cef2d6160d3",
+        "adapter_version": "0.1.0",
+        "solver": "labloop-dopri5-stdlib rtol=1e-9 atol=1e-13",
+        "noise_level_percent": 0.0,
+        "noise_seed": null
+      },
+      "regime": [
+        {
+          "name": "e_factor",
+          "op": "<=",
+          "value": 20.0,
+          "unit": "kg/kg",
+          "source": "scenario (illustrative demo limit, not a customer requirement)"
+        }
+      ],
+      "planner_kind": "refine",
+      "feasible": true
+    },
+    {
+      "seq": 11,
+      "type": "decision",
+      "attempt": 6,
+      "planner": "compass-search",
+      "proposal": {
+        "point": {
+          "tau": 0.5,
+          "equiv_pldn": 2.0,
+          "conc_dfnb": 0.3,
+          "temperature": 75.0
+        },
+        "hypothesis": "Moving equiv_pldn by -0.25 (normalized) may improve the best observation.",
+        "rationale": "Compass poll around attempt 4 at step 0.25; observed results only.",
+        "kind": "refine"
+      },
+      "constraints": [
+        {
+          "name": "e_factor",
+          "op": "<=",
+          "value": 20.0,
+          "unit": "kg/kg",
+          "source": "scenario (illustrative demo limit, not a customer requirement)"
+        }
+      ]
+    },
+    {
+      "seq": 12,
+      "type": "measurement",
+      "attempt": 6,
+      "status": "measurement",
+      "point": {
+        "tau": 0.5,
+        "equiv_pldn": 2.0,
+        "conc_dfnb": 0.3,
+        "temperature": 75.0
+      },
+      "result": {
+        "sty": 6824.972881651313,
+        "e_factor": 14.354196506805193
+      },
+      "result_kind": "simulated",
+      "flags": [],
+      "provenance": {
+        "upstream_project": "summit",
+        "source_commit": "1de682d05e97adcfb96cd8376e876cef2d6160d3",
+        "adapter_version": "0.1.0",
+        "solver": "labloop-dopri5-stdlib rtol=1e-9 atol=1e-13",
+        "noise_level_percent": 0.0,
+        "noise_seed": null
+      },
+      "regime": [
+        {
+          "name": "e_factor",
+          "op": "<=",
+          "value": 20.0,
+          "unit": "kg/kg",
+          "source": "scenario (illustrative demo limit, not a customer requirement)"
+        }
+      ],
+      "planner_kind": "refine",
+      "feasible": true
+    },
+    {
+      "seq": 13,
+      "type": "decision",
+      "attempt": 7,
+      "planner": "compass-search",
+      "proposal": {
+        "point": {
+          "tau": 0.875,
+          "equiv_pldn": 2.0,
+          "conc_dfnb": 0.3,
+          "temperature": 75.0
+        },
+        "hypothesis": "Moving tau by +0.25 (normalized) may improve the best observation.",
+        "rationale": "Compass poll around attempt 6 at step 0.25; observed results only.",
+        "kind": "refine"
+      },
+      "constraints": [
+        {
+          "name": "e_factor",
+          "op": "<=",
+          "value": 20.0,
+          "unit": "kg/kg",
+          "source": "scenario (illustrative demo limit, not a customer requirement)"
+        }
+      ]
+    },
+    {
+      "seq": 14,
+      "type": "measurement",
+      "attempt": 7,
+      "status": "measurement",
+      "point": {
+        "tau": 0.875,
+        "equiv_pldn": 2.0,
+        "conc_dfnb": 0.3,
+        "temperature": 75.0
+      },
+      "result": {
+        "sty": 3844.4682598358745,
+        "e_factor": 14.570846671056945
+      },
+      "result_kind": "simulated",
+      "flags": [],
+      "provenance": {
+        "upstream_project": "summit",
+        "source_commit": "1de682d05e97adcfb96cd8376e876cef2d6160d3",
+        "adapter_version": "0.1.0",
+        "solver": "labloop-dopri5-stdlib rtol=1e-9 atol=1e-13",
+        "noise_level_percent": 0.0,
+        "noise_seed": null
+      },
+      "regime": [
+        {
+          "name": "e_factor",
+          "op": "<=",
+          "value": 20.0,
+          "unit": "kg/kg",
+          "source": "scenario (illustrative demo limit, not a customer requirement)"
+        }
+      ],
+      "planner_kind": "refine",
+      "feasible": true
+    },
+    {
+      "seq": 15,
+      "type": "decision",
+      "attempt": 8,
+      "planner": "compass-search",
+      "proposal": {
+        "point": {
+          "tau": 0.5,
+          "equiv_pldn": 1.0,
+          "conc_dfnb": 0.3,
+          "temperature": 75.0
+        },
+        "hypothesis": "Moving equiv_pldn by -0.25 (normalized) may improve the best observation.",
+        "rationale": "Compass poll around attempt 6 at step 0.25; observed results only.",
+        "kind": "refine"
+      },
+      "constraints": [
+        {
+          "name": "e_factor",
+          "op": "<=",
+          "value": 20.0,
+          "unit": "kg/kg",
+          "source": "scenario (illustrative demo limit, not a customer requirement)"
+        }
+      ]
+    },
+    {
+      "seq": 16,
+      "type": "measurement",
+      "attempt": 8,
+      "status": "measurement",
+      "point": {
+        "tau": 0.5,
+        "equiv_pldn": 1.0,
+        "conc_dfnb": 0.3,
+        "temperature": 75.0
+      },
+      "result": {
+        "sty": 5504.884776148777,
+        "e_factor": 17.602876207470903
+      },
+      "result_kind": "simulated",
+      "flags": [],
+      "provenance": {
+        "upstream_project": "summit",
+        "source_commit": "1de682d05e97adcfb96cd8376e876cef2d6160d3",
+        "adapter_version": "0.1.0",
+        "solver": "labloop-dopri5-stdlib rtol=1e-9 atol=1e-13",
+        "noise_level_percent": 0.0,
+        "noise_seed": null
+      },
+      "regime": [
+        {
+          "name": "e_factor",
+          "op": "<=",
+          "value": 20.0,
+          "unit": "kg/kg",
+          "source": "scenario (illustrative demo limit, not a customer requirement)"
+        }
+      ],
+      "planner_kind": "refine",
+      "feasible": true
+    },
+    {
+      "seq": 17,
+      "type": "termination",
+      "attempt": 8,
+      "reason": "budget_exhausted"
+    }
+  ]
+}

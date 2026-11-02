@@ -1,0 +1,154 @@
+{
+  "kind": "verified_local_pypdf_space_improvement_after_offline_integration_correction",
+  "created_at_utc": "2026-11-02T16:01:11.856542+00:00",
+  "timezone": "America/New_York",
+  "issue": "https://github.com/py-pdf/pypdf/issues/3978",
+  "upstream_revision": "0447b44c28facc5997d02d41cc7c3bb1cb535647",
+  "upstream_version_string": "6.21.4",
+  "upstream_requires_python": ">=3.10",
+  "optional_worker_python": "3.11.15",
+  "known_public_issue_not_novel_discovery": true,
+  "author_fork_proposal_mentioned_in_issue": true,
+  "upstream_patch_source_read_or_sent_to_muse": false,
+  "provider": "meta",
+  "model": "muse-spark-1.3",
+  "request_attempts": 3,
+  "prompt_tokens": 3316,
+  "completion_tokens": 10798,
+  "estimated_committed_usd": "0.05003650",
+  "is_invoice": false,
+  "requests": [
+    {
+      "attempt": 1,
+      "provider_status": "response_rejected",
+      "prompt_tokens": 1179,
+      "completion_tokens": 4096,
+      "estimated_committed_usd": "0.01888175"
+    },
+    {
+      "attempt": 2,
+      "provider_status": "succeeded",
+      "prompt_tokens": 1065,
+      "completion_tokens": 3249,
+      "estimated_committed_usd": "0.01513950"
+    },
+    {
+      "attempt": 3,
+      "provider_status": "succeeded",
+      "prompt_tokens": 1072,
+      "completion_tokens": 3453,
+      "estimated_committed_usd": "0.01601525"
+    }
+  ],
+  "original_paid_run_status": "request_limit_reached",
+  "original_paid_run_plan_sha256": "eb7f761ac26c7c65d43f732e21952b572dc273591b22482dd5444b8cd49afa67",
+  "original_implementation_preserved_locally": true,
+  "original_scope_rejections": "Both proposals used conditional expressions omitted from the new filter; no candidate ran in the original paid run.",
+  "integration_correction": "Allow ast.IfExp with the existing narrow grammar; add regression test; discover Python 3.11 portably. Saved proposal was not changed.",
+  "offline_recheck_new_paid_calls": 0,
+  "selected_proposal_attempt": 3,
+  "model_decision_matches_metered_ledger": true,
+  "proposal": {
+    "source_sha256": "03628263532c0da3dc56d97166cb1a3d89671ebee88af34692c9758d14dbb462",
+    "edits": [
+      {
+        "new": "        space_char = cls._get_space_char(encoding, character_map)\n        space_mapped = sub_type != \"Type0\" or any(v == \" \" for v in character_map.values())\n        if character_widths.get(\"default\", 0) == 0:\n            cls._add_default_width(character_widths, font_descriptor.flags, space_char if space_mapped else str())\n        space_width = cls._add_space_width(character_widths, font_descriptor.flags, space_char if space_mapped else str())",
+        "old": "        space_char = cls._get_space_char(encoding, character_map)\n        if character_widths.get(\"default\", 0) == 0:\n            cls._add_default_width(character_widths, font_descriptor.flags, space_char)\n        space_width = cls._add_space_width(character_widths, font_descriptor.flags, space_char)"
+      }
+    ],
+    "hypothesis": "Unresolved Type0 space falls back to chr(32), colliding with unused CID32 width. Guard both lookups so only a truly mapped space uses its width; otherwise force miss to default logic while keeping space_char a string."
+  },
+  "patch": "--- a/pypdf/generic/_font.py\n+++ b/pypdf/generic/_font.py\n@@ -475,9 +475,10 @@\n             font_descriptor = FontDescriptor(name=name)\n \n         space_char = cls._get_space_char(encoding, character_map)\n+        space_mapped = sub_type != \"Type0\" or any(v == \" \" for v in character_map.values())\n         if character_widths.get(\"default\", 0) == 0:\n-            cls._add_default_width(character_widths, font_descriptor.flags, space_char)\n-        space_width = cls._add_space_width(character_widths, font_descriptor.flags, space_char)\n+            cls._add_default_width(character_widths, font_descriptor.flags, space_char if space_mapped else str())\n+        space_width = cls._add_space_width(character_widths, font_descriptor.flags, space_char if space_mapped else str())\n \n         return cls(\n             name=name,\n",
+  "original_target_sha256": "03628263532c0da3dc56d97166cb1a3d89671ebee88af34692c9758d14dbb462",
+  "patched_target_sha256": "1182707265782fa056a2d07b6728b8fa2affa8140339c515532deafc76665dd8",
+  "baseline_search": {
+    "checks": 3,
+    "passed": 1,
+    "failed": 2
+  },
+  "baseline_validation": {
+    "checks": 26,
+    "passed": 15,
+    "failed": 11
+  },
+  "search": {
+    "checks": 3,
+    "passed": 3,
+    "failed": 0
+  },
+  "prewritten_validation": {
+    "checks": 26,
+    "passed": 26,
+    "failed": 0
+  },
+  "evaluator_sha256_unchanged_since_pre_model_freeze": true,
+  "validation_feedback_to_muse": false,
+  "search_and_validation_overlap": true,
+  "posthoc_selected_upstream_font_tests": {
+    "original_passed": 28,
+    "candidate_passed": 28,
+    "full_upstream_suite_run": false,
+    "earlier_harness_and_missing_fixture_logs_preserved": true
+  },
+  "project_tests": {
+    "run": 268,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "log": "runs/internet-pypdf-3978-recheck-02/project-tests-final.log"
+  },
+  "current_experiment_source_sha256": {
+    "scripts/pdf_space_pilot.py": "4ed5784bc6a719c9bf7d76e1f60be57464c08ac3ca6d2f3fc9cc2cdc8cda9399",
+    "scripts/pdf_space_evaluator.py": "9f7a4de5099d2dbef1b9e1978693c36468ee6b84dec3e376b627e5007a0ba2b8",
+    "scripts/pdf_space_recheck.py": "af42074ce4fdf8b415b5e6a229ac99ae46f8315abef47dd2032d88ea063432f5",
+    "tests/test_pdf_space_pilot.py": "b253b16bef99acf7abcbc1aa64ab8e531564c036a561157f5287ddae154cb647"
+  },
+  "sandbox_canaries": {
+    "outside_read": true,
+    "outside_write": true,
+    "inside_write": true,
+    "network": true,
+    "no_credential_environment": true
+  },
+  "investigation": {
+    "hard_ceiling_usd": "70",
+    "requests": 4,
+    "estimated_committed_usd": "0.05763175",
+    "pilot_ceiling_usd": "5",
+    "pilot_committed_usd": "0.05763175",
+    "uncertain_requests": 0
+  },
+  "new_paid_compute_and_search_usd": "0",
+  "input_downloads": {
+    "source.tar.gz": {
+      "url": "https://codeload.github.com/py-pdf/pypdf/tar.gz/0447b44c28facc5997d02d41cc7c3bb1cb535647",
+      "bytes": 10258866,
+      "sha256": "5768742ebb3b8af3fbd4c8e185d90b71e9655dfeffa78efc8c124c2803405394"
+    },
+    "minimal_bug.pdf": {
+      "url": "https://github.com/user-attachments/files/31231935/minimal_bug.pdf",
+      "bytes": 1478,
+      "sha256": "1c7697da2c64c58729d15407765d9f48022b9d1fe91a2a29aca2b8f73d74bf1f"
+    },
+    "minimal_ok.pdf": {
+      "url": "https://github.com/user-attachments/files/31231936/minimal_ok.pdf",
+      "bytes": 1469,
+      "sha256": "298e798f1b85f5a59d9b7e8bbdfb623d3c9fb001daa9ee23c1cb1997fbb32bce"
+    },
+    "xetex_lato.pdf": {
+      "url": "https://github.com/user-attachments/files/31232401/xetex_lato.pdf",
+      "bytes": 10539,
+      "sha256": "b948d6549f82c6ee202b7746bb301ac55a61a8a8905d4a982d526e6c857db5d7"
+    },
+    "issue.json": {
+      "url": "https://api.github.com/repos/py-pdf/pypdf/issues/3978",
+      "bytes": 4900,
+      "sha256": "d01ab6e28be6b99293a09669457ca1edb107e7c2170364188086c27a3cee37db"
+    }
+  },
+  "scope": "Fixes tested text spacing by avoiding an unrelated CID width and using the existing default-width fallback. Does not recover missing font metrics or prove all PDFs correct. Human/assistant integration corrected the new filter; not an unattended end-to-end repair.",
+  "upstream_pr_or_comment_sent": false,
+  "published_or_submitted": false,
+  "source_samples_and_private_journals_redistributed": false,
+  "previous_s09_archive_and_chemistry_video_unchanged": true
+}

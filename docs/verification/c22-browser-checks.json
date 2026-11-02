@@ -1,0 +1,50 @@
+{
+  "kind": "local_chrome_dashboard_checks",
+  "date": "2026-10-31",
+  "timezone": "America/New_York",
+  "started_at_utc": "2026-11-01T02:18:31.211Z",
+  "paid_calls": 0,
+  "checks": {
+    "snar-empty": {
+      "points": 0,
+      "failures": 0
+    },
+    "snar-recovery": {
+      "points": 11,
+      "failures": 1
+    },
+    "snar-unattainable": {
+      "points": 8,
+      "failures": 0
+    },
+    "synthetic-recovery": {
+      "points": 9,
+      "failures": 1
+    },
+    "test-malformed": "rejected",
+    "test-unsupported": "rejected",
+    "hostile_strings": "inert text",
+    "file_import_and_invalid_retention": "passed",
+    "drag_drop": "passed",
+    "download_exact_content": "passed",
+    "campaign_refresh": {
+      "before": 2,
+      "after": 6,
+      "failures": 1,
+      "constraint_changes": 1
+    },
+    "recorded_campaign": {
+      "file": "muse-final-recovery.json",
+      "points": 11,
+      "failures": 1,
+      "model_requests": 12,
+      "status": "budget_exhausted"
+    },
+    "width_360": "no horizontal page overflow",
+    "width_390": "no horizontal page overflow",
+    "width_768": "no horizontal page overflow",
+    "width_1280": "no horizontal page overflow",
+    "uncaught_browser_exceptions": []
+  },
+  "finished_at_utc": "2026-11-01T02:18:33.360Z"
+}

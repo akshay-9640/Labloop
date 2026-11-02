@@ -1,0 +1,158 @@
+{
+  "schema": "labloop.dashboard/2",
+  "exported_at": "2026-10-27T18:41:15.103729+00:00",
+  "campaign": {
+    "name": "snar-empty",
+    "created_at": "2026-10-27T18:41:15.103092+00:00",
+    "benchmark": "summit.snar",
+    "benchmark_kind": "simulated",
+    "planner": "compass-search",
+    "scenario": "clean",
+    "status": "ready",
+    "attempts": 0,
+    "experiment_budget": 12,
+    "config": {
+      "seed": 43000,
+      "experiment_budget": 12,
+      "target": 6000.0,
+      "max_waste": 0.42,
+      "planner": "compass-search",
+      "scenario": "clean",
+      "stop_on_target": false,
+      "benchmark": "snar",
+      "noise_level_percent": 0.0,
+      "max_e_factor": 20.0,
+      "model_budget_usd": 0.0,
+      "max_model_calls": 3,
+      "max_output_tokens": 2048,
+      "max_prompt_bytes": 24000
+    },
+    "domain": {
+      "schema": "labloop.domain/0.1",
+      "benchmark": {
+        "id": "summit.snar",
+        "kind": "simulated",
+        "implementation": "labloop.science.snar (LabLoop port; Summit is not installed or called)",
+        "adapter_version": "0.1.0",
+        "upstream_project": "summit",
+        "upstream_file": "summit/benchmarks/snar.py",
+        "source_commit": "1de682d05e97adcfb96cd8376e876cef2d6160d3",
+        "license": "MIT",
+        "notice": "labloop/science/snar.py docstring",
+        "citations": [
+          "10.1039/C6RE00109B",
+          "10.1002/cmtd.202000051"
+        ]
+      },
+      "controls": [
+        {
+          "name": "tau",
+          "unit": "min",
+          "lower": 0.5,
+          "upper": 2.0,
+          "description": "residence time"
+        },
+        {
+          "name": "equiv_pldn",
+          "unit": "mol/mol",
+          "lower": 1.0,
+          "upper": 5.0,
+          "description": "pyrrolidine equivalents relative to DFNB"
+        },
+        {
+          "name": "conc_dfnb",
+          "unit": "mol/L",
+          "lower": 0.1,
+          "upper": 0.5,
+          "description": "DFNB concentration at reactor inlet"
+        },
+        {
+          "name": "temperature",
+          "unit": "degC",
+          "lower": 30.0,
+          "upper": 120.0,
+          "description": "reactor temperature"
+        }
+      ],
+      "objectives": [
+        {
+          "name": "sty",
+          "unit": "kg m^-3 h^-1",
+          "direction": "maximize",
+          "sentinel": 1e-06
+        },
+        {
+          "name": "e_factor",
+          "unit": "kg/kg",
+          "direction": "minimize",
+          "sentinel": 1000.0
+        }
+      ],
+      "primary_objective": "sty",
+      "constraints": [
+        {
+          "name": "e_factor",
+          "op": "<=",
+          "value": 20.0,
+          "unit": "kg/kg",
+          "source": "scenario (illustrative demo limit, not a customer requirement)"
+        }
+      ],
+      "noise": {
+        "model": "multiplicative_gaussian_on_outlet_concentrations",
+        "level_percent": 0.0,
+        "seeded_by": "labloop: seed * 1000003 + attempt, private random.Random"
+      }
+    },
+    "current_constraints": [
+      {
+        "name": "e_factor",
+        "op": "<=",
+        "value": 20.0,
+        "unit": "kg/kg",
+        "source": "scenario (illustrative demo limit, not a customer requirement)"
+      }
+    ],
+    "model_provider": null
+  },
+  "summary": {
+    "measurements": 0,
+    "failures": 0,
+    "rejections": 0,
+    "objective": {
+      "name": "sty",
+      "unit": "kg m^-3 h^-1",
+      "direction": "maximize",
+      "sentinel": 1e-06
+    },
+    "target": 6000.0,
+    "best_feasible_attempt": null,
+    "best_feasible_value": null
+  },
+  "evidence": {
+    "kind": "simulated",
+    "label": "Mechanistic SnAr simulation; no physical measurements",
+    "physical_measurements": false,
+    "limitations": [
+      "Selected observations are not proof of an optimum or a physical result.",
+      "Two target-reaching readings are a smoke-test rule, not statistical confirmation.",
+      "This export establishes no LLM advantage over numerical baselines.",
+      "Model costs are estimates, not invoices or provider-enforced account limits.",
+      "Solver agreement is checked at 38 points, not proven across the domain.",
+      "Upstream mid-run concentration clamping is not copied; its isolated effect is unmeasured.",
+      "The compass-search baseline compares single readings and can chase noise."
+    ]
+  },
+  "model_usage": {
+    "request_attempts": 0,
+    "estimated_committed_usd": "0",
+    "uncertain_requests": 0,
+    "reported_prompt_tokens": 0,
+    "reported_completion_tokens": 0,
+    "is_invoice": false
+  },
+  "observations": [],
+  "failures": [],
+  "rejections": [],
+  "events": []
+}

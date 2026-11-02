@@ -1,0 +1,4165 @@
+{
+  "candidate": {
+    "dateutil_file": "<workspace>/runs/real-world-dateutil-01/candidate-01/dateutil/__init__.py",
+    "parser_sha256": "20dc4dc2bea915111d3b0b215bd6838e0e1564718631c3c670ae2a88b9202b4b",
+    "python": "3.9.6",
+    "returncode": 0,
+    "seconds": 0.178,
+    "six_file": "<workspace>/runs/real-world-dateutil-01/candidate-01/six.py",
+    "stderr_tail": "",
+    "vendor": "<workspace>/runs/real-world-dateutil-01/candidate-01",
+    "version": "2.9.0.post0"
+  },
+  "candidate_parser_differs_from_reference": true,
+  "checks": [
+    {
+      "category": "invalid_compact",
+      "expected": {
+        "kind": "parser_error"
+      },
+      "id": "invalid_compact-01",
+      "input": "2024-01-15T12:00:00+0060",
+      "kwargs": {},
+      "observed": {
+        "exception": "ParserError",
+        "message": "Unknown string format: 2024-01-15T12:00:00+0060",
+        "mro": [
+          "ParserError",
+          "ValueError",
+          "Exception",
+          "BaseException",
+          "object"
+        ],
+        "outcome": "raised",
+        "parser_error": true
+      },
+      "reason": "ParserError during parse",
+      "required": true,
+      "status": "pass"
+    },
+    {
+      "category": "invalid_compact",
+      "expected": {
+        "kind": "parser_error"
+      },
+      "id": "invalid_compact-02",
+      "input": "2024-01-15T12:00:00+0061",
+      "kwargs": {},
+      "observed": {
+        "exception": "ParserError",
+        "message": "Unknown string format: 2024-01-15T12:00:00+0061",
+        "mro": [
+          "ParserError",
+          "ValueError",
+          "Exception",
+          "BaseException",
+          "object"
+        ],
+        "outcome": "raised",
+        "parser_error": true
+      },
+      "reason": "ParserError during parse",
+      "required": true,
+      "status": "pass"
+    },
+    {
+      "category": "invalid_compact",
+      "expected": {
+        "kind": "parser_error"
+      },
+      "id": "invalid_compact-03",
+      "input": "2024-01-15T12:00:00+0099",
+      "kwargs": {},
+      "observed": {
+        "exception": "ParserError",
+        "message": "Unknown string format: 2024-01-15T12:00:00+0099",
+        "mro": [
+          "ParserError",
+          "ValueError",
+          "Exception",
+          "BaseException",
+          "object"
+        ],
+        "outcome": "raised",
+        "parser_error": true
+      },
+      "reason": "ParserError during parse",
+      "required": true,
+      "status": "pass"
+    },
+    {
+      "category": "invalid_compact",
+      "expected": {
+        "kind": "parser_error"
+      },
+      "id": "invalid_compact-04",
+      "input": "2024-01-15T12:00:00+0560",
+      "kwargs": {},
+      "observed": {
+        "exception": "ParserError",
+        "message": "Unknown string format: 2024-01-15T12:00:00+0560",
+        "mro": [
+          "ParserError",
+          "ValueError",
+          "Exception",
+          "BaseException",
+          "object"
+        ],
+        "outcome": "raised",
+        "parser_error": true
+      },
+      "reason": "ParserError during parse",
+      "required": true,
+      "status": "pass"
+    },
+    {
+      "category": "invalid_compact",
+      "expected": {
+        "kind": "parser_error"
+      },
+      "id": "invalid_compact-05",
+      "input": "2024-01-15T12:00:00+2360",
+      "kwargs": {},
+      "observed": {
+        "exception": "ParserError",
+        "message": "Unknown string format: 2024-01-15T12:00:00+2360",
+        "mro": [
+          "ParserError",
+          "ValueError",
+          "Exception",
+          "BaseException",
+          "object"
+        ],
+        "outcome": "raised",
+        "parser_error": true
+      },
+      "reason": "ParserError during parse",
+      "required": true,
+      "status": "pass"
+    },
+    {
+      "category": "invalid_compact",
+      "expected": {
+        "kind": "parser_error"
+      },
+      "id": "invalid_compact-06",
+      "input": "2024-01-15T12:00:00+2400",
+      "kwargs": {},
+      "observed": {
+        "exception": "ParserError",
+        "message": "Unknown string format: 2024-01-15T12:00:00+2400",
+        "mro": [
+          "ParserError",
+          "ValueError",
+          "Exception",
+          "BaseException",
+          "object"
+        ],
+        "outcome": "raised",
+        "parser_error": true
+      },
+      "reason": "ParserError during parse",
+      "required": true,
+      "status": "pass"
+    },
+    {
+      "category": "invalid_compact",
+      "expected": {
+        "kind": "parser_error"
+      },
+      "id": "invalid_compact-07",
+      "input": "2024-01-15T12:00:00+2459",
+      "kwargs": {},
+      "observed": {
+        "exception": "ParserError",
+        "message": "Unknown string format: 2024-01-15T12:00:00+2459",
+        "mro": [
+          "ParserError",
+          "ValueError",
+          "Exception",
+          "BaseException",
+          "object"
+        ],
+        "outcome": "raised",
+        "parser_error": true
+      },
+      "reason": "ParserError during parse",
+      "required": true,
+      "status": "pass"
+    },
+    {
+      "category": "invalid_compact",
+      "expected": {
+        "kind": "parser_error"
+      },
+      "id": "invalid_compact-08",
+      "input": "2024-01-15T12:00:00+9900",
+      "kwargs": {},
+      "observed": {
+        "exception": "ParserError",
+        "message": "Unknown string format: 2024-01-15T12:00:00+9900",
+        "mro": [
+          "ParserError",
+          "ValueError",
+          "Exception",
+          "BaseException",
+          "object"
+        ],
+        "outcome": "raised",
+        "parser_error": true
+      },
+      "reason": "ParserError during parse",
+      "required": true,
+      "status": "pass"
+    },
+    {
+      "category": "invalid_colon",
+      "expected": {
+        "kind": "parser_error"
+      },
+      "id": "invalid_colon-01",
+      "input": "2024-01-15T12:00:00+00:60",
+      "kwargs": {},
+      "observed": {
+        "exception": "ParserError",
+        "message": "Unknown string format: 2024-01-15T12:00:00+00:60",
+        "mro": [
+          "ParserError",
+          "ValueError",
+          "Exception",
+          "BaseException",
+          "object"
+        ],
+        "outcome": "raised",
+        "parser_error": true
+      },
+      "reason": "ParserError during parse",
+      "required": true,
+      "status": "pass"
+    },
+    {
+      "category": "invalid_colon",
+      "expected": {
+        "kind": "parser_error"
+      },
+      "id": "invalid_colon-02",
+      "input": "2024-01-15T12:00:00+05:99",
+      "kwargs": {},
+      "observed": {
+        "exception": "ParserError",
+        "message": "Unknown string format: 2024-01-15T12:00:00+05:99",
+        "mro": [
+          "ParserError",
+          "ValueError",
+          "Exception",
+          "BaseException",
+          "object"
+        ],
+        "outcome": "raised",
+        "parser_error": true
+      },
+      "reason": "ParserError during parse",
+      "required": true,
+      "status": "pass"
+    },
+    {
+      "category": "invalid_colon",
+      "expected": {
+        "kind": "parser_error"
+      },
+      "id": "invalid_colon-03",
+      "input": "2024-01-15T12:00:00+23:60",
+      "kwargs": {},
+      "observed": {
+        "exception": "ParserError",
+        "message": "Unknown string format: 2024-01-15T12:00:00+23:60",
+        "mro": [
+          "ParserError",
+          "ValueError",
+          "Exception",
+          "BaseException",
+          "object"
+        ],
+        "outcome": "raised",
+        "parser_error": true
+      },
+      "reason": "ParserError during parse",
+      "required": true,
+      "status": "pass"
+    },
+    {
+      "category": "invalid_colon",
+      "expected": {
+        "kind": "parser_error"
+      },
+      "id": "invalid_colon-04",
+      "input": "2024-01-15T12:00:00+24:00",
+      "kwargs": {},
+      "observed": {
+        "exception": "ParserError",
+        "message": "Unknown string format: 2024-01-15T12:00:00+24:00",
+        "mro": [
+          "ParserError",
+          "ValueError",
+          "Exception",
+          "BaseException",
+          "object"
+        ],
+        "outcome": "raised",
+        "parser_error": true
+      },
+      "reason": "ParserError during parse",
+      "required": true,
+      "status": "pass"
+    },
+    {
+      "category": "invalid_colon",
+      "expected": {
+        "kind": "parser_error"
+      },
+      "id": "invalid_colon-05",
+      "input": "2024-01-15T12:00:00+99:00",
+      "kwargs": {},
+      "observed": {
+        "exception": "ParserError",
+        "message": "Unknown string format: 2024-01-15T12:00:00+99:00",
+        "mro": [
+          "ParserError",
+          "ValueError",
+          "Exception",
+          "BaseException",
+          "object"
+        ],
+        "outcome": "raised",
+        "parser_error": true
+      },
+      "reason": "ParserError during parse",
+      "required": true,
+      "status": "pass"
+    },
+    {
+      "category": "invalid_compact",
+      "expected": {
+        "kind": "parser_error"
+      },
+      "id": "invalid_compact-09",
+      "input": "2024-01-15T12:00:00-0060",
+      "kwargs": {},
+      "observed": {
+        "exception": "ParserError",
+        "message": "Unknown string format: 2024-01-15T12:00:00-0060",
+        "mro": [
+          "ParserError",
+          "ValueError",
+          "Exception",
+          "BaseException",
+          "object"
+        ],
+        "outcome": "raised",
+        "parser_error": true
+      },
+      "reason": "ParserError during parse",
+      "required": true,
+      "status": "pass"
+    },
+    {
+      "category": "invalid_compact",
+      "expected": {
+        "kind": "parser_error"
+      },
+      "id": "invalid_compact-10",
+      "input": "2024-01-15T12:00:00-0061",
+      "kwargs": {},
+      "observed": {
+        "exception": "ParserError",
+        "message": "Unknown string format: 2024-01-15T12:00:00-0061",
+        "mro": [
+          "ParserError",
+          "ValueError",
+          "Exception",
+          "BaseException",
+          "object"
+        ],
+        "outcome": "raised",
+        "parser_error": true
+      },
+      "reason": "ParserError during parse",
+      "required": true,
+      "status": "pass"
+    },
+    {
+      "category": "invalid_compact",
+      "expected": {
+        "kind": "parser_error"
+      },
+      "id": "invalid_compact-11",
+      "input": "2024-01-15T12:00:00-0099",
+      "kwargs": {},
+      "observed": {
+        "exception": "ParserError",
+        "message": "Unknown string format: 2024-01-15T12:00:00-0099",
+        "mro": [
+          "ParserError",
+          "ValueError",
+          "Exception",
+          "BaseException",
+          "object"
+        ],
+        "outcome": "raised",
+        "parser_error": true
+      },
+      "reason": "ParserError during parse",
+      "required": true,
+      "status": "pass"
+    },
+    {
+      "category": "invalid_compact",
+      "expected": {
+        "kind": "parser_error"
+      },
+      "id": "invalid_compact-12",
+      "input": "2024-01-15T12:00:00-0560",
+      "kwargs": {},
+      "observed": {
+        "exception": "ParserError",
+        "message": "Unknown string format: 2024-01-15T12:00:00-0560",
+        "mro": [
+          "ParserError",
+          "ValueError",
+          "Exception",
+          "BaseException",
+          "object"
+        ],
+        "outcome": "raised",
+        "parser_error": true
+      },
+      "reason": "ParserError during parse",
+      "required": true,
+      "status": "pass"
+    },
+    {
+      "category": "invalid_compact",
+      "expected": {
+        "kind": "parser_error"
+      },
+      "id": "invalid_compact-13",
+      "input": "2024-01-15T12:00:00-2360",
+      "kwargs": {},
+      "observed": {
+        "exception": "ParserError",
+        "message": "Unknown string format: 2024-01-15T12:00:00-2360",
+        "mro": [
+          "ParserError",
+          "ValueError",
+          "Exception",
+          "BaseException",
+          "object"
+        ],
+        "outcome": "raised",
+        "parser_error": true
+      },
+      "reason": "ParserError during parse",
+      "required": true,
+      "status": "pass"
+    },
+    {
+      "category": "invalid_compact",
+      "expected": {
+        "kind": "parser_error"
+      },
+      "id": "invalid_compact-14",
+      "input": "2024-01-15T12:00:00-2400",
+      "kwargs": {},
+      "observed": {
+        "exception": "ParserError",
+        "message": "Unknown string format: 2024-01-15T12:00:00-2400",
+        "mro": [
+          "ParserError",
+          "ValueError",
+          "Exception",
+          "BaseException",
+          "object"
+        ],
+        "outcome": "raised",
+        "parser_error": true
+      },
+      "reason": "ParserError during parse",
+      "required": true,
+      "status": "pass"
+    },
+    {
+      "category": "invalid_compact",
+      "expected": {
+        "kind": "parser_error"
+      },
+      "id": "invalid_compact-15",
+      "input": "2024-01-15T12:00:00-2459",
+      "kwargs": {},
+      "observed": {
+        "exception": "ParserError",
+        "message": "Unknown string format: 2024-01-15T12:00:00-2459",
+        "mro": [
+          "ParserError",
+          "ValueError",
+          "Exception",
+          "BaseException",
+          "object"
+        ],
+        "outcome": "raised",
+        "parser_error": true
+      },
+      "reason": "ParserError during parse",
+      "required": true,
+      "status": "pass"
+    },
+    {
+      "category": "invalid_compact",
+      "expected": {
+        "kind": "parser_error"
+      },
+      "id": "invalid_compact-16",
+      "input": "2024-01-15T12:00:00-9900",
+      "kwargs": {},
+      "observed": {
+        "exception": "ParserError",
+        "message": "Unknown string format: 2024-01-15T12:00:00-9900",
+        "mro": [
+          "ParserError",
+          "ValueError",
+          "Exception",
+          "BaseException",
+          "object"
+        ],
+        "outcome": "raised",
+        "parser_error": true
+      },
+      "reason": "ParserError during parse",
+      "required": true,
+      "status": "pass"
+    },
+    {
+      "category": "invalid_colon",
+      "expected": {
+        "kind": "parser_error"
+      },
+      "id": "invalid_colon-06",
+      "input": "2024-01-15T12:00:00-00:60",
+      "kwargs": {},
+      "observed": {
+        "exception": "ParserError",
+        "message": "Unknown string format: 2024-01-15T12:00:00-00:60",
+        "mro": [
+          "ParserError",
+          "ValueError",
+          "Exception",
+          "BaseException",
+          "object"
+        ],
+        "outcome": "raised",
+        "parser_error": true
+      },
+      "reason": "ParserError during parse",
+      "required": true,
+      "status": "pass"
+    },
+    {
+      "category": "invalid_colon",
+      "expected": {
+        "kind": "parser_error"
+      },
+      "id": "invalid_colon-07",
+      "input": "2024-01-15T12:00:00-05:99",
+      "kwargs": {},
+      "observed": {
+        "exception": "ParserError",
+        "message": "Unknown string format: 2024-01-15T12:00:00-05:99",
+        "mro": [
+          "ParserError",
+          "ValueError",
+          "Exception",
+          "BaseException",
+          "object"
+        ],
+        "outcome": "raised",
+        "parser_error": true
+      },
+      "reason": "ParserError during parse",
+      "required": true,
+      "status": "pass"
+    },
+    {
+      "category": "invalid_colon",
+      "expected": {
+        "kind": "parser_error"
+      },
+      "id": "invalid_colon-08",
+      "input": "2024-01-15T12:00:00-23:60",
+      "kwargs": {},
+      "observed": {
+        "exception": "ParserError",
+        "message": "Unknown string format: 2024-01-15T12:00:00-23:60",
+        "mro": [
+          "ParserError",
+          "ValueError",
+          "Exception",
+          "BaseException",
+          "object"
+        ],
+        "outcome": "raised",
+        "parser_error": true
+      },
+      "reason": "ParserError during parse",
+      "required": true,
+      "status": "pass"
+    },
+    {
+      "category": "invalid_colon",
+      "expected": {
+        "kind": "parser_error"
+      },
+      "id": "invalid_colon-09",
+      "input": "2024-01-15T12:00:00-24:00",
+      "kwargs": {},
+      "observed": {
+        "exception": "ParserError",
+        "message": "Unknown string format: 2024-01-15T12:00:00-24:00",
+        "mro": [
+          "ParserError",
+          "ValueError",
+          "Exception",
+          "BaseException",
+          "object"
+        ],
+        "outcome": "raised",
+        "parser_error": true
+      },
+      "reason": "ParserError during parse",
+      "required": true,
+      "status": "pass"
+    },
+    {
+      "category": "invalid_colon",
+      "expected": {
+        "kind": "parser_error"
+      },
+      "id": "invalid_colon-10",
+      "input": "2024-01-15T12:00:00-99:00",
+      "kwargs": {},
+      "observed": {
+        "exception": "ParserError",
+        "message": "Unknown string format: 2024-01-15T12:00:00-99:00",
+        "mro": [
+          "ParserError",
+          "ValueError",
+          "Exception",
+          "BaseException",
+          "object"
+        ],
+        "outcome": "raised",
+        "parser_error": true
+      },
+      "reason": "ParserError during parse",
+      "required": true,
+      "status": "pass"
+    },
+    {
+      "category": "invalid_layout",
+      "expected": {
+        "kind": "parser_error"
+      },
+      "id": "invalid_layout-01",
+      "input": "Mon, 15 Jan 2024 12:00:00 +0060",
+      "kwargs": {},
+      "observed": {
+        "exception": "ParserError",
+        "message": "Unknown string format: Mon, 15 Jan 2024 12:00:00 +0060",
+        "mro": [
+          "ParserError",
+          "ValueError",
+          "Exception",
+          "BaseException",
+          "object"
+        ],
+        "outcome": "raised",
+        "parser_error": true
+      },
+      "reason": "ParserError during parse",
+      "required": true,
+      "status": "pass"
+    },
+    {
+      "category": "invalid_layout",
+      "expected": {
+        "kind": "parser_error"
+      },
+      "id": "invalid_layout-02",
+      "input": "2024-01-15 12:00:00 -0099",
+      "kwargs": {},
+      "observed": {
+        "exception": "ParserError",
+        "message": "Unknown string format: 2024-01-15 12:00:00 -0099",
+        "mro": [
+          "ParserError",
+          "ValueError",
+          "Exception",
+          "BaseException",
+          "object"
+        ],
+        "outcome": "raised",
+        "parser_error": true
+      },
+      "reason": "ParserError during parse",
+      "required": true,
+      "status": "pass"
+    },
+    {
+      "category": "invalid_layout",
+      "expected": {
+        "kind": "parser_error"
+      },
+      "id": "invalid_layout-03",
+      "input": "15 January 2024 12:00 +23:60",
+      "kwargs": {},
+      "observed": {
+        "exception": "ParserError",
+        "message": "Unknown string format: 15 January 2024 12:00 +23:60",
+        "mro": [
+          "ParserError",
+          "ValueError",
+          "Exception",
+          "BaseException",
+          "object"
+        ],
+        "outcome": "raised",
+        "parser_error": true
+      },
+      "reason": "ParserError during parse",
+      "required": true,
+      "status": "pass"
+    },
+    {
+      "category": "invalid_layout",
+      "expected": {
+        "kind": "parser_error"
+      },
+      "id": "invalid_layout-04",
+      "input": "2024-01-15T12:00:00.250+0075",
+      "kwargs": {},
+      "observed": {
+        "exception": "ParserError",
+        "message": "Unknown string format: 2024-01-15T12:00:00.250+0075",
+        "mro": [
+          "ParserError",
+          "ValueError",
+          "Exception",
+          "BaseException",
+          "object"
+        ],
+        "outcome": "raised",
+        "parser_error": true
+      },
+      "reason": "ParserError during parse",
+      "required": true,
+      "status": "pass"
+    },
+    {
+      "category": "invalid_layout",
+      "expected": {
+        "kind": "parser_error"
+      },
+      "id": "invalid_layout-05",
+      "input": "2024-01-15 12:00 UTC+0060",
+      "kwargs": {},
+      "observed": {
+        "exception": "ParserError",
+        "message": "Unknown string format: 2024-01-15 12:00 UTC+0060",
+        "mro": [
+          "ParserError",
+          "ValueError",
+          "Exception",
+          "BaseException",
+          "object"
+        ],
+        "outcome": "raised",
+        "parser_error": true
+      },
+      "reason": "ParserError during parse",
+      "required": true,
+      "status": "pass"
+    },
+    {
+      "category": "invalid_hour_only",
+      "expected": {
+        "kind": "parser_error"
+      },
+      "id": "invalid_hour_only-01",
+      "input": "2024-01-15T12:00:00+24",
+      "kwargs": {},
+      "observed": {
+        "exception": "ParserError",
+        "message": "Unknown string format: 2024-01-15T12:00:00+24",
+        "mro": [
+          "ParserError",
+          "ValueError",
+          "Exception",
+          "BaseException",
+          "object"
+        ],
+        "outcome": "raised",
+        "parser_error": true
+      },
+      "reason": "ParserError during parse",
+      "required": false,
+      "status": "pass"
+    },
+    {
+      "category": "invalid_hour_only",
+      "expected": {
+        "kind": "parser_error"
+      },
+      "id": "invalid_hour_only-02",
+      "input": "2024-01-15T12:00:00-25",
+      "kwargs": {},
+      "observed": {
+        "exception": "ParserError",
+        "message": "Unknown string format: 2024-01-15T12:00:00-25",
+        "mro": [
+          "ParserError",
+          "ValueError",
+          "Exception",
+          "BaseException",
+          "object"
+        ],
+        "outcome": "raised",
+        "parser_error": true
+      },
+      "reason": "ParserError during parse",
+      "required": false,
+      "status": "pass"
+    },
+    {
+      "category": "invalid_hour_only",
+      "expected": {
+        "kind": "parser_error"
+      },
+      "id": "invalid_hour_only-03",
+      "input": "2024-01-15T12:00:00+99",
+      "kwargs": {},
+      "observed": {
+        "exception": "ParserError",
+        "message": "Unknown string format: 2024-01-15T12:00:00+99",
+        "mro": [
+          "ParserError",
+          "ValueError",
+          "Exception",
+          "BaseException",
+          "object"
+        ],
+        "outcome": "raised",
+        "parser_error": true
+      },
+      "reason": "ParserError during parse",
+      "required": false,
+      "status": "pass"
+    },
+    {
+      "category": "valid_offset",
+      "expected": {
+        "fields": [
+          2024,
+          1,
+          15,
+          12,
+          0,
+          0,
+          0
+        ],
+        "kind": "datetime",
+        "offset_minutes": 0
+      },
+      "id": "valid_offset-01",
+      "input": "2024-01-15T12:00:00+0000",
+      "kwargs": {},
+      "matches_reference": true,
+      "observed": {
+        "aware": true,
+        "fields": [
+          2024,
+          1,
+          15,
+          12,
+          0,
+          0,
+          0
+        ],
+        "offset_seconds": 0.0,
+        "outcome": "returned",
+        "repr": "datetime.datetime(2024, 1, 15, 12, 0, tzinfo=tzlocal())",
+        "timestamp": 1705320000.0,
+        "type": "datetime",
+        "utc": "2024-01-15T12:00:00+00:00"
+      },
+      "reason": "fields, offset and timestamp match",
+      "reference_observed": {
+        "aware": true,
+        "fields": [
+          2024,
+          1,
+          15,
+          12,
+          0,
+          0,
+          0
+        ],
+        "offset_seconds": 0.0,
+        "outcome": "returned",
+        "repr": "datetime.datetime(2024, 1, 15, 12, 0, tzinfo=tzlocal())",
+        "timestamp": 1705320000.0,
+        "type": "datetime",
+        "utc": "2024-01-15T12:00:00+00:00"
+      },
+      "required": true,
+      "status": "pass"
+    },
+    {
+      "category": "valid_offset",
+      "expected": {
+        "fields": [
+          2024,
+          1,
+          15,
+          12,
+          0,
+          0,
+          0
+        ],
+        "kind": "datetime",
+        "offset_minutes": 0
+      },
+      "id": "valid_offset-02",
+      "input": "2024-01-15T12:00:00-0000",
+      "kwargs": {},
+      "matches_reference": true,
+      "observed": {
+        "aware": true,
+        "fields": [
+          2024,
+          1,
+          15,
+          12,
+          0,
+          0,
+          0
+        ],
+        "offset_seconds": 0.0,
+        "outcome": "returned",
+        "repr": "datetime.datetime(2024, 1, 15, 12, 0, tzinfo=tzlocal())",
+        "timestamp": 1705320000.0,
+        "type": "datetime",
+        "utc": "2024-01-15T12:00:00+00:00"
+      },
+      "reason": "fields, offset and timestamp match",
+      "reference_observed": {
+        "aware": true,
+        "fields": [
+          2024,
+          1,
+          15,
+          12,
+          0,
+          0,
+          0
+        ],
+        "offset_seconds": 0.0,
+        "outcome": "returned",
+        "repr": "datetime.datetime(2024, 1, 15, 12, 0, tzinfo=tzlocal())",
+        "timestamp": 1705320000.0,
+        "type": "datetime",
+        "utc": "2024-01-15T12:00:00+00:00"
+      },
+      "required": true,
+      "status": "pass"
+    },
+    {
+      "category": "valid_offset",
+      "expected": {
+        "fields": [
+          2024,
+          1,
+          15,
+          12,
+          0,
+          0,
+          0
+        ],
+        "kind": "datetime",
+        "offset_minutes": 0
+      },
+      "id": "valid_offset-03",
+      "input": "2024-01-15T12:00:00+00:00",
+      "kwargs": {},
+      "matches_reference": true,
+      "observed": {
+        "aware": true,
+        "fields": [
+          2024,
+          1,
+          15,
+          12,
+          0,
+          0,
+          0
+        ],
+        "offset_seconds": 0.0,
+        "outcome": "returned",
+        "repr": "datetime.datetime(2024, 1, 15, 12, 0, tzinfo=tzlocal())",
+        "timestamp": 1705320000.0,
+        "type": "datetime",
+        "utc": "2024-01-15T12:00:00+00:00"
+      },
+      "reason": "fields, offset and timestamp match",
+      "reference_observed": {
+        "aware": true,
+        "fields": [
+          2024,
+          1,
+          15,
+          12,
+          0,
+          0,
+          0
+        ],
+        "offset_seconds": 0.0,
+        "outcome": "returned",
+        "repr": "datetime.datetime(2024, 1, 15, 12, 0, tzinfo=tzlocal())",
+        "timestamp": 1705320000.0,
+        "type": "datetime",
+        "utc": "2024-01-15T12:00:00+00:00"
+      },
+      "required": true,
+      "status": "pass"
+    },
+    {
+      "category": "valid_offset",
+      "expected": {
+        "fields": [
+          2024,
+          1,
+          15,
+          12,
+          0,
+          0,
+          0
+        ],
+        "kind": "datetime",
+        "offset_minutes": 59
+      },
+      "id": "valid_offset-04",
+      "input": "2024-01-15T12:00:00+0059",
+      "kwargs": {},
+      "matches_reference": true,
+      "observed": {
+        "aware": true,
+        "fields": [
+          2024,
+          1,
+          15,
+          12,
+          0,
+          0,
+          0
+        ],
+        "offset_seconds": 3540.0,
+        "outcome": "returned",
+        "repr": "datetime.datetime(2024, 1, 15, 12, 0, tzinfo=tzoffset(None, 3540))",
+        "timestamp": 1705316460.0,
+        "type": "datetime",
+        "utc": "2024-01-15T11:01:00+00:00"
+      },
+      "reason": "fields, offset and timestamp match",
+      "reference_observed": {
+        "aware": true,
+        "fields": [
+          2024,
+          1,
+          15,
+          12,
+          0,
+          0,
+          0
+        ],
+        "offset_seconds": 3540.0,
+        "outcome": "returned",
+        "repr": "datetime.datetime(2024, 1, 15, 12, 0, tzinfo=tzoffset(None, 3540))",
+        "timestamp": 1705316460.0,
+        "type": "datetime",
+        "utc": "2024-01-15T11:01:00+00:00"
+      },
+      "required": true,
+      "status": "pass"
+    },
+    {
+      "category": "valid_offset",
+      "expected": {
+        "fields": [
+          2024,
+          1,
+          15,
+          12,
+          0,
+          0,
+          0
+        ],
+        "kind": "datetime",
+        "offset_minutes": -59
+      },
+      "id": "valid_offset-05",
+      "input": "2024-01-15T12:00:00-0059",
+      "kwargs": {},
+      "matches_reference": true,
+      "observed": {
+        "aware": true,
+        "fields": [
+          2024,
+          1,
+          15,
+          12,
+          0,
+          0,
+          0
+        ],
+        "offset_seconds": -3540.0,
+        "outcome": "returned",
+        "repr": "datetime.datetime(2024, 1, 15, 12, 0, tzinfo=tzoffset(None, -3540))",
+        "timestamp": 1705323540.0,
+        "type": "datetime",
+        "utc": "2024-01-15T12:59:00+00:00"
+      },
+      "reason": "fields, offset and timestamp match",
+      "reference_observed": {
+        "aware": true,
+        "fields": [
+          2024,
+          1,
+          15,
+          12,
+          0,
+          0,
+          0
+        ],
+        "offset_seconds": -3540.0,
+        "outcome": "returned",
+        "repr": "datetime.datetime(2024, 1, 15, 12, 0, tzinfo=tzoffset(None, -3540))",
+        "timestamp": 1705323540.0,
+        "type": "datetime",
+        "utc": "2024-01-15T12:59:00+00:00"
+      },
+      "required": true,
+      "status": "pass"
+    },
+    {
+      "category": "valid_offset",
+      "expected": {
+        "fields": [
+          2024,
+          1,
+          15,
+          12,
+          0,
+          0,
+          0
+        ],
+        "kind": "datetime",
+        "offset_minutes": 60
+      },
+      "id": "valid_offset-06",
+      "input": "2024-01-15T12:00:00+0100",
+      "kwargs": {},
+      "matches_reference": true,
+      "observed": {
+        "aware": true,
+        "fields": [
+          2024,
+          1,
+          15,
+          12,
+          0,
+          0,
+          0
+        ],
+        "offset_seconds": 3600.0,
+        "outcome": "returned",
+        "repr": "datetime.datetime(2024, 1, 15, 12, 0, tzinfo=tzoffset(None, 3600))",
+        "timestamp": 1705316400.0,
+        "type": "datetime",
+        "utc": "2024-01-15T11:00:00+00:00"
+      },
+      "reason": "fields, offset and timestamp match",
+      "reference_observed": {
+        "aware": true,
+        "fields": [
+          2024,
+          1,
+          15,
+          12,
+          0,
+          0,
+          0
+        ],
+        "offset_seconds": 3600.0,
+        "outcome": "returned",
+        "repr": "datetime.datetime(2024, 1, 15, 12, 0, tzinfo=tzoffset(None, 3600))",
+        "timestamp": 1705316400.0,
+        "type": "datetime",
+        "utc": "2024-01-15T11:00:00+00:00"
+      },
+      "required": true,
+      "status": "pass"
+    },
+    {
+      "category": "valid_offset",
+      "expected": {
+        "fields": [
+          2024,
+          1,
+          15,
+          12,
+          0,
+          0,
+          0
+        ],
+        "kind": "datetime",
+        "offset_minutes": -60
+      },
+      "id": "valid_offset-07",
+      "input": "2024-01-15T12:00:00-0100",
+      "kwargs": {},
+      "matches_reference": true,
+      "observed": {
+        "aware": true,
+        "fields": [
+          2024,
+          1,
+          15,
+          12,
+          0,
+          0,
+          0
+        ],
+        "offset_seconds": -3600.0,
+        "outcome": "returned",
+        "repr": "datetime.datetime(2024, 1, 15, 12, 0, tzinfo=tzoffset(None, -3600))",
+        "timestamp": 1705323600.0,
+        "type": "datetime",
+        "utc": "2024-01-15T13:00:00+00:00"
+      },
+      "reason": "fields, offset and timestamp match",
+      "reference_observed": {
+        "aware": true,
+        "fields": [
+          2024,
+          1,
+          15,
+          12,
+          0,
+          0,
+          0
+        ],
+        "offset_seconds": -3600.0,
+        "outcome": "returned",
+        "repr": "datetime.datetime(2024, 1, 15, 12, 0, tzinfo=tzoffset(None, -3600))",
+        "timestamp": 1705323600.0,
+        "type": "datetime",
+        "utc": "2024-01-15T13:00:00+00:00"
+      },
+      "required": true,
+      "status": "pass"
+    },
+    {
+      "category": "valid_offset",
+      "expected": {
+        "fields": [
+          2024,
+          1,
+          15,
+          12,
+          0,
+          0,
+          0
+        ],
+        "kind": "datetime",
+        "offset_minutes": 330
+      },
+      "id": "valid_offset-08",
+      "input": "2024-01-15T12:00:00+0530",
+      "kwargs": {},
+      "matches_reference": true,
+      "observed": {
+        "aware": true,
+        "fields": [
+          2024,
+          1,
+          15,
+          12,
+          0,
+          0,
+          0
+        ],
+        "offset_seconds": 19800.0,
+        "outcome": "returned",
+        "repr": "datetime.datetime(2024, 1, 15, 12, 0, tzinfo=tzoffset(None, 19800))",
+        "timestamp": 1705300200.0,
+        "type": "datetime",
+        "utc": "2024-01-15T06:30:00+00:00"
+      },
+      "reason": "fields, offset and timestamp match",
+      "reference_observed": {
+        "aware": true,
+        "fields": [
+          2024,
+          1,
+          15,
+          12,
+          0,
+          0,
+          0
+        ],
+        "offset_seconds": 19800.0,
+        "outcome": "returned",
+        "repr": "datetime.datetime(2024, 1, 15, 12, 0, tzinfo=tzoffset(None, 19800))",
+        "timestamp": 1705300200.0,
+        "type": "datetime",
+        "utc": "2024-01-15T06:30:00+00:00"
+      },
+      "required": true,
+      "status": "pass"
+    },
+    {
+      "category": "valid_offset",
+      "expected": {
+        "fields": [
+          2024,
+          1,
+          15,
+          12,
+          0,
+          0,
+          0
+        ],
+        "kind": "datetime",
+        "offset_minutes": 330
+      },
+      "id": "valid_offset-09",
+      "input": "2024-01-15T12:00:00+05:30",
+      "kwargs": {},
+      "matches_reference": true,
+      "observed": {
+        "aware": true,
+        "fields": [
+          2024,
+          1,
+          15,
+          12,
+          0,
+          0,
+          0
+        ],
+        "offset_seconds": 19800.0,
+        "outcome": "returned",
+        "repr": "datetime.datetime(2024, 1, 15, 12, 0, tzinfo=tzoffset(None, 19800))",
+        "timestamp": 1705300200.0,
+        "type": "datetime",
+        "utc": "2024-01-15T06:30:00+00:00"
+      },
+      "reason": "fields, offset and timestamp match",
+      "reference_observed": {
+        "aware": true,
+        "fields": [
+          2024,
+          1,
+          15,
+          12,
+          0,
+          0,
+          0
+        ],
+        "offset_seconds": 19800.0,
+        "outcome": "returned",
+        "repr": "datetime.datetime(2024, 1, 15, 12, 0, tzinfo=tzoffset(None, 19800))",
+        "timestamp": 1705300200.0,
+        "type": "datetime",
+        "utc": "2024-01-15T06:30:00+00:00"
+      },
+      "required": true,
+      "status": "pass"
+    },
+    {
+      "category": "valid_offset",
+      "expected": {
+        "fields": [
+          2024,
+          1,
+          15,
+          12,
+          0,
+          0,
+          0
+        ],
+        "kind": "datetime",
+        "offset_minutes": -210
+      },
+      "id": "valid_offset-10",
+      "input": "2024-01-15T12:00:00-0330",
+      "kwargs": {},
+      "matches_reference": true,
+      "observed": {
+        "aware": true,
+        "fields": [
+          2024,
+          1,
+          15,
+          12,
+          0,
+          0,
+          0
+        ],
+        "offset_seconds": -12600.0,
+        "outcome": "returned",
+        "repr": "datetime.datetime(2024, 1, 15, 12, 0, tzinfo=tzoffset(None, -12600))",
+        "timestamp": 1705332600.0,
+        "type": "datetime",
+        "utc": "2024-01-15T15:30:00+00:00"
+      },
+      "reason": "fields, offset and timestamp match",
+      "reference_observed": {
+        "aware": true,
+        "fields": [
+          2024,
+          1,
+          15,
+          12,
+          0,
+          0,
+          0
+        ],
+        "offset_seconds": -12600.0,
+        "outcome": "returned",
+        "repr": "datetime.datetime(2024, 1, 15, 12, 0, tzinfo=tzoffset(None, -12600))",
+        "timestamp": 1705332600.0,
+        "type": "datetime",
+        "utc": "2024-01-15T15:30:00+00:00"
+      },
+      "required": true,
+      "status": "pass"
+    },
+    {
+      "category": "valid_offset",
+      "expected": {
+        "fields": [
+          2024,
+          1,
+          15,
+          12,
+          0,
+          0,
+          0
+        ],
+        "kind": "datetime",
+        "offset_minutes": -210
+      },
+      "id": "valid_offset-11",
+      "input": "2024-01-15T12:00:00-03:30",
+      "kwargs": {},
+      "matches_reference": true,
+      "observed": {
+        "aware": true,
+        "fields": [
+          2024,
+          1,
+          15,
+          12,
+          0,
+          0,
+          0
+        ],
+        "offset_seconds": -12600.0,
+        "outcome": "returned",
+        "repr": "datetime.datetime(2024, 1, 15, 12, 0, tzinfo=tzoffset(None, -12600))",
+        "timestamp": 1705332600.0,
+        "type": "datetime",
+        "utc": "2024-01-15T15:30:00+00:00"
+      },
+      "reason": "fields, offset and timestamp match",
+      "reference_observed": {
+        "aware": true,
+        "fields": [
+          2024,
+          1,
+          15,
+          12,
+          0,
+          0,
+          0
+        ],
+        "offset_seconds": -12600.0,
+        "outcome": "returned",
+        "repr": "datetime.datetime(2024, 1, 15, 12, 0, tzinfo=tzoffset(None, -12600))",
+        "timestamp": 1705332600.0,
+        "type": "datetime",
+        "utc": "2024-01-15T15:30:00+00:00"
+      },
+      "required": true,
+      "status": "pass"
+    },
+    {
+      "category": "valid_offset",
+      "expected": {
+        "fields": [
+          2024,
+          1,
+          15,
+          12,
+          0,
+          0,
+          0
+        ],
+        "kind": "datetime",
+        "offset_minutes": 345
+      },
+      "id": "valid_offset-12",
+      "input": "2024-01-15T12:00:00+0545",
+      "kwargs": {},
+      "matches_reference": true,
+      "observed": {
+        "aware": true,
+        "fields": [
+          2024,
+          1,
+          15,
+          12,
+          0,
+          0,
+          0
+        ],
+        "offset_seconds": 20700.0,
+        "outcome": "returned",
+        "repr": "datetime.datetime(2024, 1, 15, 12, 0, tzinfo=tzoffset(None, 20700))",
+        "timestamp": 1705299300.0,
+        "type": "datetime",
+        "utc": "2024-01-15T06:15:00+00:00"
+      },
+      "reason": "fields, offset and timestamp match",
+      "reference_observed": {
+        "aware": true,
+        "fields": [
+          2024,
+          1,
+          15,
+          12,
+          0,
+          0,
+          0
+        ],
+        "offset_seconds": 20700.0,
+        "outcome": "returned",
+        "repr": "datetime.datetime(2024, 1, 15, 12, 0, tzinfo=tzoffset(None, 20700))",
+        "timestamp": 1705299300.0,
+        "type": "datetime",
+        "utc": "2024-01-15T06:15:00+00:00"
+      },
+      "required": true,
+      "status": "pass"
+    },
+    {
+      "category": "valid_offset",
+      "expected": {
+        "fields": [
+          2024,
+          1,
+          15,
+          12,
+          0,
+          0,
+          0
+        ],
+        "kind": "datetime",
+        "offset_minutes": 345
+      },
+      "id": "valid_offset-13",
+      "input": "2024-01-15T12:00:00+05:45",
+      "kwargs": {},
+      "matches_reference": true,
+      "observed": {
+        "aware": true,
+        "fields": [
+          2024,
+          1,
+          15,
+          12,
+          0,
+          0,
+          0
+        ],
+        "offset_seconds": 20700.0,
+        "outcome": "returned",
+        "repr": "datetime.datetime(2024, 1, 15, 12, 0, tzinfo=tzoffset(None, 20700))",
+        "timestamp": 1705299300.0,
+        "type": "datetime",
+        "utc": "2024-01-15T06:15:00+00:00"
+      },
+      "reason": "fields, offset and timestamp match",
+      "reference_observed": {
+        "aware": true,
+        "fields": [
+          2024,
+          1,
+          15,
+          12,
+          0,
+          0,
+          0
+        ],
+        "offset_seconds": 20700.0,
+        "outcome": "returned",
+        "repr": "datetime.datetime(2024, 1, 15, 12, 0, tzinfo=tzoffset(None, 20700))",
+        "timestamp": 1705299300.0,
+        "type": "datetime",
+        "utc": "2024-01-15T06:15:00+00:00"
+      },
+      "required": true,
+      "status": "pass"
+    },
+    {
+      "category": "valid_offset",
+      "expected": {
+        "fields": [
+          2024,
+          1,
+          15,
+          12,
+          0,
+          0,
+          0
+        ],
+        "kind": "datetime",
+        "offset_minutes": 765
+      },
+      "id": "valid_offset-14",
+      "input": "2024-01-15T12:00:00+1245",
+      "kwargs": {},
+      "matches_reference": true,
+      "observed": {
+        "aware": true,
+        "fields": [
+          2024,
+          1,
+          15,
+          12,
+          0,
+          0,
+          0
+        ],
+        "offset_seconds": 45900.0,
+        "outcome": "returned",
+        "repr": "datetime.datetime(2024, 1, 15, 12, 0, tzinfo=tzoffset(None, 45900))",
+        "timestamp": 1705274100.0,
+        "type": "datetime",
+        "utc": "2024-01-14T23:15:00+00:00"
+      },
+      "reason": "fields, offset and timestamp match",
+      "reference_observed": {
+        "aware": true,
+        "fields": [
+          2024,
+          1,
+          15,
+          12,
+          0,
+          0,
+          0
+        ],
+        "offset_seconds": 45900.0,
+        "outcome": "returned",
+        "repr": "datetime.datetime(2024, 1, 15, 12, 0, tzinfo=tzoffset(None, 45900))",
+        "timestamp": 1705274100.0,
+        "type": "datetime",
+        "utc": "2024-01-14T23:15:00+00:00"
+      },
+      "required": true,
+      "status": "pass"
+    },
+    {
+      "category": "valid_offset",
+      "expected": {
+        "fields": [
+          2024,
+          1,
+          15,
+          12,
+          0,
+          0,
+          0
+        ],
+        "kind": "datetime",
+        "offset_minutes": -570
+      },
+      "id": "valid_offset-15",
+      "input": "2024-01-15T12:00:00-0930",
+      "kwargs": {},
+      "matches_reference": true,
+      "observed": {
+        "aware": true,
+        "fields": [
+          2024,
+          1,
+          15,
+          12,
+          0,
+          0,
+          0
+        ],
+        "offset_seconds": -34200.0,
+        "outcome": "returned",
+        "repr": "datetime.datetime(2024, 1, 15, 12, 0, tzinfo=tzoffset(None, -34200))",
+        "timestamp": 1705354200.0,
+        "type": "datetime",
+        "utc": "2024-01-15T21:30:00+00:00"
+      },
+      "reason": "fields, offset and timestamp match",
+      "reference_observed": {
+        "aware": true,
+        "fields": [
+          2024,
+          1,
+          15,
+          12,
+          0,
+          0,
+          0
+        ],
+        "offset_seconds": -34200.0,
+        "outcome": "returned",
+        "repr": "datetime.datetime(2024, 1, 15, 12, 0, tzinfo=tzoffset(None, -34200))",
+        "timestamp": 1705354200.0,
+        "type": "datetime",
+        "utc": "2024-01-15T21:30:00+00:00"
+      },
+      "required": true,
+      "status": "pass"
+    },
+    {
+      "category": "valid_offset",
+      "expected": {
+        "fields": [
+          2024,
+          1,
+          15,
+          12,
+          0,
+          0,
+          0
+        ],
+        "kind": "datetime",
+        "offset_minutes": 840
+      },
+      "id": "valid_offset-16",
+      "input": "2024-01-15T12:00:00+1400",
+      "kwargs": {},
+      "matches_reference": true,
+      "observed": {
+        "aware": true,
+        "fields": [
+          2024,
+          1,
+          15,
+          12,
+          0,
+          0,
+          0
+        ],
+        "offset_seconds": 50400.0,
+        "outcome": "returned",
+        "repr": "datetime.datetime(2024, 1, 15, 12, 0, tzinfo=tzoffset(None, 50400))",
+        "timestamp": 1705269600.0,
+        "type": "datetime",
+        "utc": "2024-01-14T22:00:00+00:00"
+      },
+      "reason": "fields, offset and timestamp match",
+      "reference_observed": {
+        "aware": true,
+        "fields": [
+          2024,
+          1,
+          15,
+          12,
+          0,
+          0,
+          0
+        ],
+        "offset_seconds": 50400.0,
+        "outcome": "returned",
+        "repr": "datetime.datetime(2024, 1, 15, 12, 0, tzinfo=tzoffset(None, 50400))",
+        "timestamp": 1705269600.0,
+        "type": "datetime",
+        "utc": "2024-01-14T22:00:00+00:00"
+      },
+      "required": true,
+      "status": "pass"
+    },
+    {
+      "category": "valid_offset",
+      "expected": {
+        "fields": [
+          2024,
+          1,
+          15,
+          12,
+          0,
+          0,
+          0
+        ],
+        "kind": "datetime",
+        "offset_minutes": -720
+      },
+      "id": "valid_offset-17",
+      "input": "2024-01-15T12:00:00-1200",
+      "kwargs": {},
+      "matches_reference": true,
+      "observed": {
+        "aware": true,
+        "fields": [
+          2024,
+          1,
+          15,
+          12,
+          0,
+          0,
+          0
+        ],
+        "offset_seconds": -43200.0,
+        "outcome": "returned",
+        "repr": "datetime.datetime(2024, 1, 15, 12, 0, tzinfo=tzoffset(None, -43200))",
+        "timestamp": 1705363200.0,
+        "type": "datetime",
+        "utc": "2024-01-16T00:00:00+00:00"
+      },
+      "reason": "fields, offset and timestamp match",
+      "reference_observed": {
+        "aware": true,
+        "fields": [
+          2024,
+          1,
+          15,
+          12,
+          0,
+          0,
+          0
+        ],
+        "offset_seconds": -43200.0,
+        "outcome": "returned",
+        "repr": "datetime.datetime(2024, 1, 15, 12, 0, tzinfo=tzoffset(None, -43200))",
+        "timestamp": 1705363200.0,
+        "type": "datetime",
+        "utc": "2024-01-16T00:00:00+00:00"
+      },
+      "required": true,
+      "status": "pass"
+    },
+    {
+      "category": "valid_offset",
+      "expected": {
+        "fields": [
+          2024,
+          1,
+          15,
+          12,
+          0,
+          0,
+          0
+        ],
+        "kind": "datetime",
+        "offset_minutes": 1439
+      },
+      "id": "valid_offset-18",
+      "input": "2024-01-15T12:00:00+2359",
+      "kwargs": {},
+      "matches_reference": true,
+      "observed": {
+        "aware": true,
+        "fields": [
+          2024,
+          1,
+          15,
+          12,
+          0,
+          0,
+          0
+        ],
+        "offset_seconds": 86340.0,
+        "outcome": "returned",
+        "repr": "datetime.datetime(2024, 1, 15, 12, 0, tzinfo=tzoffset(None, 86340))",
+        "timestamp": 1705233660.0,
+        "type": "datetime",
+        "utc": "2024-01-14T12:01:00+00:00"
+      },
+      "reason": "fields, offset and timestamp match",
+      "reference_observed": {
+        "aware": true,
+        "fields": [
+          2024,
+          1,
+          15,
+          12,
+          0,
+          0,
+          0
+        ],
+        "offset_seconds": 86340.0,
+        "outcome": "returned",
+        "repr": "datetime.datetime(2024, 1, 15, 12, 0, tzinfo=tzoffset(None, 86340))",
+        "timestamp": 1705233660.0,
+        "type": "datetime",
+        "utc": "2024-01-14T12:01:00+00:00"
+      },
+      "required": true,
+      "status": "pass"
+    },
+    {
+      "category": "valid_offset",
+      "expected": {
+        "fields": [
+          2024,
+          1,
+          15,
+          12,
+          0,
+          0,
+          0
+        ],
+        "kind": "datetime",
+        "offset_minutes": -1439
+      },
+      "id": "valid_offset-19",
+      "input": "2024-01-15T12:00:00-2359",
+      "kwargs": {},
+      "matches_reference": true,
+      "observed": {
+        "aware": true,
+        "fields": [
+          2024,
+          1,
+          15,
+          12,
+          0,
+          0,
+          0
+        ],
+        "offset_seconds": -86340.0,
+        "outcome": "returned",
+        "repr": "datetime.datetime(2024, 1, 15, 12, 0, tzinfo=tzoffset(None, -86340))",
+        "timestamp": 1705406340.0,
+        "type": "datetime",
+        "utc": "2024-01-16T11:59:00+00:00"
+      },
+      "reason": "fields, offset and timestamp match",
+      "reference_observed": {
+        "aware": true,
+        "fields": [
+          2024,
+          1,
+          15,
+          12,
+          0,
+          0,
+          0
+        ],
+        "offset_seconds": -86340.0,
+        "outcome": "returned",
+        "repr": "datetime.datetime(2024, 1, 15, 12, 0, tzinfo=tzoffset(None, -86340))",
+        "timestamp": 1705406340.0,
+        "type": "datetime",
+        "utc": "2024-01-16T11:59:00+00:00"
+      },
+      "required": true,
+      "status": "pass"
+    },
+    {
+      "category": "valid_offset",
+      "expected": {
+        "fields": [
+          2024,
+          1,
+          15,
+          12,
+          0,
+          0,
+          0
+        ],
+        "kind": "datetime",
+        "offset_minutes": 1439
+      },
+      "id": "valid_offset-20",
+      "input": "2024-01-15T12:00:00+23:59",
+      "kwargs": {},
+      "matches_reference": true,
+      "observed": {
+        "aware": true,
+        "fields": [
+          2024,
+          1,
+          15,
+          12,
+          0,
+          0,
+          0
+        ],
+        "offset_seconds": 86340.0,
+        "outcome": "returned",
+        "repr": "datetime.datetime(2024, 1, 15, 12, 0, tzinfo=tzoffset(None, 86340))",
+        "timestamp": 1705233660.0,
+        "type": "datetime",
+        "utc": "2024-01-14T12:01:00+00:00"
+      },
+      "reason": "fields, offset and timestamp match",
+      "reference_observed": {
+        "aware": true,
+        "fields": [
+          2024,
+          1,
+          15,
+          12,
+          0,
+          0,
+          0
+        ],
+        "offset_seconds": 86340.0,
+        "outcome": "returned",
+        "repr": "datetime.datetime(2024, 1, 15, 12, 0, tzinfo=tzoffset(None, 86340))",
+        "timestamp": 1705233660.0,
+        "type": "datetime",
+        "utc": "2024-01-14T12:01:00+00:00"
+      },
+      "required": true,
+      "status": "pass"
+    },
+    {
+      "category": "valid_offset",
+      "expected": {
+        "fields": [
+          2024,
+          1,
+          15,
+          12,
+          0,
+          0,
+          0
+        ],
+        "kind": "datetime",
+        "offset_minutes": -1439
+      },
+      "id": "valid_offset-21",
+      "input": "2024-01-15T12:00:00-23:59",
+      "kwargs": {},
+      "matches_reference": true,
+      "observed": {
+        "aware": true,
+        "fields": [
+          2024,
+          1,
+          15,
+          12,
+          0,
+          0,
+          0
+        ],
+        "offset_seconds": -86340.0,
+        "outcome": "returned",
+        "repr": "datetime.datetime(2024, 1, 15, 12, 0, tzinfo=tzoffset(None, -86340))",
+        "timestamp": 1705406340.0,
+        "type": "datetime",
+        "utc": "2024-01-16T11:59:00+00:00"
+      },
+      "reason": "fields, offset and timestamp match",
+      "reference_observed": {
+        "aware": true,
+        "fields": [
+          2024,
+          1,
+          15,
+          12,
+          0,
+          0,
+          0
+        ],
+        "offset_seconds": -86340.0,
+        "outcome": "returned",
+        "repr": "datetime.datetime(2024, 1, 15, 12, 0, tzinfo=tzoffset(None, -86340))",
+        "timestamp": 1705406340.0,
+        "type": "datetime",
+        "utc": "2024-01-16T11:59:00+00:00"
+      },
+      "required": true,
+      "status": "pass"
+    },
+    {
+      "category": "valid_offset",
+      "expected": {
+        "fields": [
+          2024,
+          1,
+          15,
+          12,
+          0,
+          0,
+          0
+        ],
+        "kind": "datetime",
+        "offset_minutes": 300
+      },
+      "id": "valid_offset-22",
+      "input": "2024-01-15T12:00:00+05",
+      "kwargs": {},
+      "matches_reference": true,
+      "observed": {
+        "aware": true,
+        "fields": [
+          2024,
+          1,
+          15,
+          12,
+          0,
+          0,
+          0
+        ],
+        "offset_seconds": 18000.0,
+        "outcome": "returned",
+        "repr": "datetime.datetime(2024, 1, 15, 12, 0, tzinfo=tzoffset(None, 18000))",
+        "timestamp": 1705302000.0,
+        "type": "datetime",
+        "utc": "2024-01-15T07:00:00+00:00"
+      },
+      "reason": "fields, offset and timestamp match",
+      "reference_observed": {
+        "aware": true,
+        "fields": [
+          2024,
+          1,
+          15,
+          12,
+          0,
+          0,
+          0
+        ],
+        "offset_seconds": 18000.0,
+        "outcome": "returned",
+        "repr": "datetime.datetime(2024, 1, 15, 12, 0, tzinfo=tzoffset(None, 18000))",
+        "timestamp": 1705302000.0,
+        "type": "datetime",
+        "utc": "2024-01-15T07:00:00+00:00"
+      },
+      "required": true,
+      "status": "pass"
+    },
+    {
+      "category": "valid_offset",
+      "expected": {
+        "fields": [
+          2024,
+          1,
+          15,
+          12,
+          0,
+          0,
+          0
+        ],
+        "kind": "datetime",
+        "offset_minutes": -180
+      },
+      "id": "valid_offset-23",
+      "input": "2024-01-15T12:00:00-03",
+      "kwargs": {},
+      "matches_reference": true,
+      "observed": {
+        "aware": true,
+        "fields": [
+          2024,
+          1,
+          15,
+          12,
+          0,
+          0,
+          0
+        ],
+        "offset_seconds": -10800.0,
+        "outcome": "returned",
+        "repr": "datetime.datetime(2024, 1, 15, 12, 0, tzinfo=tzoffset(None, -10800))",
+        "timestamp": 1705330800.0,
+        "type": "datetime",
+        "utc": "2024-01-15T15:00:00+00:00"
+      },
+      "reason": "fields, offset and timestamp match",
+      "reference_observed": {
+        "aware": true,
+        "fields": [
+          2024,
+          1,
+          15,
+          12,
+          0,
+          0,
+          0
+        ],
+        "offset_seconds": -10800.0,
+        "outcome": "returned",
+        "repr": "datetime.datetime(2024, 1, 15, 12, 0, tzinfo=tzoffset(None, -10800))",
+        "timestamp": 1705330800.0,
+        "type": "datetime",
+        "utc": "2024-01-15T15:00:00+00:00"
+      },
+      "required": true,
+      "status": "pass"
+    },
+    {
+      "category": "valid_boundary",
+      "expected": {
+        "fields": [
+          2024,
+          2,
+          29,
+          23,
+          30,
+          0,
+          0
+        ],
+        "kind": "datetime",
+        "offset_minutes": 345
+      },
+      "id": "valid_boundary-01",
+      "input": "2024-02-29T23:30:00+0545",
+      "kwargs": {},
+      "matches_reference": true,
+      "observed": {
+        "aware": true,
+        "fields": [
+          2024,
+          2,
+          29,
+          23,
+          30,
+          0,
+          0
+        ],
+        "offset_seconds": 20700.0,
+        "outcome": "returned",
+        "repr": "datetime.datetime(2024, 2, 29, 23, 30, tzinfo=tzoffset(None, 20700))",
+        "timestamp": 1709228700.0,
+        "type": "datetime",
+        "utc": "2024-02-29T17:45:00+00:00"
+      },
+      "reason": "fields, offset and timestamp match",
+      "reference_observed": {
+        "aware": true,
+        "fields": [
+          2024,
+          2,
+          29,
+          23,
+          30,
+          0,
+          0
+        ],
+        "offset_seconds": 20700.0,
+        "outcome": "returned",
+        "repr": "datetime.datetime(2024, 2, 29, 23, 30, tzinfo=tzoffset(None, 20700))",
+        "timestamp": 1709228700.0,
+        "type": "datetime",
+        "utc": "2024-02-29T17:45:00+00:00"
+      },
+      "required": true,
+      "status": "pass"
+    },
+    {
+      "category": "valid_boundary",
+      "expected": {
+        "fields": [
+          2024,
+          2,
+          29,
+          0,
+          15,
+          0,
+          0
+        ],
+        "kind": "datetime",
+        "offset_minutes": -30
+      },
+      "id": "valid_boundary-02",
+      "input": "2024-02-29T00:15:00-0030",
+      "kwargs": {},
+      "matches_reference": true,
+      "observed": {
+        "aware": true,
+        "fields": [
+          2024,
+          2,
+          29,
+          0,
+          15,
+          0,
+          0
+        ],
+        "offset_seconds": -1800.0,
+        "outcome": "returned",
+        "repr": "datetime.datetime(2024, 2, 29, 0, 15, tzinfo=tzoffset(None, -1800))",
+        "timestamp": 1709167500.0,
+        "type": "datetime",
+        "utc": "2024-02-29T00:45:00+00:00"
+      },
+      "reason": "fields, offset and timestamp match",
+      "reference_observed": {
+        "aware": true,
+        "fields": [
+          2024,
+          2,
+          29,
+          0,
+          15,
+          0,
+          0
+        ],
+        "offset_seconds": -1800.0,
+        "outcome": "returned",
+        "repr": "datetime.datetime(2024, 2, 29, 0, 15, tzinfo=tzoffset(None, -1800))",
+        "timestamp": 1709167500.0,
+        "type": "datetime",
+        "utc": "2024-02-29T00:45:00+00:00"
+      },
+      "required": true,
+      "status": "pass"
+    },
+    {
+      "category": "valid_boundary",
+      "expected": {
+        "fields": [
+          2023,
+          12,
+          31,
+          23,
+          59,
+          59,
+          0
+        ],
+        "kind": "datetime",
+        "offset_minutes": -60
+      },
+      "id": "valid_boundary-03",
+      "input": "2023-12-31T23:59:59-0100",
+      "kwargs": {},
+      "matches_reference": true,
+      "observed": {
+        "aware": true,
+        "fields": [
+          2023,
+          12,
+          31,
+          23,
+          59,
+          59,
+          0
+        ],
+        "offset_seconds": -3600.0,
+        "outcome": "returned",
+        "repr": "datetime.datetime(2023, 12, 31, 23, 59, 59, tzinfo=tzoffset(None, -3600))",
+        "timestamp": 1704070799.0,
+        "type": "datetime",
+        "utc": "2024-01-01T00:59:59+00:00"
+      },
+      "reason": "fields, offset and timestamp match",
+      "reference_observed": {
+        "aware": true,
+        "fields": [
+          2023,
+          12,
+          31,
+          23,
+          59,
+          59,
+          0
+        ],
+        "offset_seconds": -3600.0,
+        "outcome": "returned",
+        "repr": "datetime.datetime(2023, 12, 31, 23, 59, 59, tzinfo=tzoffset(None, -3600))",
+        "timestamp": 1704070799.0,
+        "type": "datetime",
+        "utc": "2024-01-01T00:59:59+00:00"
+      },
+      "required": true,
+      "status": "pass"
+    },
+    {
+      "category": "valid_boundary",
+      "expected": {
+        "fields": [
+          2024,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "kind": "datetime",
+        "offset_minutes": 840
+      },
+      "id": "valid_boundary-04",
+      "input": "2024-01-01T00:00:00+1400",
+      "kwargs": {},
+      "matches_reference": true,
+      "observed": {
+        "aware": true,
+        "fields": [
+          2024,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "offset_seconds": 50400.0,
+        "outcome": "returned",
+        "repr": "datetime.datetime(2024, 1, 1, 0, 0, tzinfo=tzoffset(None, 50400))",
+        "timestamp": 1704016800.0,
+        "type": "datetime",
+        "utc": "2023-12-31T10:00:00+00:00"
+      },
+      "reason": "fields, offset and timestamp match",
+      "reference_observed": {
+        "aware": true,
+        "fields": [
+          2024,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "offset_seconds": 50400.0,
+        "outcome": "returned",
+        "repr": "datetime.datetime(2024, 1, 1, 0, 0, tzinfo=tzoffset(None, 50400))",
+        "timestamp": 1704016800.0,
+        "type": "datetime",
+        "utc": "2023-12-31T10:00:00+00:00"
+      },
+      "required": true,
+      "status": "pass"
+    },
+    {
+      "category": "valid_boundary",
+      "expected": {
+        "fields": [
+          2024,
+          12,
+          31,
+          23,
+          59,
+          59,
+          999999
+        ],
+        "kind": "datetime",
+        "offset_minutes": 840
+      },
+      "id": "valid_boundary-05",
+      "input": "2024-12-31T23:59:59.999999+14:00",
+      "kwargs": {},
+      "matches_reference": true,
+      "observed": {
+        "aware": true,
+        "fields": [
+          2024,
+          12,
+          31,
+          23,
+          59,
+          59,
+          999999
+        ],
+        "offset_seconds": 50400.0,
+        "outcome": "returned",
+        "repr": "datetime.datetime(2024, 12, 31, 23, 59, 59, 999999, tzinfo=tzoffset(None, 50400))",
+        "timestamp": 1735639199.999999,
+        "type": "datetime",
+        "utc": "2024-12-31T09:59:59.999999+00:00"
+      },
+      "reason": "fields, offset and timestamp match",
+      "reference_observed": {
+        "aware": true,
+        "fields": [
+          2024,
+          12,
+          31,
+          23,
+          59,
+          59,
+          999999
+        ],
+        "offset_seconds": 50400.0,
+        "outcome": "returned",
+        "repr": "datetime.datetime(2024, 12, 31, 23, 59, 59, 999999, tzinfo=tzoffset(None, 50400))",
+        "timestamp": 1735639199.999999,
+        "type": "datetime",
+        "utc": "2024-12-31T09:59:59.999999+00:00"
+      },
+      "required": true,
+      "status": "pass"
+    },
+    {
+      "category": "valid_boundary",
+      "expected": {
+        "fields": [
+          2024,
+          1,
+          15,
+          12,
+          0,
+          0,
+          123456
+        ],
+        "kind": "datetime",
+        "offset_minutes": 330
+      },
+      "id": "valid_boundary-06",
+      "input": "2024-01-15T12:00:00.123456+0530",
+      "kwargs": {},
+      "matches_reference": true,
+      "observed": {
+        "aware": true,
+        "fields": [
+          2024,
+          1,
+          15,
+          12,
+          0,
+          0,
+          123456
+        ],
+        "offset_seconds": 19800.0,
+        "outcome": "returned",
+        "repr": "datetime.datetime(2024, 1, 15, 12, 0, 0, 123456, tzinfo=tzoffset(None, 19800))",
+        "timestamp": 1705300200.123456,
+        "type": "datetime",
+        "utc": "2024-01-15T06:30:00.123456+00:00"
+      },
+      "reason": "fields, offset and timestamp match",
+      "reference_observed": {
+        "aware": true,
+        "fields": [
+          2024,
+          1,
+          15,
+          12,
+          0,
+          0,
+          123456
+        ],
+        "offset_seconds": 19800.0,
+        "outcome": "returned",
+        "repr": "datetime.datetime(2024, 1, 15, 12, 0, 0, 123456, tzinfo=tzoffset(None, 19800))",
+        "timestamp": 1705300200.123456,
+        "type": "datetime",
+        "utc": "2024-01-15T06:30:00.123456+00:00"
+      },
+      "required": true,
+      "status": "pass"
+    },
+    {
+      "category": "valid_boundary",
+      "expected": {
+        "fields": [
+          2024,
+          1,
+          15,
+          12,
+          0,
+          0,
+          500000
+        ],
+        "kind": "datetime",
+        "offset_minutes": -210
+      },
+      "id": "valid_boundary-07",
+      "input": "2024-01-15T12:00:00.5-0330",
+      "kwargs": {},
+      "matches_reference": true,
+      "observed": {
+        "aware": true,
+        "fields": [
+          2024,
+          1,
+          15,
+          12,
+          0,
+          0,
+          500000
+        ],
+        "offset_seconds": -12600.0,
+        "outcome": "returned",
+        "repr": "datetime.datetime(2024, 1, 15, 12, 0, 0, 500000, tzinfo=tzoffset(None, -12600))",
+        "timestamp": 1705332600.5,
+        "type": "datetime",
+        "utc": "2024-01-15T15:30:00.500000+00:00"
+      },
+      "reason": "fields, offset and timestamp match",
+      "reference_observed": {
+        "aware": true,
+        "fields": [
+          2024,
+          1,
+          15,
+          12,
+          0,
+          0,
+          500000
+        ],
+        "offset_seconds": -12600.0,
+        "outcome": "returned",
+        "repr": "datetime.datetime(2024, 1, 15, 12, 0, 0, 500000, tzinfo=tzoffset(None, -12600))",
+        "timestamp": 1705332600.5,
+        "type": "datetime",
+        "utc": "2024-01-15T15:30:00.500000+00:00"
+      },
+      "required": true,
+      "status": "pass"
+    },
+    {
+      "category": "valid_boundary",
+      "expected": {
+        "fields": [
+          2100,
+          2,
+          28,
+          23,
+          59,
+          0,
+          0
+        ],
+        "kind": "datetime",
+        "offset_minutes": 0
+      },
+      "id": "valid_boundary-08",
+      "input": "2100-02-28T23:59:00+0000",
+      "kwargs": {},
+      "matches_reference": true,
+      "observed": {
+        "aware": true,
+        "fields": [
+          2100,
+          2,
+          28,
+          23,
+          59,
+          0,
+          0
+        ],
+        "offset_seconds": 0.0,
+        "outcome": "returned",
+        "repr": "datetime.datetime(2100, 2, 28, 23, 59, tzinfo=tzlocal())",
+        "timestamp": 4107542340.0,
+        "type": "datetime",
+        "utc": "2100-02-28T23:59:00+00:00"
+      },
+      "reason": "fields, offset and timestamp match",
+      "reference_observed": {
+        "aware": true,
+        "fields": [
+          2100,
+          2,
+          28,
+          23,
+          59,
+          0,
+          0
+        ],
+        "offset_seconds": 0.0,
+        "outcome": "returned",
+        "repr": "datetime.datetime(2100, 2, 28, 23, 59, tzinfo=tzlocal())",
+        "timestamp": 4107542340.0,
+        "type": "datetime",
+        "utc": "2100-02-28T23:59:00+00:00"
+      },
+      "required": true,
+      "status": "pass"
+    },
+    {
+      "category": "valid_boundary",
+      "expected": {
+        "fields": [
+          2000,
+          2,
+          29,
+          12,
+          0,
+          0,
+          0
+        ],
+        "kind": "datetime",
+        "offset_minutes": -720
+      },
+      "id": "valid_boundary-09",
+      "input": "2000-02-29T12:00:00-1200",
+      "kwargs": {},
+      "matches_reference": true,
+      "observed": {
+        "aware": true,
+        "fields": [
+          2000,
+          2,
+          29,
+          12,
+          0,
+          0,
+          0
+        ],
+        "offset_seconds": -43200.0,
+        "outcome": "returned",
+        "repr": "datetime.datetime(2000, 2, 29, 12, 0, tzinfo=tzoffset(None, -43200))",
+        "timestamp": 951868800.0,
+        "type": "datetime",
+        "utc": "2000-03-01T00:00:00+00:00"
+      },
+      "reason": "fields, offset and timestamp match",
+      "reference_observed": {
+        "aware": true,
+        "fields": [
+          2000,
+          2,
+          29,
+          12,
+          0,
+          0,
+          0
+        ],
+        "offset_seconds": -43200.0,
+        "outcome": "returned",
+        "repr": "datetime.datetime(2000, 2, 29, 12, 0, tzinfo=tzoffset(None, -43200))",
+        "timestamp": 951868800.0,
+        "type": "datetime",
+        "utc": "2000-03-01T00:00:00+00:00"
+      },
+      "required": true,
+      "status": "pass"
+    },
+    {
+      "category": "unaffected",
+      "expected": {
+        "fields": [
+          2024,
+          1,
+          15,
+          12,
+          34,
+          0,
+          0
+        ],
+        "kind": "datetime",
+        "offset_minutes": null
+      },
+      "id": "unaffected-01",
+      "input": "January 15, 2024 12:34",
+      "kwargs": {},
+      "matches_reference": true,
+      "observed": {
+        "aware": false,
+        "fields": [
+          2024,
+          1,
+          15,
+          12,
+          34,
+          0,
+          0
+        ],
+        "offset_seconds": null,
+        "outcome": "returned",
+        "repr": "datetime.datetime(2024, 1, 15, 12, 34)",
+        "type": "datetime"
+      },
+      "reason": "naive as expected",
+      "reference_observed": {
+        "aware": false,
+        "fields": [
+          2024,
+          1,
+          15,
+          12,
+          34,
+          0,
+          0
+        ],
+        "offset_seconds": null,
+        "outcome": "returned",
+        "repr": "datetime.datetime(2024, 1, 15, 12, 34)",
+        "type": "datetime"
+      },
+      "required": true,
+      "status": "pass"
+    },
+    {
+      "category": "unaffected",
+      "expected": {
+        "fields": [
+          2024,
+          1,
+          15,
+          0,
+          0,
+          0,
+          0
+        ],
+        "kind": "datetime",
+        "offset_minutes": null
+      },
+      "id": "unaffected-02",
+      "input": "15 Jan 2024",
+      "kwargs": {},
+      "matches_reference": true,
+      "observed": {
+        "aware": false,
+        "fields": [
+          2024,
+          1,
+          15,
+          0,
+          0,
+          0,
+          0
+        ],
+        "offset_seconds": null,
+        "outcome": "returned",
+        "repr": "datetime.datetime(2024, 1, 15, 0, 0)",
+        "type": "datetime"
+      },
+      "reason": "naive as expected",
+      "reference_observed": {
+        "aware": false,
+        "fields": [
+          2024,
+          1,
+          15,
+          0,
+          0,
+          0,
+          0
+        ],
+        "offset_seconds": null,
+        "outcome": "returned",
+        "repr": "datetime.datetime(2024, 1, 15, 0, 0)",
+        "type": "datetime"
+      },
+      "required": true,
+      "status": "pass"
+    },
+    {
+      "category": "unaffected",
+      "expected": {
+        "fields": [
+          2024,
+          1,
+          15,
+          0,
+          0,
+          0,
+          0
+        ],
+        "kind": "datetime",
+        "offset_minutes": null
+      },
+      "id": "unaffected-03",
+      "input": "2024-01-15",
+      "kwargs": {},
+      "matches_reference": true,
+      "observed": {
+        "aware": false,
+        "fields": [
+          2024,
+          1,
+          15,
+          0,
+          0,
+          0,
+          0
+        ],
+        "offset_seconds": null,
+        "outcome": "returned",
+        "repr": "datetime.datetime(2024, 1, 15, 0, 0)",
+        "type": "datetime"
+      },
+      "reason": "naive as expected",
+      "reference_observed": {
+        "aware": false,
+        "fields": [
+          2024,
+          1,
+          15,
+          0,
+          0,
+          0,
+          0
+        ],
+        "offset_seconds": null,
+        "outcome": "returned",
+        "repr": "datetime.datetime(2024, 1, 15, 0, 0)",
+        "type": "datetime"
+      },
+      "required": true,
+      "status": "pass"
+    },
+    {
+      "category": "unaffected",
+      "expected": {
+        "fields": [
+          2024,
+          1,
+          15,
+          12,
+          0,
+          0,
+          0
+        ],
+        "kind": "datetime",
+        "offset_minutes": null
+      },
+      "id": "unaffected-04",
+      "input": "2024-01-15T12:00:00",
+      "kwargs": {},
+      "matches_reference": true,
+      "observed": {
+        "aware": false,
+        "fields": [
+          2024,
+          1,
+          15,
+          12,
+          0,
+          0,
+          0
+        ],
+        "offset_seconds": null,
+        "outcome": "returned",
+        "repr": "datetime.datetime(2024, 1, 15, 12, 0)",
+        "type": "datetime"
+      },
+      "reason": "naive as expected",
+      "reference_observed": {
+        "aware": false,
+        "fields": [
+          2024,
+          1,
+          15,
+          12,
+          0,
+          0,
+          0
+        ],
+        "offset_seconds": null,
+        "outcome": "returned",
+        "repr": "datetime.datetime(2024, 1, 15, 12, 0)",
+        "type": "datetime"
+      },
+      "required": true,
+      "status": "pass"
+    },
+    {
+      "category": "unaffected",
+      "expected": {
+        "fields": [
+          2024,
+          1,
+          15,
+          15,
+          45,
+          0,
+          0
+        ],
+        "kind": "datetime",
+        "offset_minutes": null
+      },
+      "id": "unaffected-05",
+      "input": "Jan 15 2024 3:45 PM",
+      "kwargs": {},
+      "matches_reference": true,
+      "observed": {
+        "aware": false,
+        "fields": [
+          2024,
+          1,
+          15,
+          15,
+          45,
+          0,
+          0
+        ],
+        "offset_seconds": null,
+        "outcome": "returned",
+        "repr": "datetime.datetime(2024, 1, 15, 15, 45)",
+        "type": "datetime"
+      },
+      "reason": "naive as expected",
+      "reference_observed": {
+        "aware": false,
+        "fields": [
+          2024,
+          1,
+          15,
+          15,
+          45,
+          0,
+          0
+        ],
+        "offset_seconds": null,
+        "outcome": "returned",
+        "repr": "datetime.datetime(2024, 1, 15, 15, 45)",
+        "type": "datetime"
+      },
+      "required": true,
+      "status": "pass"
+    },
+    {
+      "category": "unaffected",
+      "expected": {
+        "fields": [
+          2024,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "kind": "datetime",
+        "offset_minutes": null
+      },
+      "id": "unaffected-06",
+      "input": "12:00 AM",
+      "kwargs": {},
+      "matches_reference": true,
+      "observed": {
+        "aware": false,
+        "fields": [
+          2024,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "offset_seconds": null,
+        "outcome": "returned",
+        "repr": "datetime.datetime(2024, 1, 1, 0, 0)",
+        "type": "datetime"
+      },
+      "reason": "naive as expected",
+      "reference_observed": {
+        "aware": false,
+        "fields": [
+          2024,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "offset_seconds": null,
+        "outcome": "returned",
+        "repr": "datetime.datetime(2024, 1, 1, 0, 0)",
+        "type": "datetime"
+      },
+      "required": true,
+      "status": "pass"
+    },
+    {
+      "category": "unaffected",
+      "expected": {
+        "fields": [
+          2024,
+          1,
+          1,
+          12,
+          30,
+          0,
+          0
+        ],
+        "kind": "datetime",
+        "offset_minutes": null
+      },
+      "id": "unaffected-07",
+      "input": "12:30 PM",
+      "kwargs": {},
+      "matches_reference": true,
+      "observed": {
+        "aware": false,
+        "fields": [
+          2024,
+          1,
+          1,
+          12,
+          30,
+          0,
+          0
+        ],
+        "offset_seconds": null,
+        "outcome": "returned",
+        "repr": "datetime.datetime(2024, 1, 1, 12, 30)",
+        "type": "datetime"
+      },
+      "reason": "naive as expected",
+      "reference_observed": {
+        "aware": false,
+        "fields": [
+          2024,
+          1,
+          1,
+          12,
+          30,
+          0,
+          0
+        ],
+        "offset_seconds": null,
+        "outcome": "returned",
+        "repr": "datetime.datetime(2024, 1, 1, 12, 30)",
+        "type": "datetime"
+      },
+      "required": true,
+      "status": "pass"
+    },
+    {
+      "category": "unaffected",
+      "expected": {
+        "fields": [
+          2024,
+          1,
+          1,
+          10,
+          30,
+          0,
+          0
+        ],
+        "kind": "datetime",
+        "offset_minutes": null
+      },
+      "id": "unaffected-08",
+      "input": "10:30",
+      "kwargs": {},
+      "matches_reference": true,
+      "observed": {
+        "aware": false,
+        "fields": [
+          2024,
+          1,
+          1,
+          10,
+          30,
+          0,
+          0
+        ],
+        "offset_seconds": null,
+        "outcome": "returned",
+        "repr": "datetime.datetime(2024, 1, 1, 10, 30)",
+        "type": "datetime"
+      },
+      "reason": "naive as expected",
+      "reference_observed": {
+        "aware": false,
+        "fields": [
+          2024,
+          1,
+          1,
+          10,
+          30,
+          0,
+          0
+        ],
+        "offset_seconds": null,
+        "outcome": "returned",
+        "repr": "datetime.datetime(2024, 1, 1, 10, 30)",
+        "type": "datetime"
+      },
+      "required": true,
+      "status": "pass"
+    },
+    {
+      "category": "unaffected",
+      "expected": {
+        "fields": [
+          2024,
+          1,
+          2,
+          0,
+          0,
+          0,
+          0
+        ],
+        "kind": "datetime",
+        "offset_minutes": null
+      },
+      "id": "unaffected-09",
+      "input": "01/02/2024",
+      "kwargs": {},
+      "matches_reference": true,
+      "observed": {
+        "aware": false,
+        "fields": [
+          2024,
+          1,
+          2,
+          0,
+          0,
+          0,
+          0
+        ],
+        "offset_seconds": null,
+        "outcome": "returned",
+        "repr": "datetime.datetime(2024, 1, 2, 0, 0)",
+        "type": "datetime"
+      },
+      "reason": "naive as expected",
+      "reference_observed": {
+        "aware": false,
+        "fields": [
+          2024,
+          1,
+          2,
+          0,
+          0,
+          0,
+          0
+        ],
+        "offset_seconds": null,
+        "outcome": "returned",
+        "repr": "datetime.datetime(2024, 1, 2, 0, 0)",
+        "type": "datetime"
+      },
+      "required": true,
+      "status": "pass"
+    },
+    {
+      "category": "unaffected",
+      "expected": {
+        "fields": [
+          2024,
+          2,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "kind": "datetime",
+        "offset_minutes": null
+      },
+      "id": "unaffected-10",
+      "input": "01/02/2024",
+      "kwargs": {
+        "dayfirst": true
+      },
+      "matches_reference": true,
+      "observed": {
+        "aware": false,
+        "fields": [
+          2024,
+          2,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "offset_seconds": null,
+        "outcome": "returned",
+        "repr": "datetime.datetime(2024, 2, 1, 0, 0)",
+        "type": "datetime"
+      },
+      "reason": "naive as expected",
+      "reference_observed": {
+        "aware": false,
+        "fields": [
+          2024,
+          2,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "offset_seconds": null,
+        "outcome": "returned",
+        "repr": "datetime.datetime(2024, 2, 1, 0, 0)",
+        "type": "datetime"
+      },
+      "required": true,
+      "status": "pass"
+    },
+    {
+      "category": "unaffected",
+      "expected": {
+        "fields": [
+          2003,
+          1,
+          2,
+          0,
+          0,
+          0,
+          0
+        ],
+        "kind": "datetime",
+        "offset_minutes": null
+      },
+      "id": "unaffected-11",
+      "input": "01/02/03",
+      "kwargs": {},
+      "matches_reference": true,
+      "observed": {
+        "aware": false,
+        "fields": [
+          2003,
+          1,
+          2,
+          0,
+          0,
+          0,
+          0
+        ],
+        "offset_seconds": null,
+        "outcome": "returned",
+        "repr": "datetime.datetime(2003, 1, 2, 0, 0)",
+        "type": "datetime"
+      },
+      "reason": "naive as expected",
+      "reference_observed": {
+        "aware": false,
+        "fields": [
+          2003,
+          1,
+          2,
+          0,
+          0,
+          0,
+          0
+        ],
+        "offset_seconds": null,
+        "outcome": "returned",
+        "repr": "datetime.datetime(2003, 1, 2, 0, 0)",
+        "type": "datetime"
+      },
+      "required": true,
+      "status": "pass"
+    },
+    {
+      "category": "unaffected",
+      "expected": {
+        "fields": [
+          2001,
+          2,
+          3,
+          0,
+          0,
+          0,
+          0
+        ],
+        "kind": "datetime",
+        "offset_minutes": null
+      },
+      "id": "unaffected-12",
+      "input": "01/02/03",
+      "kwargs": {
+        "yearfirst": true
+      },
+      "matches_reference": true,
+      "observed": {
+        "aware": false,
+        "fields": [
+          2001,
+          2,
+          3,
+          0,
+          0,
+          0,
+          0
+        ],
+        "offset_seconds": null,
+        "outcome": "returned",
+        "repr": "datetime.datetime(2001, 2, 3, 0, 0)",
+        "type": "datetime"
+      },
+      "reason": "naive as expected",
+      "reference_observed": {
+        "aware": false,
+        "fields": [
+          2001,
+          2,
+          3,
+          0,
+          0,
+          0,
+          0
+        ],
+        "offset_seconds": null,
+        "outcome": "returned",
+        "repr": "datetime.datetime(2001, 2, 3, 0, 0)",
+        "type": "datetime"
+      },
+      "required": true,
+      "status": "pass"
+    },
+    {
+      "category": "unaffected",
+      "expected": {
+        "fields": [
+          2024,
+          1,
+          15,
+          15,
+          0,
+          0,
+          0
+        ],
+        "kind": "datetime",
+        "offset_minutes": null
+      },
+      "id": "unaffected-13",
+      "input": "Meeting on January 15, 2024 at 3pm sharp",
+      "kwargs": {
+        "fuzzy": true
+      },
+      "matches_reference": true,
+      "observed": {
+        "aware": false,
+        "fields": [
+          2024,
+          1,
+          15,
+          15,
+          0,
+          0,
+          0
+        ],
+        "offset_seconds": null,
+        "outcome": "returned",
+        "repr": "datetime.datetime(2024, 1, 15, 15, 0)",
+        "type": "datetime"
+      },
+      "reason": "naive as expected",
+      "reference_observed": {
+        "aware": false,
+        "fields": [
+          2024,
+          1,
+          15,
+          15,
+          0,
+          0,
+          0
+        ],
+        "offset_seconds": null,
+        "outcome": "returned",
+        "repr": "datetime.datetime(2024, 1, 15, 15, 0)",
+        "type": "datetime"
+      },
+      "required": true,
+      "status": "pass"
+    },
+    {
+      "category": "unaffected",
+      "expected": {
+        "fields": [
+          2024,
+          1,
+          15,
+          12,
+          0,
+          0,
+          0
+        ],
+        "kind": "datetime",
+        "offset_minutes": 0
+      },
+      "id": "unaffected-14",
+      "input": "2024-01-15T12:00:00Z",
+      "kwargs": {},
+      "matches_reference": true,
+      "observed": {
+        "aware": true,
+        "fields": [
+          2024,
+          1,
+          15,
+          12,
+          0,
+          0,
+          0
+        ],
+        "offset_seconds": 0.0,
+        "outcome": "returned",
+        "repr": "datetime.datetime(2024, 1, 15, 12, 0, tzinfo=tzlocal())",
+        "timestamp": 1705320000.0,
+        "type": "datetime",
+        "utc": "2024-01-15T12:00:00+00:00"
+      },
+      "reason": "fields, offset and timestamp match",
+      "reference_observed": {
+        "aware": true,
+        "fields": [
+          2024,
+          1,
+          15,
+          12,
+          0,
+          0,
+          0
+        ],
+        "offset_seconds": 0.0,
+        "outcome": "returned",
+        "repr": "datetime.datetime(2024, 1, 15, 12, 0, tzinfo=tzlocal())",
+        "timestamp": 1705320000.0,
+        "type": "datetime",
+        "utc": "2024-01-15T12:00:00+00:00"
+      },
+      "required": true,
+      "status": "pass"
+    },
+    {
+      "category": "unaffected",
+      "expected": {
+        "fields": [
+          2024,
+          1,
+          15,
+          12,
+          0,
+          0,
+          0
+        ],
+        "kind": "datetime",
+        "offset_minutes": 0
+      },
+      "id": "unaffected-15",
+      "input": "2024-01-15 12:00:00 UTC",
+      "kwargs": {},
+      "matches_reference": true,
+      "observed": {
+        "aware": true,
+        "fields": [
+          2024,
+          1,
+          15,
+          12,
+          0,
+          0,
+          0
+        ],
+        "offset_seconds": 0.0,
+        "outcome": "returned",
+        "repr": "datetime.datetime(2024, 1, 15, 12, 0, tzinfo=tzlocal())",
+        "timestamp": 1705320000.0,
+        "type": "datetime",
+        "utc": "2024-01-15T12:00:00+00:00"
+      },
+      "reason": "fields, offset and timestamp match",
+      "reference_observed": {
+        "aware": true,
+        "fields": [
+          2024,
+          1,
+          15,
+          12,
+          0,
+          0,
+          0
+        ],
+        "offset_seconds": 0.0,
+        "outcome": "returned",
+        "repr": "datetime.datetime(2024, 1, 15, 12, 0, tzinfo=tzlocal())",
+        "timestamp": 1705320000.0,
+        "type": "datetime",
+        "utc": "2024-01-15T12:00:00+00:00"
+      },
+      "required": true,
+      "status": "pass"
+    },
+    {
+      "category": "unaffected",
+      "expected": {
+        "fields": [
+          2024,
+          1,
+          15,
+          12,
+          0,
+          0,
+          0
+        ],
+        "kind": "datetime",
+        "offset_minutes": 0
+      },
+      "id": "unaffected-16",
+      "input": "2024-01-15 12:00:00 GMT",
+      "kwargs": {},
+      "matches_reference": true,
+      "observed": {
+        "aware": true,
+        "fields": [
+          2024,
+          1,
+          15,
+          12,
+          0,
+          0,
+          0
+        ],
+        "offset_seconds": 0.0,
+        "outcome": "returned",
+        "repr": "datetime.datetime(2024, 1, 15, 12, 0, tzinfo=tzutc())",
+        "timestamp": 1705320000.0,
+        "type": "datetime",
+        "utc": "2024-01-15T12:00:00+00:00"
+      },
+      "reason": "fields, offset and timestamp match",
+      "reference_observed": {
+        "aware": true,
+        "fields": [
+          2024,
+          1,
+          15,
+          12,
+          0,
+          0,
+          0
+        ],
+        "offset_seconds": 0.0,
+        "outcome": "returned",
+        "repr": "datetime.datetime(2024, 1, 15, 12, 0, tzinfo=tzutc())",
+        "timestamp": 1705320000.0,
+        "type": "datetime",
+        "utc": "2024-01-15T12:00:00+00:00"
+      },
+      "required": true,
+      "status": "pass"
+    },
+    {
+      "category": "unaffected",
+      "expected": {
+        "fields": [
+          2024,
+          1,
+          15,
+          12,
+          0,
+          0,
+          0
+        ],
+        "kind": "datetime",
+        "offset_minutes": -180
+      },
+      "id": "unaffected-17",
+      "input": "2024-01-15 12:00 GMT+3",
+      "kwargs": {},
+      "matches_reference": true,
+      "observed": {
+        "aware": true,
+        "fields": [
+          2024,
+          1,
+          15,
+          12,
+          0,
+          0,
+          0
+        ],
+        "offset_seconds": -10800.0,
+        "outcome": "returned",
+        "repr": "datetime.datetime(2024, 1, 15, 12, 0, tzinfo=tzoffset(None, -10800))",
+        "timestamp": 1705330800.0,
+        "type": "datetime",
+        "utc": "2024-01-15T15:00:00+00:00"
+      },
+      "reason": "fields, offset and timestamp match",
+      "reference_observed": {
+        "aware": true,
+        "fields": [
+          2024,
+          1,
+          15,
+          12,
+          0,
+          0,
+          0
+        ],
+        "offset_seconds": -10800.0,
+        "outcome": "returned",
+        "repr": "datetime.datetime(2024, 1, 15, 12, 0, tzinfo=tzoffset(None, -10800))",
+        "timestamp": 1705330800.0,
+        "type": "datetime",
+        "utc": "2024-01-15T15:00:00+00:00"
+      },
+      "required": true,
+      "status": "pass"
+    },
+    {
+      "category": "unaffected",
+      "expected": {
+        "fields": [
+          2024,
+          1,
+          15,
+          12,
+          0,
+          0,
+          0
+        ],
+        "kind": "datetime",
+        "offset_minutes": 330
+      },
+      "id": "unaffected-18",
+      "input": "2024-01-15 12:00 UTC-0530",
+      "kwargs": {},
+      "matches_reference": true,
+      "observed": {
+        "aware": true,
+        "fields": [
+          2024,
+          1,
+          15,
+          12,
+          0,
+          0,
+          0
+        ],
+        "offset_seconds": 19800.0,
+        "outcome": "returned",
+        "repr": "datetime.datetime(2024, 1, 15, 12, 0, tzinfo=tzoffset(None, 19800))",
+        "timestamp": 1705300200.0,
+        "type": "datetime",
+        "utc": "2024-01-15T06:30:00+00:00"
+      },
+      "reason": "fields, offset and timestamp match",
+      "reference_observed": {
+        "aware": true,
+        "fields": [
+          2024,
+          1,
+          15,
+          12,
+          0,
+          0,
+          0
+        ],
+        "offset_seconds": 19800.0,
+        "outcome": "returned",
+        "repr": "datetime.datetime(2024, 1, 15, 12, 0, tzinfo=tzoffset(None, 19800))",
+        "timestamp": 1705300200.0,
+        "type": "datetime",
+        "utc": "2024-01-15T06:30:00+00:00"
+      },
+      "required": true,
+      "status": "pass"
+    },
+    {
+      "category": "unaffected",
+      "expected": {
+        "fields": [
+          2024,
+          1,
+          15,
+          12,
+          0,
+          0,
+          0
+        ],
+        "kind": "datetime",
+        "offset_minutes": null
+      },
+      "id": "unaffected-19",
+      "input": "2024-01-15T12:00:00+0530",
+      "kwargs": {
+        "ignoretz": true
+      },
+      "matches_reference": true,
+      "observed": {
+        "aware": false,
+        "fields": [
+          2024,
+          1,
+          15,
+          12,
+          0,
+          0,
+          0
+        ],
+        "offset_seconds": null,
+        "outcome": "returned",
+        "repr": "datetime.datetime(2024, 1, 15, 12, 0)",
+        "type": "datetime"
+      },
+      "reason": "naive as expected",
+      "reference_observed": {
+        "aware": false,
+        "fields": [
+          2024,
+          1,
+          15,
+          12,
+          0,
+          0,
+          0
+        ],
+        "offset_seconds": null,
+        "outcome": "returned",
+        "repr": "datetime.datetime(2024, 1, 15, 12, 0)",
+        "type": "datetime"
+      },
+      "required": true,
+      "status": "pass"
+    },
+    {
+      "category": "unaffected",
+      "expected": {
+        "fields": [
+          2024,
+          1,
+          15,
+          12,
+          0,
+          0,
+          0
+        ],
+        "kind": "datetime",
+        "offset_minutes": -300
+      },
+      "id": "unaffected-20",
+      "input": "2024-01-15 12:00 EST",
+      "kwargs": {
+        "tzinfos": {
+          "EST": -18000
+        }
+      },
+      "matches_reference": true,
+      "observed": {
+        "aware": true,
+        "fields": [
+          2024,
+          1,
+          15,
+          12,
+          0,
+          0,
+          0
+        ],
+        "offset_seconds": -18000.0,
+        "outcome": "returned",
+        "repr": "datetime.datetime(2024, 1, 15, 12, 0, tzinfo=tzoffset('EST', -18000))",
+        "timestamp": 1705338000.0,
+        "type": "datetime",
+        "utc": "2024-01-15T17:00:00+00:00"
+      },
+      "reason": "fields, offset and timestamp match",
+      "reference_observed": {
+        "aware": true,
+        "fields": [
+          2024,
+          1,
+          15,
+          12,
+          0,
+          0,
+          0
+        ],
+        "offset_seconds": -18000.0,
+        "outcome": "returned",
+        "repr": "datetime.datetime(2024, 1, 15, 12, 0, tzinfo=tzoffset('EST', -18000))",
+        "timestamp": 1705338000.0,
+        "type": "datetime",
+        "utc": "2024-01-15T17:00:00+00:00"
+      },
+      "required": true,
+      "status": "pass"
+    },
+    {
+      "category": "unaffected",
+      "expected": {
+        "fields": [
+          2024,
+          1,
+          15,
+          12,
+          0,
+          0,
+          0
+        ],
+        "kind": "datetime",
+        "offset_minutes": 330
+      },
+      "id": "unaffected-21",
+      "input": "Mon, 15 Jan 2024 12:00:00 +0530",
+      "kwargs": {},
+      "matches_reference": true,
+      "observed": {
+        "aware": true,
+        "fields": [
+          2024,
+          1,
+          15,
+          12,
+          0,
+          0,
+          0
+        ],
+        "offset_seconds": 19800.0,
+        "outcome": "returned",
+        "repr": "datetime.datetime(2024, 1, 15, 12, 0, tzinfo=tzoffset(None, 19800))",
+        "timestamp": 1705300200.0,
+        "type": "datetime",
+        "utc": "2024-01-15T06:30:00+00:00"
+      },
+      "reason": "fields, offset and timestamp match",
+      "reference_observed": {
+        "aware": true,
+        "fields": [
+          2024,
+          1,
+          15,
+          12,
+          0,
+          0,
+          0
+        ],
+        "offset_seconds": 19800.0,
+        "outcome": "returned",
+        "repr": "datetime.datetime(2024, 1, 15, 12, 0, tzinfo=tzoffset(None, 19800))",
+        "timestamp": 1705300200.0,
+        "type": "datetime",
+        "utc": "2024-01-15T06:30:00+00:00"
+      },
+      "required": true,
+      "status": "pass"
+    },
+    {
+      "category": "unaffected",
+      "expected": {
+        "kind": "parser_error"
+      },
+      "id": "unaffected-22",
+      "input": "2024-02-30",
+      "kwargs": {},
+      "matches_reference": true,
+      "observed": {
+        "exception": "ParserError",
+        "message": "day is out of range for month: 2024-02-30",
+        "mro": [
+          "ParserError",
+          "ValueError",
+          "Exception",
+          "BaseException",
+          "object"
+        ],
+        "outcome": "raised",
+        "parser_error": true
+      },
+      "reason": "ParserError during parse",
+      "reference_observed": {
+        "exception": "ParserError",
+        "message": "day is out of range for month: 2024-02-30",
+        "mro": [
+          "ParserError",
+          "ValueError",
+          "Exception",
+          "BaseException",
+          "object"
+        ],
+        "outcome": "raised",
+        "parser_error": true
+      },
+      "required": true,
+      "status": "pass"
+    },
+    {
+      "category": "unaffected",
+      "expected": {
+        "kind": "parser_error"
+      },
+      "id": "unaffected-23",
+      "input": "not a date",
+      "kwargs": {},
+      "matches_reference": true,
+      "observed": {
+        "exception": "ParserError",
+        "message": "Unknown string format: not a date",
+        "mro": [
+          "ParserError",
+          "ValueError",
+          "Exception",
+          "BaseException",
+          "object"
+        ],
+        "outcome": "raised",
+        "parser_error": true
+      },
+      "reason": "ParserError during parse",
+      "reference_observed": {
+        "exception": "ParserError",
+        "message": "Unknown string format: not a date",
+        "mro": [
+          "ParserError",
+          "ValueError",
+          "Exception",
+          "BaseException",
+          "object"
+        ],
+        "outcome": "raised",
+        "parser_error": true
+      },
+      "required": true,
+      "status": "pass"
+    },
+    {
+      "category": "unaffected",
+      "expected": {
+        "kind": "parser_error"
+      },
+      "id": "unaffected-24",
+      "input": "",
+      "kwargs": {},
+      "matches_reference": true,
+      "observed": {
+        "exception": "ParserError",
+        "message": "String does not contain a date: ",
+        "mro": [
+          "ParserError",
+          "ValueError",
+          "Exception",
+          "BaseException",
+          "object"
+        ],
+        "outcome": "raised",
+        "parser_error": true
+      },
+      "reason": "ParserError during parse",
+      "reference_observed": {
+        "exception": "ParserError",
+        "message": "String does not contain a date: ",
+        "mro": [
+          "ParserError",
+          "ValueError",
+          "Exception",
+          "BaseException",
+          "object"
+        ],
+        "outcome": "raised",
+        "parser_error": true
+      },
+      "required": true,
+      "status": "pass"
+    }
+  ],
+  "controls": {
+    "expectations": {
+      "drop-timezone": "fails defect and valid checks",
+      "no-op": "fails defect checks, passes every valid check",
+      "reject-all": "fails valid checks"
+    },
+    "harness_valid": true,
+    "results": {
+      "drop-timezone": {
+        "defect_checks_failed": 31,
+        "valid_checks_failed": 39
+      },
+      "no-op": {
+        "defect_checks_failed": 31,
+        "valid_checks_failed": 0
+      },
+      "reject-all": {
+        "defect_checks_failed": 0,
+        "valid_checks_failed": 53
+      }
+    }
+  },
+  "counts": {
+    "by_category": {
+      "invalid_colon": {
+        "errored": 0,
+        "failed": 0,
+        "passed": 10
+      },
+      "invalid_compact": {
+        "errored": 0,
+        "failed": 0,
+        "passed": 16
+      },
+      "invalid_hour_only": {
+        "errored": 0,
+        "failed": 0,
+        "passed": 3
+      },
+      "invalid_layout": {
+        "errored": 0,
+        "failed": 0,
+        "passed": 5
+      },
+      "unaffected": {
+        "errored": 0,
+        "failed": 0,
+        "passed": 24
+      },
+      "valid_boundary": {
+        "errored": 0,
+        "failed": 0,
+        "passed": 9
+      },
+      "valid_offset": {
+        "errored": 0,
+        "failed": 0,
+        "passed": 23
+      }
+    },
+    "errored": 0,
+    "failed": 0,
+    "informational_failed": 0,
+    "passed": 87,
+    "required": 87,
+    "total": 90
+  },
+  "export_note": "Only local absolute workspace prefixes replaced; measurements and assertions unchanged. Original file SHA256 below.",
+  "generated_at": "2026-11-02T00:28:34.116455+00:00",
+  "host": {
+    "platform": "macOS-26.6.2-arm64-arm-64bit",
+    "python": "3.9.6"
+  },
+  "limitations": [
+    "Covers issue 1508 numeric-offset parsing plus a representative sample of unrelated parser behavior; it is not dateutil's full upstream test suite.",
+    "Hour-only offsets (+24, -25, +99) are outside the issue's stated compact/colon forms and are informational.",
+    "Workers run with -I -S -B, a minimal environment, CPU/output/wall-clock limits and no network services, but they are not OS-sandboxed; run untrusted candidates only inside the repair benchmark sandbox.",
+    "Each case has a 5 s alarm; a candidate that blocks signals is caught by the worker CPU and wall-clock limits.",
+    "Reference comparison needs --reference-vendor; without it valid behavior is judged only by fixed expectations.",
+    "Passing shows behavior on these inputs only; it does not prove the patch is upstream-quality or complete."
+  ],
+  "original_report_sha256": "cb7b661529cae0304d0f1bd2caae2419ff6a44f465ebe36bc210828de4693ef1",
+  "pinned_reference_version": "2.9.0.post0",
+  "process_errors": [],
+  "reference": {
+    "dateutil_file": "<workspace>/runs/real-world-dateutil-01/reference/dateutil/__init__.py",
+    "parser_sha256": "ee494377289c92c401fd7825fb7500981c33098a2bd40219aa4948713e9d1fff",
+    "python": "3.9.6",
+    "returncode": 0,
+    "seconds": 0.182,
+    "six_file": "<workspace>/runs/real-world-dateutil-01/reference/six.py",
+    "stderr_tail": "",
+    "vendor": "<workspace>/runs/real-world-dateutil-01/reference",
+    "version": "2.9.0.post0"
+  },
+  "reference_version_ok": true,
+  "schema": "labloop.repair_regression_suite/v1",
+  "suite_sha256": "568634afbb84500e473d13d8ff3bda81a0e468237bd697dbac129ee3a6f21b1f",
+  "verdict": "pass"
+}

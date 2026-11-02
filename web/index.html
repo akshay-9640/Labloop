@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>LabLoop Research Dashboard</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to dashboard</a>
+  <header class="bar">
+    <div class="bar-inner">
+      <div class="brand">
+        <span class="mark" aria-hidden="true"></span>
+        <span><strong>LabLoop</strong><span class="brand-sub">Research dashboard</span></span>
+      </div>
+      <div class="actions">
+        <div class="fixtures" role="group" aria-label="Bundled example snapshots">
+          <button type="button" class="chip" data-fixture="snar-recovery">Recovery</button>
+          <button type="button" class="chip" data-fixture="snar-unattainable">Unattainable</button>
+          <button type="button" class="chip" data-fixture="snar-empty">Empty</button>
+          <button type="button" class="chip" data-fixture="synthetic-recovery">Synthetic</button>
+        </div>
+        <button type="button" class="pill primary" id="import">Import JSON</button>
+        <input type="file" id="file" accept=".json,application/json" hidden>
+        <button type="button" class="pill" id="download" disabled>Download snapshot</button>
+        <button type="button" class="pill" id="refresh" hidden>Refresh campaign</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <div id="message" class="message" role="status" aria-live="polite" hidden></div>
+
+    <section id="welcome" class="welcome card">
+      <h1>Open a campaign snapshot</h1>
+      <p>This viewer reads one <code>labloop.dashboard/1</code> JSON export of a LabLoop campaign: what was tried, what was measured, what failed, and why it stopped. It is a static snapshot. It does not run experiments or contact any model.</p>
+      <ul class="steps">
+        <li><strong>Try an example:</strong> pick Recovery, Unattainable, Empty or Synthetic above. These are local compass-search and smoke-test runs, not live model evidence.</li>
+        <li><strong>Open your own:</strong> use Import JSON, or drop a file anywhere on this page. Create one with <code>python3 -m labloop export-dashboard --run-dir runs/NAME --output runs/NAME/dashboard-v1.json</code>.</li>
+      </ul>
+      <p class="muted">Example buttons need the page served over http (see web/README.md). Import works from a local file too.</p>
+    </section>
+
+    <div id="dashboard" hidden></div>
+  </main>
+
+  <footer class="foot">
+    <p>Reads <code>labloop.dashboard/1</code>. Imported files stay in this browser tab; nothing is uploaded.</p>
+  </footer>
+
+  <script src="model.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

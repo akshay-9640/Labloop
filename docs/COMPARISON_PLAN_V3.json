@@ -1,0 +1,96 @@
+{
+  "schema": "labloop.model-comparison/2",
+  "created_at_utc": "2026-11-01T02:00:30.037594+00:00",
+  "python": "3.9.6",
+  "source_sha256": {
+    "labloop/__init__.py": "a7131e663b19fa7d64f9c0d9c583516fbd948c19e7637f62120fc7bfed4bda8f",
+    "labloop/__main__.py": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
+    "labloop/audit/__init__.py": "626d93e406d055660a361a457cb9caf0bbaa33ee36f1bdb2922e118e168e5371",
+    "labloop/audit/comparison.py": "a401bfbf74f4a5a8f169065a2063f18ecd57b6deb0071bdebf80ed244468f80a",
+    "labloop/audit/protocol.py": "8401622511c438fd142005d4daa155d515f4161c6a1c33e486737f4cbd0159b3",
+    "labloop/audit/review.py": "f37ecc9b4372bf9178483ec9b496209d1b3bf44ab2f1c7727e9a076df1970110",
+    "labloop/benchmarks.py": "2e00c81ba0054c4243ebbaba06a21990763ebe9b96e35891dcb5f1e8771a14d8",
+    "labloop/cli.py": "2fc18d2cb0307babed47922ed53991138b29ce5634b45780a82004c243a78464",
+    "labloop/context.py": "59b7fdcc35ed4f2ccd1ac16e0b8bc843a29a9d8ad7894f3158a45a3688b309e8",
+    "labloop/dashboard.py": "9bf7e718b0f7ccad0c76ccce1005bf14790782317bf1a241e4982bd12983045a",
+    "labloop/domains.py": "5d59d0061b9541b06480dd339c1c7e8c2739b10b0b2db2435dd078d3d8de3fd0",
+    "labloop/engine.py": "8f6b93a615bd1126019dd7a033580624f2fc865e0e106017ee0764b0bd3db666",
+    "labloop/evaluation.py": "15fb4fbff79db6cb83684c54f55ce4d2a3213d06d279c57de240e1cde11f6e6c",
+    "labloop/handoff.py": "813ccb111c9f54989e5b08dbb45213e1a7ddd879e4a859f42421653aab35bf19",
+    "labloop/planners.py": "ca45faed74178330c98b5eaad3778a8fb0376fa74c496d3a6f4f2f2e95dd91fa",
+    "labloop/providers/__init__.py": "582f47d7a5b7806898840e196f0d00a5034f9dfe94e0b9180251529545bd3d4b",
+    "labloop/providers/baseten.py": "bf5d9798453b979097f3951216241e952dacd7a8598ed2193f7c3286f3a0bce2",
+    "labloop/providers/budget.py": "6826c1aafde3de2bf4ef91bf03495b36203abb0487951c4f1256dcd6a55b7180",
+    "labloop/providers/errors.py": "51e4a3345b6fab0d9985c71d26bddf2071c258c6efcdc8ad7020b9c82a758ce9",
+    "labloop/providers/fireworks.py": "f641593cd9314d69526bcedc2ee803e7b91a5b7953e507e1e39f2957743e1257",
+    "labloop/providers/meta.py": "45f04373f6cc23c40575264e856616a79b1e6b7765719a57df9683e50ca78dd4",
+    "labloop/providers/pool.py": "cda27d33b904d0fd5401263abeff6259462bbd49e86936e9e3ec3e187a5f7124",
+    "labloop/providers/settings.py": "2700705ded2d82b257ee61adb9346cf180b8f535052f9da18182b38f412dc998",
+    "labloop/science/__init__.py": "fd7ecb319488ee6401baef0218194f800abc0377a50a372640dc9c4ace83973d",
+    "labloop/science/domain.py": "2ef9e08cef9ed0c2b850a5e812fdbc0287cbf8f383762664da4ee3c85bf69bec",
+    "labloop/science/optimizer.py": "f3a80c187f08e3ca49560a458e2d22109dd50cee240a19f4f738133f34dc4cbf",
+    "labloop/science/snar.py": "317b46fc97f0c0653c41c7c873f6eb730c9e63e2bb49422796284822a1ff5fed",
+    "labloop/storage.py": "d1dd19e54fb5effa5e4bee5bcfb4c3f3f521bf55092cba0cbb97e0f479478114",
+    "labloop/viewer.py": "308e87160db58e0c495a17dcf398eabd9e7fec118d53f9c900a141264479363e"
+  },
+  "policies": [
+    "random",
+    "compass-search",
+    "fireworks"
+  ],
+  "cases": [
+    {
+      "id": "clean-noise2",
+      "scenario": "clean",
+      "noise": 2.0,
+      "target": 6000.0,
+      "validation_attempts": 5,
+      "performance_case": true
+    },
+    {
+      "id": "recovery-noise2",
+      "scenario": "recovery",
+      "noise": 2.0,
+      "target": 6000.0,
+      "validation_attempts": 5,
+      "performance_case": true
+    },
+    {
+      "id": "unattainable-noise0",
+      "scenario": "unattainable",
+      "noise": 0.0,
+      "target": 13000.0,
+      "validation_attempts": 1,
+      "performance_case": false
+    }
+  ],
+  "seeds": [
+    55000,
+    55001,
+    55002
+  ],
+  "search_attempt_budget": 12,
+  "max_e_factor": 20.0,
+  "early_target_stopping": false,
+  "model_provider": {
+    "name": "fireworks",
+    "model": "accounts/fireworks/models/muse-spark-open",
+    "endpoint": "https://api.fireworks.ai/inference/v1/chat/completions",
+    "adapter_version": "0.1.2"
+  },
+  "max_output_tokens": 4096,
+  "model_reasoning_effort": "low",
+  "max_prompt_bytes": 24000,
+  "max_model_calls_per_campaign": 24,
+  "model_budget_usd_per_campaign": "1.50",
+  "max_total_model_usd": "11.45",
+  "max_total_model_calls": 175,
+  "selection": "Select best currently feasible observed STY after search; lock point before validation.",
+  "validation": "Separate local validation journal; inherited final constraints, no model decisions. Search/validation use SHA256 purpose/case/seed-separated noise streams, paired across policies.",
+  "noise_stream_seed_rule": "First 8 hex digits of SHA256(labloop.e03:purpose:case_id:base_seed); stream and base seeds retained in provenance.",
+  "primary_metric": "Mean locked-candidate validation STY if search is complete and all allocated validation readings are feasible; otherwise explicit score zero. Raw readings/means retained.",
+  "interpretation": "Three paired seed blocks by default; descriptive development-scale comparison, no statistical superiority claim. Noiseless validation is a determinism check; unattainable case checks honest stopping only.",
+  "request_accounting": "Failed/repaired requests count; maximum one format correction per experiment; shared project/provider and study cost guards apply. Unknown outcomes stop without retry.",
+  "diagnostics": "One noiseless reference lookup after validation per selected candidate, outside search/validation quotas and never exposed to planners.",
+  "plan_sha256": "90512e33b969022c4307196043ddb3282dadfbb8464630513f9b9d1fff43e1ab"
+}

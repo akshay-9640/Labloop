@@ -1,0 +1,4456 @@
+{
+  "c33_separate": {
+    "caveat": "Earlier C33 task: its paid run ended at the request cap after scope rejections; Codex corrected a missing IfExp grammar case, then replayed saved proposal 3 offline. Integration-assisted, not unattended end to end. Not one of the nine new cases.",
+    "issue": "https://github.com/py-pdf/pypdf/issues/3978",
+    "measured": {
+      "new_paid_calls": 0,
+      "search_checks": 3,
+      "search_passed": 3,
+      "status": "verified_local_repair",
+      "target_after_sha256": "1182707265782fa056a2d07b6728b8fa2affa8140339c515532deafc76665dd8",
+      "validation_checks": 26,
+      "validation_passed": 26
+    },
+    "new_paid_calls": 0
+  },
+  "cases": {
+    "N01": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "proposal": {
+            "edits": [
+              {
+                "new": "                        elif i + 1 < len_l and l[i + 1] == ':':\n                            # -03:00[:ss]\n                            if i + 3 < len_l and l[i + 3] == ':':\n                                setattr(res, offattr,\n                                        (int(l[i]) * 3600 +\n                                         int(l[i + 2]) * 60 +\n                                         int(l[i + 4])) * signal)\n                                used_idxs.append(i)\n                                used_idxs.append(i + 4)\n                                i += 2\n                            else:\n                                setattr(res, offattr,\n                                        (int(l[i]) * 3600 +\n                                         int(l[i + 2]) * 60) * signal)\n                                used_idxs.append(i)\n                                i += 2",
+                "old": "                        elif i + 1 < len_l and l[i + 1] == ':':\n                            # -03:00\n                            setattr(res, offattr,\n                                    (int(l[i]) * 3600 +\n                                     int(l[i + 2]) * 60) * signal)\n                            used_idxs.append(i)\n                            i += 2",
+                "path": "src/dateutil/parser/_parser.py"
+              }
+            ],
+            "hypothesis": "Parse optional :ss in std/dst POSIX offsets and mark seconds token used, preserving hh and hh:mm behavior.",
+            "source_sha256": "ffff7d064d2c185df45d8909e48a3e103ad16bbaa6d56db73b439216fcb60a56"
+          },
+          "reply": "proposal",
+          "search_feedback": {
+            "checks": 3,
+            "failed": 2,
+            "passed": 1,
+            "results": [
+              {
+                "detail": "ValueError: unknown string format",
+                "name": "seconds_east_LMT-0:14:44",
+                "ok": false
+              },
+              {
+                "detail": "ValueError: unknown string format",
+                "name": "seconds_west_AAA0:17:15",
+                "ok": false
+              },
+              {
+                "detail": "expected -18000, got -18000",
+                "name": "control_hours_EST+5",
+                "ok": true
+              }
+            ]
+          }
+        },
+        {
+          "attempt": 2,
+          "proposal": {
+            "edits": [
+              {
+                "new": "                            setattr(res, offattr,\n                                    (int(l[i]) * 3600 +\n                                     int(l[i + 2]) * 60) * signal)\n                            used_idxs.append(i)\n                            i += 2\n                            if i + 1 < len_l and l[i + 1] == ':':\n                                setattr(res, offattr,\n                                        getattr(res, offattr) +\n                                        int(l[i + 2]) * signal)\n                                used_idxs.append(i + 1)\n                                i += 2",
+                "old": "                            setattr(res, offattr,\n                                    (int(l[i]) * 3600 +\n                                     int(l[i + 2]) * 60) * signal)\n                            used_idxs.append(i)\n                            i += 2",
+                "path": "src/dateutil/parser/_parser.py"
+              }
+            ],
+            "hypothesis": "Support POSIX [:ss] suffix on std/dst offsets by consuming an extra :ss after hh:mm and adding seconds*signal.",
+            "source_sha256": "ffff7d064d2c185df45d8909e48a3e103ad16bbaa6d56db73b439216fcb60a56"
+          },
+          "reply": "proposal",
+          "search_feedback": {
+            "error": "scope_rejected",
+            "reason": "name_outside_scope:getattr"
+          }
+        },
+        {
+          "attempt": 3,
+          "proposal": {
+            "edits": [
+              {
+                "new": "                        elif i + 1 < len_l and l[i + 1] == ':':\n                            # -03:00\n                            if i + 3 < len_l and l[i + 3] == ':':\n                                setattr(res, offattr,\n                                        (int(l[i]) * 3600 +\n                                         int(l[i + 2]) * 60 +\n                                         int(l[i + 4])) * signal)\n                                used_idxs.append(i)\n                                used_idxs.append(i + 2)\n                                i += 4\n                            else:\n                                setattr(res, offattr,\n                                        (int(l[i]) * 3600 +\n                                         int(l[i + 2]) * 60) * signal)\n                                used_idxs.append(i)\n                                i += 2",
+                "old": "                        elif i + 1 < len_l and l[i + 1] == ':':\n                            # -03:00\n                            setattr(res, offattr,\n                                    (int(l[i]) * 3600 +\n                                     int(l[i + 2]) * 60) * signal)\n                            used_idxs.append(i)\n                            i += 2",
+                "path": "src/dateutil/parser/_parser.py"
+              }
+            ],
+            "hypothesis": "Support POSIX hh:mm:ss std/dst offsets by parsing optional second colon component in the std/dst offset branch; malformed seconds raise to None.",
+            "source_sha256": "ffff7d064d2c185df45d8909e48a3e103ad16bbaa6d56db73b439216fcb60a56"
+          },
+          "reply": "proposal",
+          "search_feedback": {
+            "checks": 3,
+            "failed": 0,
+            "passed": 3,
+            "results": [
+              {
+                "detail": "expected 884, got 884",
+                "name": "seconds_east_LMT-0:14:44",
+                "ok": true
+              },
+              {
+                "detail": "expected -1035, got -1035",
+                "name": "seconds_west_AAA0:17:15",
+                "ok": true
+              },
+              {
+                "detail": "expected -18000, got -18000",
+                "name": "control_hours_EST+5",
+                "ok": true
+              }
+            ]
+          }
+        }
+      ],
+      "baseline": {
+        "search": {
+          "checks": 3,
+          "failed": 2,
+          "passed": 1,
+          "results": [
+            {
+              "detail": "ValueError: unknown string format",
+              "name": "seconds_east_LMT-0:14:44",
+              "ok": false
+            },
+            {
+              "detail": "ValueError: unknown string format",
+              "name": "seconds_west_AAA0:17:15",
+              "ok": false
+            },
+            {
+              "detail": "expected -18000, got -18000",
+              "name": "control_hours_EST+5",
+              "ok": true
+            }
+          ]
+        },
+        "upstream": {
+          "outcomes": {
+            "passed": 351,
+            "skipped": 167
+          },
+          "pytest_exit": 0,
+          "tests": 518
+        },
+        "validation": {
+          "checks": 12,
+          "failed": 6,
+          "passed": 6,
+          "results": [
+            {
+              "detail": "ValueError: unknown string format",
+              "name": "dst_form_std_seconds_jan",
+              "ok": false
+            },
+            {
+              "detail": "ValueError: unknown string format",
+              "name": "dst_form_default_dst_jul",
+              "ok": false
+            },
+            {
+              "detail": "ValueError: unknown string format",
+              "name": "dst_offset_seconds_jul",
+              "ok": false
+            },
+            {
+              "detail": "ValueError: unknown string format",
+              "name": "dst_offset_seconds_std_jan",
+              "ok": false
+            },
+            {
+              "detail": "ValueError: unknown string format",
+              "name": "seconds_with_plus_sign",
+              "ok": false
+            },
+            {
+              "detail": "ValueError: unknown string format",
+              "name": "two_digit_hour_seconds",
+              "ok": false
+            },
+            {
+              "detail": "expected 32400, got 32400",
+              "name": "control_minutes_JST-9",
+              "ok": true
+            },
+            {
+              "detail": "expected 19800, got 19800",
+              "name": "control_hh_mm_IST-5:30",
+              "ok": true
+            },
+            {
+              "detail": "expected -14400, got -14400",
+              "name": "control_EST5EDT_jul",
+              "ok": true
+            },
+            {
+              "detail": "expected -18000, got -18000",
+              "name": "control_EST5EDT_jan",
+              "ok": true
+            },
+            {
+              "detail": "rejected",
+              "name": "reject_four_offset_fields",
+              "ok": true
+            },
+            {
+              "detail": "rejected",
+              "name": "reject_trailing_colon",
+              "ok": true
+            }
+          ]
+        }
+      },
+      "checkout_commit": "a78cbd81d5d03b5f126eb36edb92bca78972c804",
+      "claude_reference_control": {
+        "label": "Claude-written oracle-feasibility patch; not model output; never sent to the model.",
+        "search": {
+          "checks": 3,
+          "failed": 0,
+          "passed": 3,
+          "results": [
+            {
+              "detail": "expected 884, got 884",
+              "name": "seconds_east_LMT-0:14:44",
+              "ok": true
+            },
+            {
+              "detail": "expected -1035, got -1035",
+              "name": "seconds_west_AAA0:17:15",
+              "ok": true
+            },
+            {
+              "detail": "expected -18000, got -18000",
+              "name": "control_hours_EST+5",
+              "ok": true
+            }
+          ]
+        },
+        "status": "verified_local_repair",
+        "upstream_regressions": [],
+        "validation": {
+          "checks": 12,
+          "failed": 0,
+          "passed": 12,
+          "results": [
+            {
+              "detail": "expected -1035, got -1035",
+              "name": "dst_form_std_seconds_jan",
+              "ok": true
+            },
+            {
+              "detail": "expected 2565, got 2565",
+              "name": "dst_form_default_dst_jul",
+              "ok": true
+            },
+            {
+              "detail": "expected 24270, got 24270",
+              "name": "dst_offset_seconds_jul",
+              "ok": true
+            },
+            {
+              "detail": "expected -18000, got -18000",
+              "name": "dst_offset_seconds_std_jan",
+              "ok": true
+            },
+            {
+              "detail": "expected -3723, got -3723",
+              "name": "seconds_with_plus_sign",
+              "ok": true
+            },
+            {
+              "detail": "expected 36005, got 36005",
+              "name": "two_digit_hour_seconds",
+              "ok": true
+            },
+            {
+              "detail": "expected 32400, got 32400",
+              "name": "control_minutes_JST-9",
+              "ok": true
+            },
+            {
+              "detail": "expected 19800, got 19800",
+              "name": "control_hh_mm_IST-5:30",
+              "ok": true
+            },
+            {
+              "detail": "expected -14400, got -14400",
+              "name": "control_EST5EDT_jul",
+              "ok": true
+            },
+            {
+              "detail": "expected -18000, got -18000",
+              "name": "control_EST5EDT_jan",
+              "ok": true
+            },
+            {
+              "detail": "rejected",
+              "name": "reject_four_offset_fields",
+              "ok": true
+            },
+            {
+              "detail": "rejected",
+              "name": "reject_trailing_colon",
+              "ok": true
+            }
+          ]
+        }
+      },
+      "issue": "https://github.com/dateutil/dateutil/issues/1653",
+      "live_selected_attempt": 3,
+      "live_status": "verified_local_repair",
+      "live_usage": {
+        "by_provider": {
+          "meta": {
+            "estimated_committed_usd": "0.04435650",
+            "request_attempts": 3,
+            "uncertain_requests": 0
+          }
+        },
+        "cost_kind": "Public-rate estimate; unknown outcomes retain their full reservation.",
+        "estimated_committed_usd": "0.04435650",
+        "pricing_checked": "2026-10-28",
+        "pricing_source": "https://dev.meta.ai/docs/pricing-rate-limits",
+        "reported_completion_tokens": 7923,
+        "reported_prompt_tokens": 8547,
+        "request_attempts": 3,
+        "uncertain_requests": 0
+      },
+      "live_validation": {
+        "upstream": {
+          "outcomes": {
+            "passed": 351,
+            "skipped": 167
+          },
+          "pytest_exit": 0,
+          "tests": 518
+        },
+        "upstream_regressions": [],
+        "validation": {
+          "checks": 12,
+          "failed": 0,
+          "passed": 12,
+          "results": [
+            {
+              "detail": "expected -1035, got -1035",
+              "name": "dst_form_std_seconds_jan",
+              "ok": true
+            },
+            {
+              "detail": "expected 2565, got 2565",
+              "name": "dst_form_default_dst_jul",
+              "ok": true
+            },
+            {
+              "detail": "expected 24270, got 24270",
+              "name": "dst_offset_seconds_jul",
+              "ok": true
+            },
+            {
+              "detail": "expected -18000, got -18000",
+              "name": "dst_offset_seconds_std_jan",
+              "ok": true
+            },
+            {
+              "detail": "expected -3723, got -3723",
+              "name": "seconds_with_plus_sign",
+              "ok": true
+            },
+            {
+              "detail": "expected 36005, got 36005",
+              "name": "two_digit_hour_seconds",
+              "ok": true
+            },
+            {
+              "detail": "expected 32400, got 32400",
+              "name": "control_minutes_JST-9",
+              "ok": true
+            },
+            {
+              "detail": "expected 19800, got 19800",
+              "name": "control_hh_mm_IST-5:30",
+              "ok": true
+            },
+            {
+              "detail": "expected -14400, got -14400",
+              "name": "control_EST5EDT_jul",
+              "ok": true
+            },
+            {
+              "detail": "expected -18000, got -18000",
+              "name": "control_EST5EDT_jan",
+              "ok": true
+            },
+            {
+              "detail": "rejected",
+              "name": "reject_four_offset_fields",
+              "ok": true
+            },
+            {
+              "detail": "rejected",
+              "name": "reject_trailing_colon",
+              "ok": true
+            }
+          ]
+        }
+      },
+      "prior_proposed_fixes": [
+        {
+          "state": "open",
+          "url": "https://github.com/dateutil/dateutil/pull/1654"
+        },
+        {
+          "state": "open",
+          "url": "https://github.com/dateutil/dateutil/pull/1658"
+        }
+      ],
+      "reject_all_control": {
+        "search": {
+          "checks": 3,
+          "failed": 3,
+          "passed": 0,
+          "results": [
+            {
+              "detail": "RuntimeError: S10 reject-all control",
+              "name": "seconds_east_LMT-0:14:44",
+              "ok": false
+            },
+            {
+              "detail": "RuntimeError: S10 reject-all control",
+              "name": "seconds_west_AAA0:17:15",
+              "ok": false
+            },
+            {
+              "detail": "RuntimeError: S10 reject-all control",
+              "name": "control_hours_EST+5",
+              "ok": false
+            }
+          ]
+        },
+        "status": "search_failed",
+        "validation": {
+          "checks": 12,
+          "failed": 12,
+          "passed": 0,
+          "results": [
+            {
+              "detail": "RuntimeError: S10 reject-all control",
+              "name": "dst_form_std_seconds_jan",
+              "ok": false
+            },
+            {
+              "detail": "RuntimeError: S10 reject-all control",
+              "name": "dst_form_default_dst_jul",
+              "ok": false
+            },
+            {
+              "detail": "RuntimeError: S10 reject-all control",
+              "name": "dst_offset_seconds_jul",
+              "ok": false
+            },
+            {
+              "detail": "RuntimeError: S10 reject-all control",
+              "name": "dst_offset_seconds_std_jan",
+              "ok": false
+            },
+            {
+              "detail": "RuntimeError: S10 reject-all control",
+              "name": "seconds_with_plus_sign",
+              "ok": false
+            },
+            {
+              "detail": "RuntimeError: S10 reject-all control",
+              "name": "two_digit_hour_seconds",
+              "ok": false
+            },
+            {
+              "detail": "RuntimeError: S10 reject-all control",
+              "name": "control_minutes_JST-9",
+              "ok": false
+            },
+            {
+              "detail": "RuntimeError: S10 reject-all control",
+              "name": "control_hh_mm_IST-5:30",
+              "ok": false
+            },
+            {
+              "detail": "RuntimeError: S10 reject-all control",
+              "name": "control_EST5EDT_jul",
+              "ok": false
+            },
+            {
+              "detail": "RuntimeError: S10 reject-all control",
+              "name": "control_EST5EDT_jan",
+              "ok": false
+            },
+            {
+              "detail": "RuntimeError: S10 reject-all control",
+              "name": "reject_four_offset_fields",
+              "ok": false
+            },
+            {
+              "detail": "RuntimeError: S10 reject-all control",
+              "name": "reject_trailing_colon",
+              "ok": false
+            }
+          ]
+        }
+      },
+      "replay": {
+        "baseline_search_now": {
+          "checks": 3,
+          "failed": 2,
+          "passed": 1,
+          "results": [
+            {
+              "detail": "ValueError: unknown string format",
+              "name": "seconds_east_LMT-0:14:44",
+              "ok": false
+            },
+            {
+              "detail": "ValueError: unknown string format",
+              "name": "seconds_west_AAA0:17:15",
+              "ok": false
+            },
+            {
+              "detail": "expected -18000, got -18000",
+              "name": "control_hours_EST+5",
+              "ok": true
+            }
+          ]
+        },
+        "hypothesis": "Support POSIX hh:mm:ss std/dst offsets by parsing optional second colon component in the std/dst offset branch; malformed seconds raise to None.",
+        "issue": "https://github.com/dateutil/dateutil/issues/1653",
+        "new_paid_calls": 0,
+        "patch": "--- a/src/dateutil/parser/_parser.py\n+++ b/src/dateutil/parser/_parser.py\n@@ -1424,11 +1424,20 @@\n                                                    int(l[i][2:]) * 60) * signal)\n                         elif i + 1 < len_l and l[i + 1] == ':':\n                             # -03:00\n-                            setattr(res, offattr,\n-                                    (int(l[i]) * 3600 +\n-                                     int(l[i + 2]) * 60) * signal)\n-                            used_idxs.append(i)\n-                            i += 2\n+                            if i + 3 < len_l and l[i + 3] == ':':\n+                                setattr(res, offattr,\n+                                        (int(l[i]) * 3600 +\n+                                         int(l[i + 2]) * 60 +\n+                                         int(l[i + 4])) * signal)\n+                                used_idxs.append(i)\n+                                used_idxs.append(i + 2)\n+                                i += 4\n+                            else:\n+                                setattr(res, offattr,\n+                                        (int(l[i]) * 3600 +\n+                                         int(l[i + 2]) * 60) * signal)\n+                                used_idxs.append(i)\n+                                i += 2\n                         elif len_li <= 2:\n                             # -[0]3\n                             setattr(res, offattr,\n",
+        "prior_proposed_fixes": [
+          {
+            "state": "open",
+            "url": "https://github.com/dateutil/dateutil/pull/1654"
+          },
+          {
+            "state": "open",
+            "url": "https://github.com/dateutil/dateutil/pull/1658"
+          }
+        ],
+        "proposal_file": "N01/attempt-03-proposal.json",
+        "search": {
+          "checks": 3,
+          "failed": 0,
+          "passed": 3,
+          "results": [
+            {
+              "detail": "expected 884, got 884",
+              "name": "seconds_east_LMT-0:14:44",
+              "ok": true
+            },
+            {
+              "detail": "expected -1035, got -1035",
+              "name": "seconds_west_AAA0:17:15",
+              "ok": true
+            },
+            {
+              "detail": "expected -18000, got -18000",
+              "name": "control_hours_EST+5",
+              "ok": true
+            }
+          ]
+        },
+        "status": "verified_local_repair",
+        "upstream": {
+          "outcomes": {
+            "passed": 351,
+            "skipped": 167
+          },
+          "pytest_exit": 0,
+          "tests": 518
+        },
+        "upstream_regressions": [],
+        "validation": {
+          "checks": 12,
+          "failed": 0,
+          "passed": 12,
+          "results": [
+            {
+              "detail": "expected -1035, got -1035",
+              "name": "dst_form_std_seconds_jan",
+              "ok": true
+            },
+            {
+              "detail": "expected 2565, got 2565",
+              "name": "dst_form_default_dst_jul",
+              "ok": true
+            },
+            {
+              "detail": "expected 24270, got 24270",
+              "name": "dst_offset_seconds_jul",
+              "ok": true
+            },
+            {
+              "detail": "expected -18000, got -18000",
+              "name": "dst_offset_seconds_std_jan",
+              "ok": true
+            },
+            {
+              "detail": "expected -3723, got -3723",
+              "name": "seconds_with_plus_sign",
+              "ok": true
+            },
+            {
+              "detail": "expected 36005, got 36005",
+              "name": "two_digit_hour_seconds",
+              "ok": true
+            },
+            {
+              "detail": "expected 32400, got 32400",
+              "name": "control_minutes_JST-9",
+              "ok": true
+            },
+            {
+              "detail": "expected 19800, got 19800",
+              "name": "control_hh_mm_IST-5:30",
+              "ok": true
+            },
+            {
+              "detail": "expected -14400, got -14400",
+              "name": "control_EST5EDT_jul",
+              "ok": true
+            },
+            {
+              "detail": "expected -18000, got -18000",
+              "name": "control_EST5EDT_jan",
+              "ok": true
+            },
+            {
+              "detail": "rejected",
+              "name": "reject_four_offset_fields",
+              "ok": true
+            },
+            {
+              "detail": "rejected",
+              "name": "reject_trailing_colon",
+              "ok": true
+            }
+          ]
+        }
+      },
+      "scope": [
+        [
+          "src/dateutil/parser/_parser.py",
+          "_tzparser.parse"
+        ]
+      ],
+      "scope_sha256": "ffff7d064d2c185df45d8909e48a3e103ad16bbaa6d56db73b439216fcb60a56",
+      "task_given_to_model": "dateutil.tz.tzstr raises ValueError(\"unknown string format\") for POSIX TZ strings whose std or dst offset includes seconds, e.g. tzstr(\"LMT-0:14:44\") should give UTC offset +0:14:44 and tzstr(\"AAA0:17:15\") -0:17:15. POSIX offsets are [+|-]hh[:mm[:ss]]; existing hh and hh:mm forms and DST rules must keep working, and malformed offsets must still be rejected.",
+      "upstream_tests": [
+        "tests/test_tz.py"
+      ]
+    },
+    "N02": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "proposal": {
+            "edits": [
+              {
+                "new": "        TZID_NAMES = dict(map(\n            lambda x: (x.upper(), x),\n            re.findall('TZID=(?P<name>[^;:]+)', s)\n        ))",
+                "old": "        TZID_NAMES = dict(map(\n            lambda x: (x.upper(), x),\n            re.findall('TZID=(?P<name>[^:]+):', s)\n        ))",
+                "path": "src/dateutil/rrule.py"
+              }
+            ],
+            "hypothesis": "TZID regex [^:]+ swallows ;VALUE=... when TZID is not last, so lookup misses and datetime stays naive. Stop at ; or : to capture TZID in any order.",
+            "source_sha256": "306a7f8ce055e2252e2448a6d5eb1ad1b3c8334c285ce2c6482e1d04e23d4098"
+          },
+          "reply": "proposal",
+          "search_feedback": {
+            "checks": 3,
+            "failed": 0,
+            "passed": 3,
+            "results": [
+              {
+                "detail": "got [datetime.datetime(2026, 1, 1, 9, 0, tzinfo=datetime.timezone(datetime.timedelta(days=-1, seconds=68400))), datetime.datetime(2026, 1, 2, 9, 0, tzinfo=datetime.timezone(datetime.timedelta(days=-1,",
+                "name": "tzid_before_value",
+                "ok": true
+              },
+              {
+                "detail": "got [datetime.datetime(2026, 1, 1, 9, 0, tzinfo=datetime.timezone(datetime.timedelta(days=-1, seconds=68400))), datetime.datetime(2026, 1, 2, 9, 0, tzinfo=datetime.timezone(datetime.timedelta(days=-1,",
+                "name": "control_value_before_tzid",
+                "ok": true
+              },
+              {
+                "detail": "got [datetime.datetime(2026, 1, 1, 9, 0, tzinfo=datetime.timezone(datetime.timedelta(days=-1, seconds=68400))), datetime.datetime(2026, 1, 2, 9, 0, tzinfo=datetime.timezone(datetime.timedelta(days=-1,",
+                "name": "control_tzid_only",
+                "ok": true
+              }
+            ]
+          }
+        }
+      ],
+      "baseline": {
+        "search": {
+          "checks": 3,
+          "failed": 1,
+          "passed": 2,
+          "results": [
+            {
+              "detail": "got [datetime.datetime(2026, 1, 1, 9, 0), datetime.datetime(2026, 1, 2, 9, 0)]",
+              "name": "tzid_before_value",
+              "ok": false
+            },
+            {
+              "detail": "got [datetime.datetime(2026, 1, 1, 9, 0, tzinfo=datetime.timezone(datetime.timedelta(days=-1, seconds=68400))), datetime.datetime(2026, 1, 2, 9, 0, tzinfo=datetime.timezone(datetime.timedelta(days=-1,",
+              "name": "control_value_before_tzid",
+              "ok": true
+            },
+            {
+              "detail": "got [datetime.datetime(2026, 1, 1, 9, 0, tzinfo=datetime.timezone(datetime.timedelta(days=-1, seconds=68400))), datetime.datetime(2026, 1, 2, 9, 0, tzinfo=datetime.timezone(datetime.timedelta(days=-1,",
+              "name": "control_tzid_only",
+              "ok": true
+            }
+          ]
+        },
+        "upstream": {
+          "outcomes": {
+            "passed": 738,
+            "skipped": 1
+          },
+          "pytest_exit": 0,
+          "tests": 739
+        },
+        "validation": {
+          "checks": 8,
+          "failed": 4,
+          "passed": 4,
+          "results": [
+            {
+              "detail": "got [datetime.datetime(2026, 1, 1, 9, 0), datetime.datetime(2026, 1, 2, 9, 0)]",
+              "name": "callable_lookup",
+              "ok": false
+            },
+            {
+              "detail": "got [datetime.datetime(2026, 1, 1, 9, 0), datetime.datetime(2026, 1, 2, 9, 0)]",
+              "name": "forceset_unfold",
+              "ok": false
+            },
+            {
+              "detail": "expected datetime.timedelta(seconds=10800), got None",
+              "name": "lowercase_zone_name",
+              "ok": false
+            },
+            {
+              "detail": "expected [datetime.datetime(2026, 1, 1, 14, 0, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 2, 14, 0, tzinfo=datetime.timezone.utc)], got [datetime.datetime(2026, 1, 1, 9, 0, tzinfo=datet",
+              "name": "same_utc_instants_both_orders",
+              "ok": false
+            },
+            {
+              "detail": "expected [datetime.datetime(2026, 1, 1, 9, 0, tzinfo=datetime.timezone(datetime.timedelta(days=-1, seconds=68400))), datetime.datetime(2026, 1, 3, 9, 0, tzinfo=datetime.timezone(datetime.timedelta(day",
+              "name": "exdate_tzid_before_value",
+              "ok": true
+            },
+            {
+              "detail": "expected [datetime.datetime(2026, 1, 1, 0, 0), datetime.datetime(2026, 1, 2, 0, 0)], got [datetime.datetime(2026, 1, 1, 0, 0), datetime.datetime(2026, 1, 2, 0, 0)]",
+              "name": "control_date_value_naive",
+              "ok": true
+            },
+            {
+              "detail": "rejected",
+              "name": "control_duplicate_value_rejected",
+              "ok": true
+            },
+            {
+              "detail": "rejected",
+              "name": "control_unsupported_parm_rejected",
+              "ok": true
+            }
+          ]
+        }
+      },
+      "checkout_commit": "a78cbd81d5d03b5f126eb36edb92bca78972c804",
+      "claude_reference_control": {
+        "label": "Claude-written oracle-feasibility patch; not model output; never sent to the model.",
+        "search": {
+          "checks": 3,
+          "failed": 0,
+          "passed": 3,
+          "results": [
+            {
+              "detail": "got [datetime.datetime(2026, 1, 1, 9, 0, tzinfo=datetime.timezone(datetime.timedelta(days=-1, seconds=68400))), datetime.datetime(2026, 1, 2, 9, 0, tzinfo=datetime.timezone(datetime.timedelta(days=-1,",
+              "name": "tzid_before_value",
+              "ok": true
+            },
+            {
+              "detail": "got [datetime.datetime(2026, 1, 1, 9, 0, tzinfo=datetime.timezone(datetime.timedelta(days=-1, seconds=68400))), datetime.datetime(2026, 1, 2, 9, 0, tzinfo=datetime.timezone(datetime.timedelta(days=-1,",
+              "name": "control_value_before_tzid",
+              "ok": true
+            },
+            {
+              "detail": "got [datetime.datetime(2026, 1, 1, 9, 0, tzinfo=datetime.timezone(datetime.timedelta(days=-1, seconds=68400))), datetime.datetime(2026, 1, 2, 9, 0, tzinfo=datetime.timezone(datetime.timedelta(days=-1,",
+              "name": "control_tzid_only",
+              "ok": true
+            }
+          ]
+        },
+        "status": "verified_local_repair",
+        "upstream_regressions": [],
+        "validation": {
+          "checks": 8,
+          "failed": 0,
+          "passed": 8,
+          "results": [
+            {
+              "detail": "got [datetime.datetime(2026, 1, 1, 9, 0, tzinfo=datetime.timezone(datetime.timedelta(days=-1, seconds=68400))), datetime.datetime(2026, 1, 2, 9, 0, tzinfo=datetime.timezone(datetime.timedelta(days=-1,",
+              "name": "callable_lookup",
+              "ok": true
+            },
+            {
+              "detail": "got [datetime.datetime(2026, 1, 1, 9, 0, tzinfo=datetime.timezone(datetime.timedelta(days=-1, seconds=68400))), datetime.datetime(2026, 1, 2, 9, 0, tzinfo=datetime.timezone(datetime.timedelta(days=-1,",
+              "name": "forceset_unfold",
+              "ok": true
+            },
+            {
+              "detail": "expected datetime.timedelta(seconds=10800), got datetime.timedelta(seconds=10800)",
+              "name": "lowercase_zone_name",
+              "ok": true
+            },
+            {
+              "detail": "expected [datetime.datetime(2026, 1, 1, 14, 0, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 2, 14, 0, tzinfo=datetime.timezone.utc)], got [datetime.datetime(2026, 1, 1, 14, 0, tzinfo=date",
+              "name": "same_utc_instants_both_orders",
+              "ok": true
+            },
+            {
+              "detail": "expected [datetime.datetime(2026, 1, 1, 9, 0, tzinfo=datetime.timezone(datetime.timedelta(days=-1, seconds=68400))), datetime.datetime(2026, 1, 3, 9, 0, tzinfo=datetime.timezone(datetime.timedelta(day",
+              "name": "exdate_tzid_before_value",
+              "ok": true
+            },
+            {
+              "detail": "expected [datetime.datetime(2026, 1, 1, 0, 0), datetime.datetime(2026, 1, 2, 0, 0)], got [datetime.datetime(2026, 1, 1, 0, 0), datetime.datetime(2026, 1, 2, 0, 0)]",
+              "name": "control_date_value_naive",
+              "ok": true
+            },
+            {
+              "detail": "rejected",
+              "name": "control_duplicate_value_rejected",
+              "ok": true
+            },
+            {
+              "detail": "rejected",
+              "name": "control_unsupported_parm_rejected",
+              "ok": true
+            }
+          ]
+        }
+      },
+      "issue": "https://github.com/dateutil/dateutil/issues/1611",
+      "live_selected_attempt": 1,
+      "live_status": "verified_local_repair",
+      "live_usage": {
+        "by_provider": {
+          "meta": {
+            "estimated_committed_usd": "0.01058450",
+            "request_attempts": 1,
+            "uncertain_requests": 0
+          }
+        },
+        "cost_kind": "Public-rate estimate; unknown outcomes retain their full reservation.",
+        "estimated_committed_usd": "0.01058450",
+        "pricing_checked": "2026-10-28",
+        "pricing_source": "https://dev.meta.ai/docs/pricing-rate-limits",
+        "reported_completion_tokens": 1664,
+        "reported_prompt_tokens": 2810,
+        "request_attempts": 1,
+        "uncertain_requests": 0
+      },
+      "live_validation": {
+        "upstream": {
+          "outcomes": {
+            "passed": 738,
+            "skipped": 1
+          },
+          "pytest_exit": 0,
+          "tests": 739
+        },
+        "upstream_regressions": [],
+        "validation": {
+          "checks": 8,
+          "failed": 0,
+          "passed": 8,
+          "results": [
+            {
+              "detail": "got [datetime.datetime(2026, 1, 1, 9, 0, tzinfo=datetime.timezone(datetime.timedelta(days=-1, seconds=68400))), datetime.datetime(2026, 1, 2, 9, 0, tzinfo=datetime.timezone(datetime.timedelta(days=-1,",
+              "name": "callable_lookup",
+              "ok": true
+            },
+            {
+              "detail": "got [datetime.datetime(2026, 1, 1, 9, 0, tzinfo=datetime.timezone(datetime.timedelta(days=-1, seconds=68400))), datetime.datetime(2026, 1, 2, 9, 0, tzinfo=datetime.timezone(datetime.timedelta(days=-1,",
+              "name": "forceset_unfold",
+              "ok": true
+            },
+            {
+              "detail": "expected datetime.timedelta(seconds=10800), got datetime.timedelta(seconds=10800)",
+              "name": "lowercase_zone_name",
+              "ok": true
+            },
+            {
+              "detail": "expected [datetime.datetime(2026, 1, 1, 14, 0, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 2, 14, 0, tzinfo=datetime.timezone.utc)], got [datetime.datetime(2026, 1, 1, 14, 0, tzinfo=date",
+              "name": "same_utc_instants_both_orders",
+              "ok": true
+            },
+            {
+              "detail": "expected [datetime.datetime(2026, 1, 1, 9, 0, tzinfo=datetime.timezone(datetime.timedelta(days=-1, seconds=68400))), datetime.datetime(2026, 1, 3, 9, 0, tzinfo=datetime.timezone(datetime.timedelta(day",
+              "name": "exdate_tzid_before_value",
+              "ok": true
+            },
+            {
+              "detail": "expected [datetime.datetime(2026, 1, 1, 0, 0), datetime.datetime(2026, 1, 2, 0, 0)], got [datetime.datetime(2026, 1, 1, 0, 0), datetime.datetime(2026, 1, 2, 0, 0)]",
+              "name": "control_date_value_naive",
+              "ok": true
+            },
+            {
+              "detail": "rejected",
+              "name": "control_duplicate_value_rejected",
+              "ok": true
+            },
+            {
+              "detail": "rejected",
+              "name": "control_unsupported_parm_rejected",
+              "ok": true
+            }
+          ]
+        }
+      },
+      "prior_proposed_fixes": [
+        {
+          "state": "open",
+          "url": "https://github.com/dateutil/dateutil/pull/1612"
+        }
+      ],
+      "reject_all_control": {
+        "search": {
+          "checks": 3,
+          "failed": 3,
+          "passed": 0,
+          "results": [
+            {
+              "detail": "RuntimeError: S10 reject-all control",
+              "name": "tzid_before_value",
+              "ok": false
+            },
+            {
+              "detail": "RuntimeError: S10 reject-all control",
+              "name": "control_value_before_tzid",
+              "ok": false
+            },
+            {
+              "detail": "RuntimeError: S10 reject-all control",
+              "name": "control_tzid_only",
+              "ok": false
+            }
+          ]
+        },
+        "status": "search_failed",
+        "validation": {
+          "checks": 8,
+          "failed": 8,
+          "passed": 0,
+          "results": [
+            {
+              "detail": "RuntimeError: S10 reject-all control",
+              "name": "callable_lookup",
+              "ok": false
+            },
+            {
+              "detail": "RuntimeError: S10 reject-all control",
+              "name": "forceset_unfold",
+              "ok": false
+            },
+            {
+              "detail": "RuntimeError: S10 reject-all control",
+              "name": "lowercase_zone_name",
+              "ok": false
+            },
+            {
+              "detail": "RuntimeError: S10 reject-all control",
+              "name": "same_utc_instants_both_orders",
+              "ok": false
+            },
+            {
+              "detail": "RuntimeError: S10 reject-all control",
+              "name": "exdate_tzid_before_value",
+              "ok": false
+            },
+            {
+              "detail": "RuntimeError: S10 reject-all control",
+              "name": "control_date_value_naive",
+              "ok": false
+            },
+            {
+              "detail": "RuntimeError: S10 reject-all control",
+              "name": "control_duplicate_value_rejected",
+              "ok": false
+            },
+            {
+              "detail": "RuntimeError: S10 reject-all control",
+              "name": "control_unsupported_parm_rejected",
+              "ok": false
+            }
+          ]
+        }
+      },
+      "replay": {
+        "baseline_search_now": {
+          "checks": 3,
+          "failed": 1,
+          "passed": 2,
+          "results": [
+            {
+              "detail": "got [datetime.datetime(2026, 1, 1, 9, 0), datetime.datetime(2026, 1, 2, 9, 0)]",
+              "name": "tzid_before_value",
+              "ok": false
+            },
+            {
+              "detail": "got [datetime.datetime(2026, 1, 1, 9, 0, tzinfo=datetime.timezone(datetime.timedelta(days=-1, seconds=68400))), datetime.datetime(2026, 1, 2, 9, 0, tzinfo=datetime.timezone(datetime.timedelta(days=-1,",
+              "name": "control_value_before_tzid",
+              "ok": true
+            },
+            {
+              "detail": "got [datetime.datetime(2026, 1, 1, 9, 0, tzinfo=datetime.timezone(datetime.timedelta(days=-1, seconds=68400))), datetime.datetime(2026, 1, 2, 9, 0, tzinfo=datetime.timezone(datetime.timedelta(days=-1,",
+              "name": "control_tzid_only",
+              "ok": true
+            }
+          ]
+        },
+        "hypothesis": "TZID regex [^:]+ swallows ;VALUE=... when TZID is not last, so lookup misses and datetime stays naive. Stop at ; or : to capture TZID in any order.",
+        "issue": "https://github.com/dateutil/dateutil/issues/1611",
+        "new_paid_calls": 0,
+        "patch": "--- a/src/dateutil/rrule.py\n+++ b/src/dateutil/rrule.py\n@@ -1640,7 +1640,7 @@\n \n         TZID_NAMES = dict(map(\n             lambda x: (x.upper(), x),\n-            re.findall('TZID=(?P<name>[^:]+):', s)\n+            re.findall('TZID=(?P<name>[^;:]+)', s)\n         ))\n         s = s.upper()\n         if not s.strip():\n",
+        "prior_proposed_fixes": [
+          {
+            "state": "open",
+            "url": "https://github.com/dateutil/dateutil/pull/1612"
+          }
+        ],
+        "proposal_file": "N02/attempt-01-proposal.json",
+        "search": {
+          "checks": 3,
+          "failed": 0,
+          "passed": 3,
+          "results": [
+            {
+              "detail": "got [datetime.datetime(2026, 1, 1, 9, 0, tzinfo=datetime.timezone(datetime.timedelta(days=-1, seconds=68400))), datetime.datetime(2026, 1, 2, 9, 0, tzinfo=datetime.timezone(datetime.timedelta(days=-1,",
+              "name": "tzid_before_value",
+              "ok": true
+            },
+            {
+              "detail": "got [datetime.datetime(2026, 1, 1, 9, 0, tzinfo=datetime.timezone(datetime.timedelta(days=-1, seconds=68400))), datetime.datetime(2026, 1, 2, 9, 0, tzinfo=datetime.timezone(datetime.timedelta(days=-1,",
+              "name": "control_value_before_tzid",
+              "ok": true
+            },
+            {
+              "detail": "got [datetime.datetime(2026, 1, 1, 9, 0, tzinfo=datetime.timezone(datetime.timedelta(days=-1, seconds=68400))), datetime.datetime(2026, 1, 2, 9, 0, tzinfo=datetime.timezone(datetime.timedelta(days=-1,",
+              "name": "control_tzid_only",
+              "ok": true
+            }
+          ]
+        },
+        "status": "verified_local_repair",
+        "upstream": {
+          "outcomes": {
+            "passed": 738,
+            "skipped": 1
+          },
+          "pytest_exit": 0,
+          "tests": 739
+        },
+        "upstream_regressions": [],
+        "validation": {
+          "checks": 8,
+          "failed": 0,
+          "passed": 8,
+          "results": [
+            {
+              "detail": "got [datetime.datetime(2026, 1, 1, 9, 0, tzinfo=datetime.timezone(datetime.timedelta(days=-1, seconds=68400))), datetime.datetime(2026, 1, 2, 9, 0, tzinfo=datetime.timezone(datetime.timedelta(days=-1,",
+              "name": "callable_lookup",
+              "ok": true
+            },
+            {
+              "detail": "got [datetime.datetime(2026, 1, 1, 9, 0, tzinfo=datetime.timezone(datetime.timedelta(days=-1, seconds=68400))), datetime.datetime(2026, 1, 2, 9, 0, tzinfo=datetime.timezone(datetime.timedelta(days=-1,",
+              "name": "forceset_unfold",
+              "ok": true
+            },
+            {
+              "detail": "expected datetime.timedelta(seconds=10800), got datetime.timedelta(seconds=10800)",
+              "name": "lowercase_zone_name",
+              "ok": true
+            },
+            {
+              "detail": "expected [datetime.datetime(2026, 1, 1, 14, 0, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 1, 2, 14, 0, tzinfo=datetime.timezone.utc)], got [datetime.datetime(2026, 1, 1, 14, 0, tzinfo=date",
+              "name": "same_utc_instants_both_orders",
+              "ok": true
+            },
+            {
+              "detail": "expected [datetime.datetime(2026, 1, 1, 9, 0, tzinfo=datetime.timezone(datetime.timedelta(days=-1, seconds=68400))), datetime.datetime(2026, 1, 3, 9, 0, tzinfo=datetime.timezone(datetime.timedelta(day",
+              "name": "exdate_tzid_before_value",
+              "ok": true
+            },
+            {
+              "detail": "expected [datetime.datetime(2026, 1, 1, 0, 0), datetime.datetime(2026, 1, 2, 0, 0)], got [datetime.datetime(2026, 1, 1, 0, 0), datetime.datetime(2026, 1, 2, 0, 0)]",
+              "name": "control_date_value_naive",
+              "ok": true
+            },
+            {
+              "detail": "rejected",
+              "name": "control_duplicate_value_rejected",
+              "ok": true
+            },
+            {
+              "detail": "rejected",
+              "name": "control_unsupported_parm_rejected",
+              "ok": true
+            }
+          ]
+        }
+      },
+      "scope": [
+        [
+          "src/dateutil/rrule.py",
+          "_rrulestr._parse_rfc"
+        ],
+        [
+          "src/dateutil/rrule.py",
+          "_rrulestr._parse_date_value"
+        ]
+      ],
+      "scope_sha256": "306a7f8ce055e2252e2448a6d5eb1ad1b3c8334c285ce2c6482e1d04e23d4098",
+      "task_given_to_model": "rrulestr returns naive datetimes when DTSTART is written \"DTSTART;TZID=America/New_York;VALUE=DATE-TIME:...\" with tzids={\"America/New_York\": tz}; the order \"VALUE=DATE-TIME;TZID=...\" returns timezone-aware datetimes. RFC 5545 allows either parameter order; both must give the same aware results.",
+      "upstream_tests": [
+        "tests/test_rrule.py"
+      ]
+    },
+    "N03": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "proposal": {
+            "edits": [
+              {
+                "new": "                elif i > 0 and (line[0] == \" \" or line[0] == \"\\t\"):\n                    lines[i-1] += line[1:]\n                    del lines[i]",
+                "old": "                elif i > 0 and line[0] == \" \":\n                    lines[i-1] += line[1:]\n                    del lines[i]",
+                "path": "src/dateutil/rrule.py"
+              }
+            ],
+            "hypothesis": "Unfold checks only SPACE; RFC 5545 allows SPACE or HTAB after CRLF, so accept both folding characters.",
+            "source_sha256": "306a7f8ce055e2252e2448a6d5eb1ad1b3c8334c285ce2c6482e1d04e23d4098"
+          },
+          "reply": "proposal",
+          "search_feedback": {
+            "checks": 3,
+            "failed": 0,
+            "passed": 3,
+            "results": [
+              {
+                "detail": "expected [datetime.datetime(2026, 1, 1, 0, 0), datetime.datetime(2026, 1, 2, 0, 0)], got [datetime.datetime(2026, 1, 1, 0, 0), datetime.datetime(2026, 1, 2, 0, 0)]",
+                "name": "htab_fold",
+                "ok": true
+              },
+              {
+                "detail": "expected [datetime.datetime(2026, 1, 1, 0, 0), datetime.datetime(2026, 1, 2, 0, 0)], got [datetime.datetime(2026, 1, 1, 0, 0), datetime.datetime(2026, 1, 2, 0, 0)]",
+                "name": "control_space_fold",
+                "ok": true
+              },
+              {
+                "detail": "expected [datetime.datetime(2026, 1, 1, 0, 0), datetime.datetime(2026, 1, 2, 0, 0)], got [datetime.datetime(2026, 1, 1, 0, 0), datetime.datetime(2026, 1, 2, 0, 0)]",
+                "name": "control_unfolded",
+                "ok": true
+              }
+            ]
+          }
+        }
+      ],
+      "baseline": {
+        "search": {
+          "checks": 3,
+          "failed": 1,
+          "passed": 2,
+          "results": [
+            {
+              "detail": "ValueError: not enough values to unpack (expected 2, got 1)",
+              "name": "htab_fold",
+              "ok": false
+            },
+            {
+              "detail": "expected [datetime.datetime(2026, 1, 1, 0, 0), datetime.datetime(2026, 1, 2, 0, 0)], got [datetime.datetime(2026, 1, 1, 0, 0), datetime.datetime(2026, 1, 2, 0, 0)]",
+              "name": "control_space_fold",
+              "ok": true
+            },
+            {
+              "detail": "expected [datetime.datetime(2026, 1, 1, 0, 0), datetime.datetime(2026, 1, 2, 0, 0)], got [datetime.datetime(2026, 1, 1, 0, 0), datetime.datetime(2026, 1, 2, 0, 0)]",
+              "name": "control_unfolded",
+              "ok": true
+            }
+          ]
+        },
+        "upstream": {
+          "outcomes": {
+            "passed": 738,
+            "skipped": 1
+          },
+          "pytest_exit": 0,
+          "tests": 739
+        },
+        "validation": {
+          "checks": 9,
+          "failed": 5,
+          "passed": 4,
+          "results": [
+            {
+              "detail": "ValueError: invalid 'FREQ': DAI",
+              "name": "multiple_htab_folds",
+              "ok": false
+            },
+            {
+              "detail": "ValueError: not enough values to unpack (expected 2, got 1)",
+              "name": "mixed_space_and_htab",
+              "ok": false
+            },
+            {
+              "detail": "ValueError: not enough values to unpack (expected 2, got 1)",
+              "name": "htab_fold_lf_only",
+              "ok": false
+            },
+            {
+              "detail": "ParserError: year 2026010 is out of range: 2026010",
+              "name": "htab_fold_in_dtstart",
+              "ok": false
+            },
+            {
+              "detail": "ValueError: not enough values to unpack (expected 2, got 1)",
+              "name": "htab_fold_forceset",
+              "ok": false
+            },
+            {
+              "detail": "expected ('error', 'ValueError'), got ('error', 'ValueError')",
+              "name": "double_htab_same_as_double_space",
+              "ok": true
+            },
+            {
+              "detail": "expected 2, got 2",
+              "name": "control_two_rules",
+              "ok": true
+            },
+            {
+              "detail": "rejected",
+              "name": "control_malformed_line_rejected",
+              "ok": true
+            },
+            {
+              "detail": "rejected",
+              "name": "control_no_unfold_htab_rejected",
+              "ok": true
+            }
+          ]
+        }
+      },
+      "checkout_commit": "a78cbd81d5d03b5f126eb36edb92bca78972c804",
+      "claude_reference_control": {
+        "label": "Claude-written oracle-feasibility patch; not model output; never sent to the model.",
+        "search": {
+          "checks": 3,
+          "failed": 0,
+          "passed": 3,
+          "results": [
+            {
+              "detail": "expected [datetime.datetime(2026, 1, 1, 0, 0), datetime.datetime(2026, 1, 2, 0, 0)], got [datetime.datetime(2026, 1, 1, 0, 0), datetime.datetime(2026, 1, 2, 0, 0)]",
+              "name": "htab_fold",
+              "ok": true
+            },
+            {
+              "detail": "expected [datetime.datetime(2026, 1, 1, 0, 0), datetime.datetime(2026, 1, 2, 0, 0)], got [datetime.datetime(2026, 1, 1, 0, 0), datetime.datetime(2026, 1, 2, 0, 0)]",
+              "name": "control_space_fold",
+              "ok": true
+            },
+            {
+              "detail": "expected [datetime.datetime(2026, 1, 1, 0, 0), datetime.datetime(2026, 1, 2, 0, 0)], got [datetime.datetime(2026, 1, 1, 0, 0), datetime.datetime(2026, 1, 2, 0, 0)]",
+              "name": "control_unfolded",
+              "ok": true
+            }
+          ]
+        },
+        "status": "verified_local_repair",
+        "upstream_regressions": [],
+        "validation": {
+          "checks": 9,
+          "failed": 0,
+          "passed": 9,
+          "results": [
+            {
+              "detail": "expected [datetime.datetime(2026, 1, 1, 0, 0), datetime.datetime(2026, 1, 2, 0, 0)], got [datetime.datetime(2026, 1, 1, 0, 0), datetime.datetime(2026, 1, 2, 0, 0)]",
+              "name": "multiple_htab_folds",
+              "ok": true
+            },
+            {
+              "detail": "expected [datetime.datetime(2026, 1, 1, 0, 0), datetime.datetime(2026, 1, 8, 0, 0), datetime.datetime(2026, 1, 15, 0, 0)], got [datetime.datetime(2026, 1, 1, 0, 0), datetime.datetime(2026, 1, 8, 0, 0)",
+              "name": "mixed_space_and_htab",
+              "ok": true
+            },
+            {
+              "detail": "expected [datetime.datetime(2026, 1, 1, 0, 0), datetime.datetime(2026, 1, 2, 0, 0)], got [datetime.datetime(2026, 1, 1, 0, 0), datetime.datetime(2026, 1, 2, 0, 0)]",
+              "name": "htab_fold_lf_only",
+              "ok": true
+            },
+            {
+              "detail": "expected [datetime.datetime(2026, 1, 1, 9, 0), datetime.datetime(2026, 1, 2, 9, 0)], got [datetime.datetime(2026, 1, 1, 9, 0), datetime.datetime(2026, 1, 2, 9, 0)]",
+              "name": "htab_fold_in_dtstart",
+              "ok": true
+            },
+            {
+              "detail": "expected [datetime.datetime(2026, 1, 1, 0, 0), datetime.datetime(2026, 1, 2, 0, 0)], got [datetime.datetime(2026, 1, 1, 0, 0), datetime.datetime(2026, 1, 2, 0, 0)]",
+              "name": "htab_fold_forceset",
+              "ok": true
+            },
+            {
+              "detail": "expected ('error', 'ValueError'), got ('error', 'ValueError')",
+              "name": "double_htab_same_as_double_space",
+              "ok": true
+            },
+            {
+              "detail": "expected 2, got 2",
+              "name": "control_two_rules",
+              "ok": true
+            },
+            {
+              "detail": "rejected",
+              "name": "control_malformed_line_rejected",
+              "ok": true
+            },
+            {
+              "detail": "rejected",
+              "name": "control_no_unfold_htab_rejected",
+              "ok": true
+            }
+          ]
+        }
+      },
+      "issue": "https://github.com/dateutil/dateutil/issues/1591",
+      "live_selected_attempt": 1,
+      "live_status": "verified_local_repair",
+      "live_usage": {
+        "by_provider": {
+          "meta": {
+            "estimated_committed_usd": "0.00718825",
+            "request_attempts": 1,
+            "uncertain_requests": 0
+          }
+        },
+        "cost_kind": "Public-rate estimate; unknown outcomes retain their full reservation.",
+        "estimated_committed_usd": "0.00718825",
+        "pricing_checked": "2026-10-28",
+        "pricing_source": "https://dev.meta.ai/docs/pricing-rate-limits",
+        "reported_completion_tokens": 1014,
+        "reported_prompt_tokens": 2303,
+        "request_attempts": 1,
+        "uncertain_requests": 0
+      },
+      "live_validation": {
+        "upstream": {
+          "outcomes": {
+            "passed": 738,
+            "skipped": 1
+          },
+          "pytest_exit": 0,
+          "tests": 739
+        },
+        "upstream_regressions": [],
+        "validation": {
+          "checks": 9,
+          "failed": 0,
+          "passed": 9,
+          "results": [
+            {
+              "detail": "expected [datetime.datetime(2026, 1, 1, 0, 0), datetime.datetime(2026, 1, 2, 0, 0)], got [datetime.datetime(2026, 1, 1, 0, 0), datetime.datetime(2026, 1, 2, 0, 0)]",
+              "name": "multiple_htab_folds",
+              "ok": true
+            },
+            {
+              "detail": "expected [datetime.datetime(2026, 1, 1, 0, 0), datetime.datetime(2026, 1, 8, 0, 0), datetime.datetime(2026, 1, 15, 0, 0)], got [datetime.datetime(2026, 1, 1, 0, 0), datetime.datetime(2026, 1, 8, 0, 0)",
+              "name": "mixed_space_and_htab",
+              "ok": true
+            },
+            {
+              "detail": "expected [datetime.datetime(2026, 1, 1, 0, 0), datetime.datetime(2026, 1, 2, 0, 0)], got [datetime.datetime(2026, 1, 1, 0, 0), datetime.datetime(2026, 1, 2, 0, 0)]",
+              "name": "htab_fold_lf_only",
+              "ok": true
+            },
+            {
+              "detail": "expected [datetime.datetime(2026, 1, 1, 9, 0), datetime.datetime(2026, 1, 2, 9, 0)], got [datetime.datetime(2026, 1, 1, 9, 0), datetime.datetime(2026, 1, 2, 9, 0)]",
+              "name": "htab_fold_in_dtstart",
+              "ok": true
+            },
+            {
+              "detail": "expected [datetime.datetime(2026, 1, 1, 0, 0), datetime.datetime(2026, 1, 2, 0, 0)], got [datetime.datetime(2026, 1, 1, 0, 0), datetime.datetime(2026, 1, 2, 0, 0)]",
+              "name": "htab_fold_forceset",
+              "ok": true
+            },
+            {
+              "detail": "expected ('error', 'ValueError'), got ('error', 'ValueError')",
+              "name": "double_htab_same_as_double_space",
+              "ok": true
+            },
+            {
+              "detail": "expected 2, got 2",
+              "name": "control_two_rules",
+              "ok": true
+            },
+            {
+              "detail": "rejected",
+              "name": "control_malformed_line_rejected",
+              "ok": true
+            },
+            {
+              "detail": "rejected",
+              "name": "control_no_unfold_htab_rejected",
+              "ok": true
+            }
+          ]
+        }
+      },
+      "prior_proposed_fixes": [
+        {
+          "state": "open",
+          "url": "https://github.com/dateutil/dateutil/pull/1592"
+        }
+      ],
+      "reject_all_control": {
+        "search": {
+          "checks": 3,
+          "failed": 3,
+          "passed": 0,
+          "results": [
+            {
+              "detail": "RuntimeError: S10 reject-all control",
+              "name": "htab_fold",
+              "ok": false
+            },
+            {
+              "detail": "RuntimeError: S10 reject-all control",
+              "name": "control_space_fold",
+              "ok": false
+            },
+            {
+              "detail": "RuntimeError: S10 reject-all control",
+              "name": "control_unfolded",
+              "ok": false
+            }
+          ]
+        },
+        "status": "search_failed",
+        "validation": {
+          "checks": 9,
+          "failed": 8,
+          "passed": 1,
+          "results": [
+            {
+              "detail": "RuntimeError: S10 reject-all control",
+              "name": "multiple_htab_folds",
+              "ok": false
+            },
+            {
+              "detail": "RuntimeError: S10 reject-all control",
+              "name": "mixed_space_and_htab",
+              "ok": false
+            },
+            {
+              "detail": "RuntimeError: S10 reject-all control",
+              "name": "htab_fold_lf_only",
+              "ok": false
+            },
+            {
+              "detail": "RuntimeError: S10 reject-all control",
+              "name": "htab_fold_in_dtstart",
+              "ok": false
+            },
+            {
+              "detail": "RuntimeError: S10 reject-all control",
+              "name": "htab_fold_forceset",
+              "ok": false
+            },
+            {
+              "detail": "expected ('error', 'RuntimeError'), got ('error', 'RuntimeError')",
+              "name": "double_htab_same_as_double_space",
+              "ok": true
+            },
+            {
+              "detail": "RuntimeError: S10 reject-all control",
+              "name": "control_two_rules",
+              "ok": false
+            },
+            {
+              "detail": "RuntimeError: S10 reject-all control",
+              "name": "control_malformed_line_rejected",
+              "ok": false
+            },
+            {
+              "detail": "RuntimeError: S10 reject-all control",
+              "name": "control_no_unfold_htab_rejected",
+              "ok": false
+            }
+          ]
+        }
+      },
+      "replay": {
+        "baseline_search_now": {
+          "checks": 3,
+          "failed": 1,
+          "passed": 2,
+          "results": [
+            {
+              "detail": "ValueError: not enough values to unpack (expected 2, got 1)",
+              "name": "htab_fold",
+              "ok": false
+            },
+            {
+              "detail": "expected [datetime.datetime(2026, 1, 1, 0, 0), datetime.datetime(2026, 1, 2, 0, 0)], got [datetime.datetime(2026, 1, 1, 0, 0), datetime.datetime(2026, 1, 2, 0, 0)]",
+              "name": "control_space_fold",
+              "ok": true
+            },
+            {
+              "detail": "expected [datetime.datetime(2026, 1, 1, 0, 0), datetime.datetime(2026, 1, 2, 0, 0)], got [datetime.datetime(2026, 1, 1, 0, 0), datetime.datetime(2026, 1, 2, 0, 0)]",
+              "name": "control_unfolded",
+              "ok": true
+            }
+          ]
+        },
+        "hypothesis": "Unfold checks only SPACE; RFC 5545 allows SPACE or HTAB after CRLF, so accept both folding characters.",
+        "issue": "https://github.com/dateutil/dateutil/issues/1591",
+        "new_paid_calls": 0,
+        "patch": "--- a/src/dateutil/rrule.py\n+++ b/src/dateutil/rrule.py\n@@ -1652,7 +1652,7 @@\n                 line = lines[i].rstrip()\n                 if not line:\n                     del lines[i]\n-                elif i > 0 and line[0] == \" \":\n+                elif i > 0 and (line[0] == \" \" or line[0] == \"\\t\"):\n                     lines[i-1] += line[1:]\n                     del lines[i]\n                 else:\n",
+        "prior_proposed_fixes": [
+          {
+            "state": "open",
+            "url": "https://github.com/dateutil/dateutil/pull/1592"
+          }
+        ],
+        "proposal_file": "N03/attempt-01-proposal.json",
+        "search": {
+          "checks": 3,
+          "failed": 0,
+          "passed": 3,
+          "results": [
+            {
+              "detail": "expected [datetime.datetime(2026, 1, 1, 0, 0), datetime.datetime(2026, 1, 2, 0, 0)], got [datetime.datetime(2026, 1, 1, 0, 0), datetime.datetime(2026, 1, 2, 0, 0)]",
+              "name": "htab_fold",
+              "ok": true
+            },
+            {
+              "detail": "expected [datetime.datetime(2026, 1, 1, 0, 0), datetime.datetime(2026, 1, 2, 0, 0)], got [datetime.datetime(2026, 1, 1, 0, 0), datetime.datetime(2026, 1, 2, 0, 0)]",
+              "name": "control_space_fold",
+              "ok": true
+            },
+            {
+              "detail": "expected [datetime.datetime(2026, 1, 1, 0, 0), datetime.datetime(2026, 1, 2, 0, 0)], got [datetime.datetime(2026, 1, 1, 0, 0), datetime.datetime(2026, 1, 2, 0, 0)]",
+              "name": "control_unfolded",
+              "ok": true
+            }
+          ]
+        },
+        "status": "verified_local_repair",
+        "upstream": {
+          "outcomes": {
+            "passed": 738,
+            "skipped": 1
+          },
+          "pytest_exit": 0,
+          "tests": 739
+        },
+        "upstream_regressions": [],
+        "validation": {
+          "checks": 9,
+          "failed": 0,
+          "passed": 9,
+          "results": [
+            {
+              "detail": "expected [datetime.datetime(2026, 1, 1, 0, 0), datetime.datetime(2026, 1, 2, 0, 0)], got [datetime.datetime(2026, 1, 1, 0, 0), datetime.datetime(2026, 1, 2, 0, 0)]",
+              "name": "multiple_htab_folds",
+              "ok": true
+            },
+            {
+              "detail": "expected [datetime.datetime(2026, 1, 1, 0, 0), datetime.datetime(2026, 1, 8, 0, 0), datetime.datetime(2026, 1, 15, 0, 0)], got [datetime.datetime(2026, 1, 1, 0, 0), datetime.datetime(2026, 1, 8, 0, 0)",
+              "name": "mixed_space_and_htab",
+              "ok": true
+            },
+            {
+              "detail": "expected [datetime.datetime(2026, 1, 1, 0, 0), datetime.datetime(2026, 1, 2, 0, 0)], got [datetime.datetime(2026, 1, 1, 0, 0), datetime.datetime(2026, 1, 2, 0, 0)]",
+              "name": "htab_fold_lf_only",
+              "ok": true
+            },
+            {
+              "detail": "expected [datetime.datetime(2026, 1, 1, 9, 0), datetime.datetime(2026, 1, 2, 9, 0)], got [datetime.datetime(2026, 1, 1, 9, 0), datetime.datetime(2026, 1, 2, 9, 0)]",
+              "name": "htab_fold_in_dtstart",
+              "ok": true
+            },
+            {
+              "detail": "expected [datetime.datetime(2026, 1, 1, 0, 0), datetime.datetime(2026, 1, 2, 0, 0)], got [datetime.datetime(2026, 1, 1, 0, 0), datetime.datetime(2026, 1, 2, 0, 0)]",
+              "name": "htab_fold_forceset",
+              "ok": true
+            },
+            {
+              "detail": "expected ('error', 'ValueError'), got ('error', 'ValueError')",
+              "name": "double_htab_same_as_double_space",
+              "ok": true
+            },
+            {
+              "detail": "expected 2, got 2",
+              "name": "control_two_rules",
+              "ok": true
+            },
+            {
+              "detail": "rejected",
+              "name": "control_malformed_line_rejected",
+              "ok": true
+            },
+            {
+              "detail": "rejected",
+              "name": "control_no_unfold_htab_rejected",
+              "ok": true
+            }
+          ]
+        }
+      },
+      "scope": [
+        [
+          "src/dateutil/rrule.py",
+          "_rrulestr._parse_rfc"
+        ]
+      ],
+      "scope_sha256": "306a7f8ce055e2252e2448a6d5eb1ad1b3c8334c285ce2c6482e1d04e23d4098",
+      "task_given_to_model": "rrulestr(text, unfold=True) accepts a line folded as CRLF followed by one SPACE but raises ValueError for the same rule folded as CRLF followed by one HTAB. RFC 5545 section 3.1 allows either single whitespace character after the line break.",
+      "upstream_tests": [
+        "tests/test_rrule.py"
+      ]
+    },
+    "N04": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "proposal": {
+            "edits": [
+              {
+                "new": "        self._freq = freq\n        if interval == 0:\n            raise ValueError(\"interval must be a positive integer\")\n        self._interval = interval\n        self._count = count",
+                "old": "        self._freq = freq\n        self._interval = interval\n        self._count = count",
+                "path": "src/dateutil/rrule.py"
+              }
+            ],
+            "hypothesis": "Zero interval causes infinite iteration loop; validate in __init__ and raise ValueError promptly.",
+            "source_sha256": "306a7f8ce055e2252e2448a6d5eb1ad1b3c8334c285ce2c6482e1d04e23d4098"
+          },
+          "reply": "proposal",
+          "search_feedback": {
+            "checks": 3,
+            "failed": 0,
+            "passed": 3,
+            "results": [
+              {
+                "detail": "rejected",
+                "name": "reported_rule_rejected_promptly",
+                "ok": true
+              },
+              {
+                "detail": "rejected",
+                "name": "zero_interval_constructor_rejected",
+                "ok": true
+              },
+              {
+                "detail": "expected [datetime.datetime(2026, 1, 5, 0, 0), datetime.datetime(2026, 3, 5, 0, 0), datetime.datetime(2026, 5, 5, 0, 0)], got [datetime.datetime(2026, 1, 5, 0, 0), datetime.datetime(2026, 3, 5, 0, 0),",
+                "name": "control_interval_2",
+                "ok": true
+              }
+            ]
+          }
+        }
+      ],
+      "baseline": {
+        "search": {
+          "checks": 3,
+          "failed": 2,
+          "passed": 1,
+          "results": [
+            {
+              "detail": "check exceeded 4s",
+              "name": "reported_rule_rejected_promptly",
+              "ok": false
+            },
+            {
+              "detail": "check exceeded 4s",
+              "name": "zero_interval_constructor_rejected",
+              "ok": false
+            },
+            {
+              "detail": "expected [datetime.datetime(2026, 1, 5, 0, 0), datetime.datetime(2026, 3, 5, 0, 0), datetime.datetime(2026, 5, 5, 0, 0)], got [datetime.datetime(2026, 1, 5, 0, 0), datetime.datetime(2026, 3, 5, 0, 0),",
+              "name": "control_interval_2",
+              "ok": true
+            }
+          ]
+        },
+        "upstream": {
+          "outcomes": {
+            "passed": 738,
+            "skipped": 1
+          },
+          "pytest_exit": 0,
+          "tests": 739
+        },
+        "validation": {
+          "checks": 8,
+          "failed": 3,
+          "passed": 5,
+          "results": [
+            {
+              "detail": "accepted: [datetime.datetime(2026, 1, 31, 0, 0), datetime.datetime(2026, 1, 31, 0, 0), datetime.datetime(2026, 1, 31, 0, 0)]",
+              "name": "zero_interval_with_count_rejected",
+              "ok": false
+            },
+            {
+              "detail": "check exceeded 4s",
+              "name": "zero_interval_yearly_string_rejected",
+              "ok": false
+            },
+            {
+              "detail": "check exceeded 4s",
+              "name": "zero_interval_weekly_rejected",
+              "ok": false
+            },
+            {
+              "detail": "expected [datetime.datetime(2026, 1, 31, 0, 0), datetime.datetime(2026, 2, 1, 0, 0), datetime.datetime(2026, 2, 2, 0, 0)], got [datetime.datetime(2026, 1, 31, 0, 0), datetime.datetime(2026, 2, 1, 0, 0",
+              "name": "control_default_interval",
+              "ok": true
+            },
+            {
+              "detail": "expected [datetime.datetime(2026, 1, 31, 0, 0), datetime.datetime(2027, 1, 31, 0, 0)], got [datetime.datetime(2026, 1, 31, 0, 0), datetime.datetime(2027, 1, 31, 0, 0)]",
+              "name": "control_interval_1_explicit",
+              "ok": true
+            },
+            {
+              "detail": "expected [datetime.datetime(2026, 1, 5, 0, 0), datetime.datetime(2026, 1, 26, 0, 0), datetime.datetime(2026, 2, 16, 0, 0)], got [datetime.datetime(2026, 1, 5, 0, 0), datetime.datetime(2026, 1, 26, 0, ",
+              "name": "control_weekly_interval_3",
+              "ok": true
+            },
+            {
+              "detail": "expected [datetime.datetime(2026, 6, 1, 0, 0), datetime.datetime(2027, 2, 1, 0, 0)], got [datetime.datetime(2026, 6, 1, 0, 0), datetime.datetime(2027, 2, 1, 0, 0)]",
+              "name": "control_monthly_byday_bymonthday",
+              "ok": true
+            },
+            {
+              "detail": "expected 4, got 4",
+              "name": "control_until_string",
+              "ok": true
+            }
+          ]
+        }
+      },
+      "checkout_commit": "a78cbd81d5d03b5f126eb36edb92bca78972c804",
+      "claude_reference_control": {
+        "label": "Claude-written oracle-feasibility patch; not model output; never sent to the model.",
+        "search": {
+          "checks": 3,
+          "failed": 0,
+          "passed": 3,
+          "results": [
+            {
+              "detail": "rejected",
+              "name": "reported_rule_rejected_promptly",
+              "ok": true
+            },
+            {
+              "detail": "rejected",
+              "name": "zero_interval_constructor_rejected",
+              "ok": true
+            },
+            {
+              "detail": "expected [datetime.datetime(2026, 1, 5, 0, 0), datetime.datetime(2026, 3, 5, 0, 0), datetime.datetime(2026, 5, 5, 0, 0)], got [datetime.datetime(2026, 1, 5, 0, 0), datetime.datetime(2026, 3, 5, 0, 0),",
+              "name": "control_interval_2",
+              "ok": true
+            }
+          ]
+        },
+        "status": "verified_local_repair",
+        "upstream_regressions": [],
+        "validation": {
+          "checks": 8,
+          "failed": 0,
+          "passed": 8,
+          "results": [
+            {
+              "detail": "rejected",
+              "name": "zero_interval_with_count_rejected",
+              "ok": true
+            },
+            {
+              "detail": "rejected",
+              "name": "zero_interval_yearly_string_rejected",
+              "ok": true
+            },
+            {
+              "detail": "rejected",
+              "name": "zero_interval_weekly_rejected",
+              "ok": true
+            },
+            {
+              "detail": "expected [datetime.datetime(2026, 1, 31, 0, 0), datetime.datetime(2026, 2, 1, 0, 0), datetime.datetime(2026, 2, 2, 0, 0)], got [datetime.datetime(2026, 1, 31, 0, 0), datetime.datetime(2026, 2, 1, 0, 0",
+              "name": "control_default_interval",
+              "ok": true
+            },
+            {
+              "detail": "expected [datetime.datetime(2026, 1, 31, 0, 0), datetime.datetime(2027, 1, 31, 0, 0)], got [datetime.datetime(2026, 1, 31, 0, 0), datetime.datetime(2027, 1, 31, 0, 0)]",
+              "name": "control_interval_1_explicit",
+              "ok": true
+            },
+            {
+              "detail": "expected [datetime.datetime(2026, 1, 5, 0, 0), datetime.datetime(2026, 1, 26, 0, 0), datetime.datetime(2026, 2, 16, 0, 0)], got [datetime.datetime(2026, 1, 5, 0, 0), datetime.datetime(2026, 1, 26, 0, ",
+              "name": "control_weekly_interval_3",
+              "ok": true
+            },
+            {
+              "detail": "expected [datetime.datetime(2026, 6, 1, 0, 0), datetime.datetime(2027, 2, 1, 0, 0)], got [datetime.datetime(2026, 6, 1, 0, 0), datetime.datetime(2027, 2, 1, 0, 0)]",
+              "name": "control_monthly_byday_bymonthday",
+              "ok": true
+            },
+            {
+              "detail": "expected 4, got 4",
+              "name": "control_until_string",
+              "ok": true
+            }
+          ]
+        }
+      },
+      "issue": "https://github.com/dateutil/dateutil/issues/1441",
+      "live_selected_attempt": 1,
+      "live_status": "verified_local_repair",
+      "live_usage": {
+        "by_provider": {
+          "meta": {
+            "estimated_committed_usd": "0.00774425",
+            "request_attempts": 1,
+            "uncertain_requests": 0
+          }
+        },
+        "cost_kind": "Public-rate estimate; unknown outcomes retain their full reservation.",
+        "estimated_committed_usd": "0.00774425",
+        "pricing_checked": "2026-10-28",
+        "pricing_source": "https://dev.meta.ai/docs/pricing-rate-limits",
+        "reported_completion_tokens": 711,
+        "reported_prompt_tokens": 3778,
+        "request_attempts": 1,
+        "uncertain_requests": 0
+      },
+      "live_validation": {
+        "upstream": {
+          "outcomes": {
+            "passed": 738,
+            "skipped": 1
+          },
+          "pytest_exit": 0,
+          "tests": 739
+        },
+        "upstream_regressions": [],
+        "validation": {
+          "checks": 8,
+          "failed": 0,
+          "passed": 8,
+          "results": [
+            {
+              "detail": "rejected",
+              "name": "zero_interval_with_count_rejected",
+              "ok": true
+            },
+            {
+              "detail": "rejected",
+              "name": "zero_interval_yearly_string_rejected",
+              "ok": true
+            },
+            {
+              "detail": "rejected",
+              "name": "zero_interval_weekly_rejected",
+              "ok": true
+            },
+            {
+              "detail": "expected [datetime.datetime(2026, 1, 31, 0, 0), datetime.datetime(2026, 2, 1, 0, 0), datetime.datetime(2026, 2, 2, 0, 0)], got [datetime.datetime(2026, 1, 31, 0, 0), datetime.datetime(2026, 2, 1, 0, 0",
+              "name": "control_default_interval",
+              "ok": true
+            },
+            {
+              "detail": "expected [datetime.datetime(2026, 1, 31, 0, 0), datetime.datetime(2027, 1, 31, 0, 0)], got [datetime.datetime(2026, 1, 31, 0, 0), datetime.datetime(2027, 1, 31, 0, 0)]",
+              "name": "control_interval_1_explicit",
+              "ok": true
+            },
+            {
+              "detail": "expected [datetime.datetime(2026, 1, 5, 0, 0), datetime.datetime(2026, 1, 26, 0, 0), datetime.datetime(2026, 2, 16, 0, 0)], got [datetime.datetime(2026, 1, 5, 0, 0), datetime.datetime(2026, 1, 26, 0, ",
+              "name": "control_weekly_interval_3",
+              "ok": true
+            },
+            {
+              "detail": "expected [datetime.datetime(2026, 6, 1, 0, 0), datetime.datetime(2027, 2, 1, 0, 0)], got [datetime.datetime(2026, 6, 1, 0, 0), datetime.datetime(2027, 2, 1, 0, 0)]",
+              "name": "control_monthly_byday_bymonthday",
+              "ok": true
+            },
+            {
+              "detail": "expected 4, got 4",
+              "name": "control_until_string",
+              "ok": true
+            }
+          ]
+        }
+      },
+      "prior_proposed_fixes": [
+        {
+          "state": "open",
+          "url": "https://github.com/dateutil/dateutil/pull/1495"
+        },
+        {
+          "state": "closed",
+          "url": "https://github.com/dateutil/dateutil/pull/1456"
+        }
+      ],
+      "reject_all_control": {
+        "search": {
+          "checks": 3,
+          "failed": 3,
+          "passed": 0,
+          "results": [
+            {
+              "detail": "RuntimeError: S10 reject-all control",
+              "name": "reported_rule_rejected_promptly",
+              "ok": false
+            },
+            {
+              "detail": "RuntimeError: S10 reject-all control",
+              "name": "zero_interval_constructor_rejected",
+              "ok": false
+            },
+            {
+              "detail": "RuntimeError: S10 reject-all control",
+              "name": "control_interval_2",
+              "ok": false
+            }
+          ]
+        },
+        "status": "search_failed",
+        "validation": {
+          "checks": 8,
+          "failed": 8,
+          "passed": 0,
+          "results": [
+            {
+              "detail": "RuntimeError: S10 reject-all control",
+              "name": "zero_interval_with_count_rejected",
+              "ok": false
+            },
+            {
+              "detail": "RuntimeError: S10 reject-all control",
+              "name": "zero_interval_yearly_string_rejected",
+              "ok": false
+            },
+            {
+              "detail": "RuntimeError: S10 reject-all control",
+              "name": "zero_interval_weekly_rejected",
+              "ok": false
+            },
+            {
+              "detail": "RuntimeError: S10 reject-all control",
+              "name": "control_default_interval",
+              "ok": false
+            },
+            {
+              "detail": "RuntimeError: S10 reject-all control",
+              "name": "control_interval_1_explicit",
+              "ok": false
+            },
+            {
+              "detail": "RuntimeError: S10 reject-all control",
+              "name": "control_weekly_interval_3",
+              "ok": false
+            },
+            {
+              "detail": "RuntimeError: S10 reject-all control",
+              "name": "control_monthly_byday_bymonthday",
+              "ok": false
+            },
+            {
+              "detail": "RuntimeError: S10 reject-all control",
+              "name": "control_until_string",
+              "ok": false
+            }
+          ]
+        }
+      },
+      "replay": {
+        "baseline_search_now": {
+          "checks": 3,
+          "failed": 2,
+          "passed": 1,
+          "results": [
+            {
+              "detail": "check exceeded 4s",
+              "name": "reported_rule_rejected_promptly",
+              "ok": false
+            },
+            {
+              "detail": "check exceeded 4s",
+              "name": "zero_interval_constructor_rejected",
+              "ok": false
+            },
+            {
+              "detail": "expected [datetime.datetime(2026, 1, 5, 0, 0), datetime.datetime(2026, 3, 5, 0, 0), datetime.datetime(2026, 5, 5, 0, 0)], got [datetime.datetime(2026, 1, 5, 0, 0), datetime.datetime(2026, 3, 5, 0, 0),",
+              "name": "control_interval_2",
+              "ok": true
+            }
+          ]
+        },
+        "hypothesis": "Zero interval causes infinite iteration loop; validate in __init__ and raise ValueError promptly.",
+        "issue": "https://github.com/dateutil/dateutil/issues/1441",
+        "new_paid_calls": 0,
+        "patch": "--- a/src/dateutil/rrule.py\n+++ b/src/dateutil/rrule.py\n@@ -460,6 +460,8 @@\n         self._dtstart = dtstart\n         self._tzinfo = dtstart.tzinfo\n         self._freq = freq\n+        if interval == 0:\n+            raise ValueError(\"interval must be a positive integer\")\n         self._interval = interval\n         self._count = count\n \n",
+        "prior_proposed_fixes": [
+          {
+            "state": "open",
+            "url": "https://github.com/dateutil/dateutil/pull/1495"
+          },
+          {
+            "state": "closed",
+            "url": "https://github.com/dateutil/dateutil/pull/1456"
+          }
+        ],
+        "proposal_file": "N04/attempt-01-proposal.json",
+        "search": {
+          "checks": 3,
+          "failed": 0,
+          "passed": 3,
+          "results": [
+            {
+              "detail": "rejected",
+              "name": "reported_rule_rejected_promptly",
+              "ok": true
+            },
+            {
+              "detail": "rejected",
+              "name": "zero_interval_constructor_rejected",
+              "ok": true
+            },
+            {
+              "detail": "expected [datetime.datetime(2026, 1, 5, 0, 0), datetime.datetime(2026, 3, 5, 0, 0), datetime.datetime(2026, 5, 5, 0, 0)], got [datetime.datetime(2026, 1, 5, 0, 0), datetime.datetime(2026, 3, 5, 0, 0),",
+              "name": "control_interval_2",
+              "ok": true
+            }
+          ]
+        },
+        "status": "verified_local_repair",
+        "upstream": {
+          "outcomes": {
+            "passed": 738,
+            "skipped": 1
+          },
+          "pytest_exit": 0,
+          "tests": 739
+        },
+        "upstream_regressions": [],
+        "validation": {
+          "checks": 8,
+          "failed": 0,
+          "passed": 8,
+          "results": [
+            {
+              "detail": "rejected",
+              "name": "zero_interval_with_count_rejected",
+              "ok": true
+            },
+            {
+              "detail": "rejected",
+              "name": "zero_interval_yearly_string_rejected",
+              "ok": true
+            },
+            {
+              "detail": "rejected",
+              "name": "zero_interval_weekly_rejected",
+              "ok": true
+            },
+            {
+              "detail": "expected [datetime.datetime(2026, 1, 31, 0, 0), datetime.datetime(2026, 2, 1, 0, 0), datetime.datetime(2026, 2, 2, 0, 0)], got [datetime.datetime(2026, 1, 31, 0, 0), datetime.datetime(2026, 2, 1, 0, 0",
+              "name": "control_default_interval",
+              "ok": true
+            },
+            {
+              "detail": "expected [datetime.datetime(2026, 1, 31, 0, 0), datetime.datetime(2027, 1, 31, 0, 0)], got [datetime.datetime(2026, 1, 31, 0, 0), datetime.datetime(2027, 1, 31, 0, 0)]",
+              "name": "control_interval_1_explicit",
+              "ok": true
+            },
+            {
+              "detail": "expected [datetime.datetime(2026, 1, 5, 0, 0), datetime.datetime(2026, 1, 26, 0, 0), datetime.datetime(2026, 2, 16, 0, 0)], got [datetime.datetime(2026, 1, 5, 0, 0), datetime.datetime(2026, 1, 26, 0, ",
+              "name": "control_weekly_interval_3",
+              "ok": true
+            },
+            {
+              "detail": "expected [datetime.datetime(2026, 6, 1, 0, 0), datetime.datetime(2027, 2, 1, 0, 0)], got [datetime.datetime(2026, 6, 1, 0, 0), datetime.datetime(2027, 2, 1, 0, 0)]",
+              "name": "control_monthly_byday_bymonthday",
+              "ok": true
+            },
+            {
+              "detail": "expected 4, got 4",
+              "name": "control_until_string",
+              "ok": true
+            }
+          ]
+        }
+      },
+      "scope": [
+        [
+          "src/dateutil/rrule.py",
+          "rrule.__init__"
+        ]
+      ],
+      "scope_sha256": "306a7f8ce055e2252e2448a6d5eb1ad1b3c8334c285ce2c6482e1d04e23d4098",
+      "task_given_to_model": "An rrule with interval 0 (e.g. RRULE:FREQ=MONTHLY;INTERVAL=0;BYHOUR=0;BYDAY=MO;BYMONTHDAY=1;UNTIL=...) makes iteration loop forever. A zero interval is invalid (RFC 5545 INTERVAL is a positive integer) and must be rejected promptly with ValueError; valid positive intervals must keep working.",
+      "upstream_tests": [
+        "tests/test_rrule.py"
+      ]
+    },
+    "N05": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "proposal": {
+            "edits": [
+              {
+                "new": "                    ((byweekday or ii.nwdaymask) and\n                     (not byweekday or ii.wdaymask[i] not in byweekday) and\n                     (not ii.nwdaymask or not ii.nwdaymask[i])) or",
+                "old": "                    (byweekday and ii.wdaymask[i] not in byweekday) or\n                    (ii.nwdaymask and not ii.nwdaymask[i]) or",
+                "path": "src/dateutil/rrule.py"
+              }
+            ],
+            "hypothesis": "BYDAY plain filter and ordinal nwdaymask filter were combined with OR of failures (intersection). Replace with AND of failures when both present so a day matching either is kept (union per RFC 5545).",
+            "source_sha256": "306a7f8ce055e2252e2448a6d5eb1ad1b3c8334c285ce2c6482e1d04e23d4098"
+          },
+          "reply": "proposal",
+          "search_feedback": {
+            "checks": 4,
+            "failed": 0,
+            "passed": 4,
+            "results": [
+              {
+                "detail": "expected [datetime.datetime(2024, 1, 1, 0, 0), datetime.datetime(2024, 1, 5, 0, 0), datetime.datetime(2024, 1, 8, 0, 0), datetime.datetime(2024, 1, 15, 0, 0), datetime.datetime(2024, 1, 22, 0, 0), dat",
+                "name": "monthly_MO_1FR_union",
+                "ok": true
+              },
+              {
+                "detail": "expected [datetime.datetime(2024, 1, 5, 0, 0), datetime.datetime(2024, 1, 12, 0, 0), datetime.datetime(2024, 1, 19, 0, 0), datetime.datetime(2024, 1, 26, 0, 0), datetime.datetime(2024, 2, 2, 0, 0), da",
+                "name": "monthly_FR_1FR_every_friday",
+                "ok": true
+              },
+              {
+                "detail": "expected [datetime.datetime(2024, 1, 1, 0, 0), datetime.datetime(2024, 1, 5, 0, 0), datetime.datetime(2024, 1, 8, 0, 0), datetime.datetime(2024, 1, 12, 0, 0), datetime.datetime(2024, 1, 15, 0, 0), dat",
+                "name": "control_plain_only",
+                "ok": true
+              },
+              {
+                "detail": "expected [datetime.datetime(2024, 1, 5, 0, 0), datetime.datetime(2024, 2, 2, 0, 0), datetime.datetime(2024, 3, 1, 0, 0), datetime.datetime(2024, 4, 5, 0, 0)], got [datetime.datetime(2024, 1, 5, 0, 0),",
+                "name": "control_ordinal_only",
+                "ok": true
+              }
+            ]
+          }
+        }
+      ],
+      "baseline": {
+        "search": {
+          "checks": 4,
+          "failed": 2,
+          "passed": 2,
+          "results": [
+            {
+              "detail": "expected [datetime.datetime(2024, 1, 1, 0, 0), datetime.datetime(2024, 1, 5, 0, 0), datetime.datetime(2024, 1, 8, 0, 0), datetime.datetime(2024, 1, 15, 0, 0), datetime.datetime(2024, 1, 22, 0, 0), dat",
+              "name": "monthly_MO_1FR_union",
+              "ok": false
+            },
+            {
+              "detail": "expected [datetime.datetime(2024, 1, 5, 0, 0), datetime.datetime(2024, 1, 12, 0, 0), datetime.datetime(2024, 1, 19, 0, 0), datetime.datetime(2024, 1, 26, 0, 0), datetime.datetime(2024, 2, 2, 0, 0), da",
+              "name": "monthly_FR_1FR_every_friday",
+              "ok": false
+            },
+            {
+              "detail": "expected [datetime.datetime(2024, 1, 1, 0, 0), datetime.datetime(2024, 1, 5, 0, 0), datetime.datetime(2024, 1, 8, 0, 0), datetime.datetime(2024, 1, 12, 0, 0), datetime.datetime(2024, 1, 15, 0, 0), dat",
+              "name": "control_plain_only",
+              "ok": true
+            },
+            {
+              "detail": "expected [datetime.datetime(2024, 1, 5, 0, 0), datetime.datetime(2024, 2, 2, 0, 0), datetime.datetime(2024, 3, 1, 0, 0), datetime.datetime(2024, 4, 5, 0, 0)], got [datetime.datetime(2024, 1, 5, 0, 0),",
+              "name": "control_ordinal_only",
+              "ok": true
+            }
+          ]
+        },
+        "upstream": {
+          "outcomes": {
+            "passed": 738,
+            "skipped": 1
+          },
+          "pytest_exit": 0,
+          "tests": 739
+        },
+        "validation": {
+          "checks": 8,
+          "failed": 5,
+          "passed": 3,
+          "results": [
+            {
+              "detail": "expected [datetime.datetime(2024, 1, 2, 0, 0), datetime.datetime(2024, 1, 9, 0, 0), datetime.datetime(2024, 1, 16, 0, 0), datetime.datetime(2024, 1, 23, 0, 0), datetime.datetime(2024, 1, 26, 0, 0), da",
+              "name": "monthly_last_friday_plus_tuesdays",
+              "ok": false
+            },
+            {
+              "detail": "expected [datetime.datetime(2024, 1, 1, 0, 0), datetime.datetime(2024, 1, 7, 0, 0), datetime.datetime(2024, 1, 14, 0, 0), datetime.datetime(2024, 1, 21, 0, 0), datetime.datetime(2024, 1, 28, 0, 0), da",
+              "name": "yearly_bymonth_SU_1MO",
+              "ok": false
+            },
+            {
+              "detail": "expected [datetime.datetime(2024, 1, 1, 0, 0), datetime.datetime(2024, 1, 5, 0, 0), datetime.datetime(2024, 1, 8, 0, 0), datetime.datetime(2024, 1, 15, 0, 0), datetime.datetime(2024, 1, 22, 0, 0), dat",
+              "name": "constructor_form",
+              "ok": false
+            },
+            {
+              "detail": "expected [datetime.datetime(2024, 1, 1, 0, 0), datetime.datetime(2024, 1, 5, 0, 0), datetime.datetime(2024, 2, 2, 0, 0), datetime.datetime(2024, 2, 5, 0, 0), datetime.datetime(2024, 3, 1, 0, 0), datet",
+              "name": "with_bymonthday_filter",
+              "ok": false
+            },
+            {
+              "detail": "expected [datetime.datetime(2024, 1, 5, 0, 0), datetime.datetime(2024, 1, 9, 0, 0), datetime.datetime(2024, 1, 12, 0, 0), datetime.datetime(2024, 1, 19, 0, 0), datetime.datetime(2024, 1, 26, 0, 0), da",
+              "name": "two_ordinals_one_plain",
+              "ok": false
+            },
+            {
+              "detail": "expected [datetime.datetime(2024, 1, 7, 0, 0), datetime.datetime(2025, 1, 5, 0, 0), datetime.datetime(2026, 1, 4, 0, 0)], got [datetime.datetime(2024, 1, 7, 0, 0), datetime.datetime(2025, 1, 5, 0, 0),",
+              "name": "control_yearly_ordinal_only",
+              "ok": true
+            },
+            {
+              "detail": "expected [datetime.datetime(2024, 1, 2, 0, 0), datetime.datetime(2024, 1, 4, 0, 0), datetime.datetime(2024, 1, 9, 0, 0), datetime.datetime(2024, 1, 11, 0, 0)], got [datetime.datetime(2024, 1, 2, 0, 0)",
+              "name": "control_weekly_plain",
+              "ok": true
+            },
+            {
+              "detail": "expected [datetime.datetime(2024, 1, 30, 0, 0), datetime.datetime(2024, 2, 27, 0, 0), datetime.datetime(2024, 3, 26, 0, 0)], got [datetime.datetime(2024, 1, 30, 0, 0), datetime.datetime(2024, 2, 27, 0",
+              "name": "control_bysetpos",
+              "ok": true
+            }
+          ]
+        }
+      },
+      "checkout_commit": "a78cbd81d5d03b5f126eb36edb92bca78972c804",
+      "claude_reference_control": {
+        "label": "Claude-written oracle-feasibility patch; not model output; never sent to the model.",
+        "search": {
+          "checks": 4,
+          "failed": 0,
+          "passed": 4,
+          "results": [
+            {
+              "detail": "expected [datetime.datetime(2024, 1, 1, 0, 0), datetime.datetime(2024, 1, 5, 0, 0), datetime.datetime(2024, 1, 8, 0, 0), datetime.datetime(2024, 1, 15, 0, 0), datetime.datetime(2024, 1, 22, 0, 0), dat",
+              "name": "monthly_MO_1FR_union",
+              "ok": true
+            },
+            {
+              "detail": "expected [datetime.datetime(2024, 1, 5, 0, 0), datetime.datetime(2024, 1, 12, 0, 0), datetime.datetime(2024, 1, 19, 0, 0), datetime.datetime(2024, 1, 26, 0, 0), datetime.datetime(2024, 2, 2, 0, 0), da",
+              "name": "monthly_FR_1FR_every_friday",
+              "ok": true
+            },
+            {
+              "detail": "expected [datetime.datetime(2024, 1, 1, 0, 0), datetime.datetime(2024, 1, 5, 0, 0), datetime.datetime(2024, 1, 8, 0, 0), datetime.datetime(2024, 1, 12, 0, 0), datetime.datetime(2024, 1, 15, 0, 0), dat",
+              "name": "control_plain_only",
+              "ok": true
+            },
+            {
+              "detail": "expected [datetime.datetime(2024, 1, 5, 0, 0), datetime.datetime(2024, 2, 2, 0, 0), datetime.datetime(2024, 3, 1, 0, 0), datetime.datetime(2024, 4, 5, 0, 0)], got [datetime.datetime(2024, 1, 5, 0, 0),",
+              "name": "control_ordinal_only",
+              "ok": true
+            }
+          ]
+        },
+        "status": "verified_local_repair",
+        "upstream_regressions": [],
+        "validation": {
+          "checks": 8,
+          "failed": 0,
+          "passed": 8,
+          "results": [
+            {
+              "detail": "expected [datetime.datetime(2024, 1, 2, 0, 0), datetime.datetime(2024, 1, 9, 0, 0), datetime.datetime(2024, 1, 16, 0, 0), datetime.datetime(2024, 1, 23, 0, 0), datetime.datetime(2024, 1, 26, 0, 0), da",
+              "name": "monthly_last_friday_plus_tuesdays",
+              "ok": true
+            },
+            {
+              "detail": "expected [datetime.datetime(2024, 1, 1, 0, 0), datetime.datetime(2024, 1, 7, 0, 0), datetime.datetime(2024, 1, 14, 0, 0), datetime.datetime(2024, 1, 21, 0, 0), datetime.datetime(2024, 1, 28, 0, 0), da",
+              "name": "yearly_bymonth_SU_1MO",
+              "ok": true
+            },
+            {
+              "detail": "expected [datetime.datetime(2024, 1, 1, 0, 0), datetime.datetime(2024, 1, 5, 0, 0), datetime.datetime(2024, 1, 8, 0, 0), datetime.datetime(2024, 1, 15, 0, 0), datetime.datetime(2024, 1, 22, 0, 0), dat",
+              "name": "constructor_form",
+              "ok": true
+            },
+            {
+              "detail": "expected [datetime.datetime(2024, 1, 1, 0, 0), datetime.datetime(2024, 1, 5, 0, 0), datetime.datetime(2024, 2, 2, 0, 0), datetime.datetime(2024, 2, 5, 0, 0), datetime.datetime(2024, 3, 1, 0, 0), datet",
+              "name": "with_bymonthday_filter",
+              "ok": true
+            },
+            {
+              "detail": "expected [datetime.datetime(2024, 1, 5, 0, 0), datetime.datetime(2024, 1, 9, 0, 0), datetime.datetime(2024, 1, 12, 0, 0), datetime.datetime(2024, 1, 19, 0, 0), datetime.datetime(2024, 1, 26, 0, 0), da",
+              "name": "two_ordinals_one_plain",
+              "ok": true
+            },
+            {
+              "detail": "expected [datetime.datetime(2024, 1, 7, 0, 0), datetime.datetime(2025, 1, 5, 0, 0), datetime.datetime(2026, 1, 4, 0, 0)], got [datetime.datetime(2024, 1, 7, 0, 0), datetime.datetime(2025, 1, 5, 0, 0),",
+              "name": "control_yearly_ordinal_only",
+              "ok": true
+            },
+            {
+              "detail": "expected [datetime.datetime(2024, 1, 2, 0, 0), datetime.datetime(2024, 1, 4, 0, 0), datetime.datetime(2024, 1, 9, 0, 0), datetime.datetime(2024, 1, 11, 0, 0)], got [datetime.datetime(2024, 1, 2, 0, 0)",
+              "name": "control_weekly_plain",
+              "ok": true
+            },
+            {
+              "detail": "expected [datetime.datetime(2024, 1, 30, 0, 0), datetime.datetime(2024, 2, 27, 0, 0), datetime.datetime(2024, 3, 26, 0, 0)], got [datetime.datetime(2024, 1, 30, 0, 0), datetime.datetime(2024, 2, 27, 0",
+              "name": "control_bysetpos",
+              "ok": true
+            }
+          ]
+        }
+      },
+      "issue": "https://github.com/dateutil/dateutil/issues/1588",
+      "live_selected_attempt": 1,
+      "live_status": "verified_local_repair",
+      "live_usage": {
+        "by_provider": {
+          "meta": {
+            "estimated_committed_usd": "0.01877100",
+            "request_attempts": 1,
+            "uncertain_requests": 0
+          }
+        },
+        "cost_kind": "Public-rate estimate; unknown outcomes retain their full reservation.",
+        "estimated_committed_usd": "0.01877100",
+        "pricing_checked": "2026-10-28",
+        "pricing_source": "https://dev.meta.ai/docs/pricing-rate-limits",
+        "reported_completion_tokens": 3347,
+        "reported_prompt_tokens": 3637,
+        "request_attempts": 1,
+        "uncertain_requests": 0
+      },
+      "live_validation": {
+        "upstream": {
+          "outcomes": {
+            "passed": 738,
+            "skipped": 1
+          },
+          "pytest_exit": 0,
+          "tests": 739
+        },
+        "upstream_regressions": [],
+        "validation": {
+          "checks": 8,
+          "failed": 0,
+          "passed": 8,
+          "results": [
+            {
+              "detail": "expected [datetime.datetime(2024, 1, 2, 0, 0), datetime.datetime(2024, 1, 9, 0, 0), datetime.datetime(2024, 1, 16, 0, 0), datetime.datetime(2024, 1, 23, 0, 0), datetime.datetime(2024, 1, 26, 0, 0), da",
+              "name": "monthly_last_friday_plus_tuesdays",
+              "ok": true
+            },
+            {
+              "detail": "expected [datetime.datetime(2024, 1, 1, 0, 0), datetime.datetime(2024, 1, 7, 0, 0), datetime.datetime(2024, 1, 14, 0, 0), datetime.datetime(2024, 1, 21, 0, 0), datetime.datetime(2024, 1, 28, 0, 0), da",
+              "name": "yearly_bymonth_SU_1MO",
+              "ok": true
+            },
+            {
+              "detail": "expected [datetime.datetime(2024, 1, 1, 0, 0), datetime.datetime(2024, 1, 5, 0, 0), datetime.datetime(2024, 1, 8, 0, 0), datetime.datetime(2024, 1, 15, 0, 0), datetime.datetime(2024, 1, 22, 0, 0), dat",
+              "name": "constructor_form",
+              "ok": true
+            },
+            {
+              "detail": "expected [datetime.datetime(2024, 1, 1, 0, 0), datetime.datetime(2024, 1, 5, 0, 0), datetime.datetime(2024, 2, 2, 0, 0), datetime.datetime(2024, 2, 5, 0, 0), datetime.datetime(2024, 3, 1, 0, 0), datet",
+              "name": "with_bymonthday_filter",
+              "ok": true
+            },
+            {
+              "detail": "expected [datetime.datetime(2024, 1, 5, 0, 0), datetime.datetime(2024, 1, 9, 0, 0), datetime.datetime(2024, 1, 12, 0, 0), datetime.datetime(2024, 1, 19, 0, 0), datetime.datetime(2024, 1, 26, 0, 0), da",
+              "name": "two_ordinals_one_plain",
+              "ok": true
+            },
+            {
+              "detail": "expected [datetime.datetime(2024, 1, 7, 0, 0), datetime.datetime(2025, 1, 5, 0, 0), datetime.datetime(2026, 1, 4, 0, 0)], got [datetime.datetime(2024, 1, 7, 0, 0), datetime.datetime(2025, 1, 5, 0, 0),",
+              "name": "control_yearly_ordinal_only",
+              "ok": true
+            },
+            {
+              "detail": "expected [datetime.datetime(2024, 1, 2, 0, 0), datetime.datetime(2024, 1, 4, 0, 0), datetime.datetime(2024, 1, 9, 0, 0), datetime.datetime(2024, 1, 11, 0, 0)], got [datetime.datetime(2024, 1, 2, 0, 0)",
+              "name": "control_weekly_plain",
+              "ok": true
+            },
+            {
+              "detail": "expected [datetime.datetime(2024, 1, 30, 0, 0), datetime.datetime(2024, 2, 27, 0, 0), datetime.datetime(2024, 3, 26, 0, 0)], got [datetime.datetime(2024, 1, 30, 0, 0), datetime.datetime(2024, 2, 27, 0",
+              "name": "control_bysetpos",
+              "ok": true
+            }
+          ]
+        }
+      },
+      "prior_proposed_fixes": [
+        {
+          "state": "open",
+          "url": "https://github.com/dateutil/dateutil/pull/1589"
+        },
+        {
+          "state": "closed",
+          "url": "https://github.com/dateutil/dateutil/pull/1610"
+        }
+      ],
+      "reject_all_control": {
+        "search": {
+          "checks": 4,
+          "failed": 4,
+          "passed": 0,
+          "results": [
+            {
+              "detail": "RuntimeError: S10 reject-all control",
+              "name": "monthly_MO_1FR_union",
+              "ok": false
+            },
+            {
+              "detail": "RuntimeError: S10 reject-all control",
+              "name": "monthly_FR_1FR_every_friday",
+              "ok": false
+            },
+            {
+              "detail": "RuntimeError: S10 reject-all control",
+              "name": "control_plain_only",
+              "ok": false
+            },
+            {
+              "detail": "RuntimeError: S10 reject-all control",
+              "name": "control_ordinal_only",
+              "ok": false
+            }
+          ]
+        },
+        "status": "search_failed",
+        "validation": {
+          "checks": 8,
+          "failed": 8,
+          "passed": 0,
+          "results": [
+            {
+              "detail": "RuntimeError: S10 reject-all control",
+              "name": "monthly_last_friday_plus_tuesdays",
+              "ok": false
+            },
+            {
+              "detail": "RuntimeError: S10 reject-all control",
+              "name": "yearly_bymonth_SU_1MO",
+              "ok": false
+            },
+            {
+              "detail": "RuntimeError: S10 reject-all control",
+              "name": "constructor_form",
+              "ok": false
+            },
+            {
+              "detail": "RuntimeError: S10 reject-all control",
+              "name": "with_bymonthday_filter",
+              "ok": false
+            },
+            {
+              "detail": "RuntimeError: S10 reject-all control",
+              "name": "two_ordinals_one_plain",
+              "ok": false
+            },
+            {
+              "detail": "RuntimeError: S10 reject-all control",
+              "name": "control_yearly_ordinal_only",
+              "ok": false
+            },
+            {
+              "detail": "RuntimeError: S10 reject-all control",
+              "name": "control_weekly_plain",
+              "ok": false
+            },
+            {
+              "detail": "RuntimeError: S10 reject-all control",
+              "name": "control_bysetpos",
+              "ok": false
+            }
+          ]
+        }
+      },
+      "replay": {
+        "baseline_search_now": {
+          "checks": 4,
+          "failed": 2,
+          "passed": 2,
+          "results": [
+            {
+              "detail": "expected [datetime.datetime(2024, 1, 1, 0, 0), datetime.datetime(2024, 1, 5, 0, 0), datetime.datetime(2024, 1, 8, 0, 0), datetime.datetime(2024, 1, 15, 0, 0), datetime.datetime(2024, 1, 22, 0, 0), dat",
+              "name": "monthly_MO_1FR_union",
+              "ok": false
+            },
+            {
+              "detail": "expected [datetime.datetime(2024, 1, 5, 0, 0), datetime.datetime(2024, 1, 12, 0, 0), datetime.datetime(2024, 1, 19, 0, 0), datetime.datetime(2024, 1, 26, 0, 0), datetime.datetime(2024, 2, 2, 0, 0), da",
+              "name": "monthly_FR_1FR_every_friday",
+              "ok": false
+            },
+            {
+              "detail": "expected [datetime.datetime(2024, 1, 1, 0, 0), datetime.datetime(2024, 1, 5, 0, 0), datetime.datetime(2024, 1, 8, 0, 0), datetime.datetime(2024, 1, 12, 0, 0), datetime.datetime(2024, 1, 15, 0, 0), dat",
+              "name": "control_plain_only",
+              "ok": true
+            },
+            {
+              "detail": "expected [datetime.datetime(2024, 1, 5, 0, 0), datetime.datetime(2024, 2, 2, 0, 0), datetime.datetime(2024, 3, 1, 0, 0), datetime.datetime(2024, 4, 5, 0, 0)], got [datetime.datetime(2024, 1, 5, 0, 0),",
+              "name": "control_ordinal_only",
+              "ok": true
+            }
+          ]
+        },
+        "hypothesis": "BYDAY plain filter and ordinal nwdaymask filter were combined with OR of failures (intersection). Replace with AND of failures when both present so a day matching either is kept (union per RFC 5545).",
+        "issue": "https://github.com/dateutil/dateutil/issues/1588",
+        "new_paid_calls": 0,
+        "patch": "--- a/src/dateutil/rrule.py\n+++ b/src/dateutil/rrule.py\n@@ -847,8 +847,9 @@\n             for i in dayset[start:end]:\n                 if ((bymonth and ii.mmask[i] not in bymonth) or\n                     (byweekno and not ii.wnomask[i]) or\n-                    (byweekday and ii.wdaymask[i] not in byweekday) or\n-                    (ii.nwdaymask and not ii.nwdaymask[i]) or\n+                    ((byweekday or ii.nwdaymask) and\n+                     (not byweekday or ii.wdaymask[i] not in byweekday) and\n+                     (not ii.nwdaymask or not ii.nwdaymask[i])) or\n                     (byeaster and not ii.eastermask[i]) or\n                     ((bymonthday or bynmonthday) and\n                      ii.mdaymask[i] not in bymonthday and\n",
+        "prior_proposed_fixes": [
+          {
+            "state": "open",
+            "url": "https://github.com/dateutil/dateutil/pull/1589"
+          },
+          {
+            "state": "closed",
+            "url": "https://github.com/dateutil/dateutil/pull/1610"
+          }
+        ],
+        "proposal_file": "N05/attempt-01-proposal.json",
+        "search": {
+          "checks": 4,
+          "failed": 0,
+          "passed": 4,
+          "results": [
+            {
+              "detail": "expected [datetime.datetime(2024, 1, 1, 0, 0), datetime.datetime(2024, 1, 5, 0, 0), datetime.datetime(2024, 1, 8, 0, 0), datetime.datetime(2024, 1, 15, 0, 0), datetime.datetime(2024, 1, 22, 0, 0), dat",
+              "name": "monthly_MO_1FR_union",
+              "ok": true
+            },
+            {
+              "detail": "expected [datetime.datetime(2024, 1, 5, 0, 0), datetime.datetime(2024, 1, 12, 0, 0), datetime.datetime(2024, 1, 19, 0, 0), datetime.datetime(2024, 1, 26, 0, 0), datetime.datetime(2024, 2, 2, 0, 0), da",
+              "name": "monthly_FR_1FR_every_friday",
+              "ok": true
+            },
+            {
+              "detail": "expected [datetime.datetime(2024, 1, 1, 0, 0), datetime.datetime(2024, 1, 5, 0, 0), datetime.datetime(2024, 1, 8, 0, 0), datetime.datetime(2024, 1, 12, 0, 0), datetime.datetime(2024, 1, 15, 0, 0), dat",
+              "name": "control_plain_only",
+              "ok": true
+            },
+            {
+              "detail": "expected [datetime.datetime(2024, 1, 5, 0, 0), datetime.datetime(2024, 2, 2, 0, 0), datetime.datetime(2024, 3, 1, 0, 0), datetime.datetime(2024, 4, 5, 0, 0)], got [datetime.datetime(2024, 1, 5, 0, 0),",
+              "name": "control_ordinal_only",
+              "ok": true
+            }
+          ]
+        },
+        "status": "verified_local_repair",
+        "upstream": {
+          "outcomes": {
+            "passed": 738,
+            "skipped": 1
+          },
+          "pytest_exit": 0,
+          "tests": 739
+        },
+        "upstream_regressions": [],
+        "validation": {
+          "checks": 8,
+          "failed": 0,
+          "passed": 8,
+          "results": [
+            {
+              "detail": "expected [datetime.datetime(2024, 1, 2, 0, 0), datetime.datetime(2024, 1, 9, 0, 0), datetime.datetime(2024, 1, 16, 0, 0), datetime.datetime(2024, 1, 23, 0, 0), datetime.datetime(2024, 1, 26, 0, 0), da",
+              "name": "monthly_last_friday_plus_tuesdays",
+              "ok": true
+            },
+            {
+              "detail": "expected [datetime.datetime(2024, 1, 1, 0, 0), datetime.datetime(2024, 1, 7, 0, 0), datetime.datetime(2024, 1, 14, 0, 0), datetime.datetime(2024, 1, 21, 0, 0), datetime.datetime(2024, 1, 28, 0, 0), da",
+              "name": "yearly_bymonth_SU_1MO",
+              "ok": true
+            },
+            {
+              "detail": "expected [datetime.datetime(2024, 1, 1, 0, 0), datetime.datetime(2024, 1, 5, 0, 0), datetime.datetime(2024, 1, 8, 0, 0), datetime.datetime(2024, 1, 15, 0, 0), datetime.datetime(2024, 1, 22, 0, 0), dat",
+              "name": "constructor_form",
+              "ok": true
+            },
+            {
+              "detail": "expected [datetime.datetime(2024, 1, 1, 0, 0), datetime.datetime(2024, 1, 5, 0, 0), datetime.datetime(2024, 2, 2, 0, 0), datetime.datetime(2024, 2, 5, 0, 0), datetime.datetime(2024, 3, 1, 0, 0), datet",
+              "name": "with_bymonthday_filter",
+              "ok": true
+            },
+            {
+              "detail": "expected [datetime.datetime(2024, 1, 5, 0, 0), datetime.datetime(2024, 1, 9, 0, 0), datetime.datetime(2024, 1, 12, 0, 0), datetime.datetime(2024, 1, 19, 0, 0), datetime.datetime(2024, 1, 26, 0, 0), da",
+              "name": "two_ordinals_one_plain",
+              "ok": true
+            },
+            {
+              "detail": "expected [datetime.datetime(2024, 1, 7, 0, 0), datetime.datetime(2025, 1, 5, 0, 0), datetime.datetime(2026, 1, 4, 0, 0)], got [datetime.datetime(2024, 1, 7, 0, 0), datetime.datetime(2025, 1, 5, 0, 0),",
+              "name": "control_yearly_ordinal_only",
+              "ok": true
+            },
+            {
+              "detail": "expected [datetime.datetime(2024, 1, 2, 0, 0), datetime.datetime(2024, 1, 4, 0, 0), datetime.datetime(2024, 1, 9, 0, 0), datetime.datetime(2024, 1, 11, 0, 0)], got [datetime.datetime(2024, 1, 2, 0, 0)",
+              "name": "control_weekly_plain",
+              "ok": true
+            },
+            {
+              "detail": "expected [datetime.datetime(2024, 1, 30, 0, 0), datetime.datetime(2024, 2, 27, 0, 0), datetime.datetime(2024, 3, 26, 0, 0)], got [datetime.datetime(2024, 1, 30, 0, 0), datetime.datetime(2024, 2, 27, 0",
+              "name": "control_bysetpos",
+              "ok": true
+            }
+          ]
+        }
+      },
+      "scope": [
+        [
+          "src/dateutil/rrule.py",
+          "rrule._iter"
+        ]
+      ],
+      "scope_sha256": "306a7f8ce055e2252e2448a6d5eb1ad1b3c8334c285ce2c6482e1d04e23d4098",
+      "task_given_to_model": "A BYDAY list mixing plain and ordinal weekdays, e.g. FREQ=MONTHLY;BYDAY=MO,1FR, returns only days matching both kinds (here none). RFC 5545: each BYDAY value selects days on its own, so MO,1FR means every Monday plus the first Friday of each month, and FR,1FR means every Friday.",
+      "upstream_tests": [
+        "tests/test_rrule.py"
+      ]
+    },
+    "N06": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "proposal": {
+            "edits": [
+              {
+                "new": "        if not is_null_or_none(page2.get(PG.ANNOTS, None)):\n            if PG.ANNOTS not in self or is_null_or_none(self.get(PG.ANNOTS)):\n                self[NameObject(PG.ANNOTS)] = ArrayObject()\n            annots = cast(ArrayObject, self[PG.ANNOTS].get_object())",
+                "old": "        if not is_null_or_none(page2.get(PG.ANNOTS, None)):\n            if PG.ANNOTS not in self:\n                self[NameObject(PG.ANNOTS)] = ArrayObject()\n            annots = cast(ArrayObject, self[PG.ANNOTS].get_object())",
+                "path": "pypdf/_page.py"
+              }
+            ],
+            "hypothesis": "Null /Annots on target leaves a NullObject so appends fail silently; treat null like missing by resetting to ArrayObject.",
+            "source_sha256": "98960442c30725a38bb28102eda06a4fe125a7dc043487acc417035d98398112"
+          },
+          "reply": "proposal",
+          "search_feedback": {
+            "checks": 3,
+            "failed": 0,
+            "passed": 3,
+            "results": [
+              {
+                "detail": "expected [('/Highlight', [10.0, 10.0, 20.0, 20.0])], got [('/Highlight', [10.0, 10.0, 20.0, 20.0])]",
+                "name": "null_annots_receive_highlight",
+                "ok": true
+              },
+              {
+                "detail": "expected [('/Highlight', [10.0, 10.0, 20.0, 20.0])], got [('/Highlight', [10.0, 10.0, 20.0, 20.0])]",
+                "name": "control_missing_annots",
+                "ok": true
+              },
+              {
+                "detail": "expected [('/Text', [50.0, 50.0, 60.0, 60.0]), ('/Highlight', [10.0, 10.0, 20.0, 20.0])], got [('/Text', [50.0, 50.0, 60.0, 60.0]), ('/Highlight', [10.0, 10.0, 20.0, 20.0])]",
+                "name": "control_existing_annots",
+                "ok": true
+              }
+            ]
+          }
+        }
+      ],
+      "baseline": {
+        "search": {
+          "checks": 3,
+          "failed": 1,
+          "passed": 2,
+          "results": [
+            {
+              "detail": "expected [('/Highlight', [10.0, 10.0, 20.0, 20.0])], got None",
+              "name": "null_annots_receive_highlight",
+              "ok": false
+            },
+            {
+              "detail": "expected [('/Highlight', [10.0, 10.0, 20.0, 20.0])], got [('/Highlight', [10.0, 10.0, 20.0, 20.0])]",
+              "name": "control_missing_annots",
+              "ok": true
+            },
+            {
+              "detail": "expected [('/Text', [50.0, 50.0, 60.0, 60.0]), ('/Highlight', [10.0, 10.0, 20.0, 20.0])], got [('/Text', [50.0, 50.0, 60.0, 60.0]), ('/Highlight', [10.0, 10.0, 20.0, 20.0])]",
+              "name": "control_existing_annots",
+              "ok": true
+            }
+          ]
+        },
+        "upstream": {
+          "outcomes": {
+            "failed": 5,
+            "passed": 313,
+            "skipped": 6
+          },
+          "pytest_exit": 1,
+          "tests": 324
+        },
+        "validation": {
+          "checks": 7,
+          "failed": 3,
+          "passed": 4,
+          "results": [
+            {
+              "detail": "expected [('/Highlight', [10.0, 10.0, 20.0, 20.0])], got None",
+              "name": "null_roundtrip_geometry",
+              "ok": false
+            },
+            {
+              "detail": "expected [('/Highlight', [10.0, 10.0, 20.0, 20.0]), ('/Highlight', [11.0, 10.0, 21.0, 20.0])], got None",
+              "name": "null_two_highlights_in_order",
+              "ok": false
+            },
+            {
+              "detail": "expected [('/Highlight', [10.0, 10.0, 20.0, 20.0])], got None",
+              "name": "indirect_null_annots",
+              "ok": false
+            },
+            {
+              "detail": "expected [('/Highlight', [10.0, 10.0, 20.0, 20.0])], got [('/Highlight', [10.0, 10.0, 20.0, 20.0])]",
+              "name": "empty_array_annots",
+              "ok": true
+            },
+            {
+              "detail": "expected [('/Text', [50.0, 50.0, 60.0, 60.0]), ('/Highlight', [10.0, 10.0, 20.0, 20.0])], got [('/Text', [50.0, 50.0, 60.0, 60.0]), ('/Highlight', [10.0, 10.0, 20.0, 20.0])]",
+              "name": "control_existing_roundtrip",
+              "ok": true
+            },
+            {
+              "detail": "expected [('/Highlight', [10.0, 10.0, 20.0, 20.0])], got [('/Highlight', [10.0, 10.0, 20.0, 20.0])]",
+              "name": "control_missing_roundtrip",
+              "ok": true
+            },
+            {
+              "detail": "expected [('/Text', [50.0, 50.0, 60.0, 60.0])], got [('/Text', [50.0, 50.0, 60.0, 60.0])]",
+              "name": "control_source_without_annots_keeps_target",
+              "ok": true
+            }
+          ]
+        }
+      },
+      "checkout_commit": "dbe8728eb43380fa10bc338dc932d22b9c091251",
+      "claude_reference_control": {
+        "label": "Claude-written oracle-feasibility patch; not model output; never sent to the model.",
+        "search": {
+          "checks": 3,
+          "failed": 0,
+          "passed": 3,
+          "results": [
+            {
+              "detail": "expected [('/Highlight', [10.0, 10.0, 20.0, 20.0])], got [('/Highlight', [10.0, 10.0, 20.0, 20.0])]",
+              "name": "null_annots_receive_highlight",
+              "ok": true
+            },
+            {
+              "detail": "expected [('/Highlight', [10.0, 10.0, 20.0, 20.0])], got [('/Highlight', [10.0, 10.0, 20.0, 20.0])]",
+              "name": "control_missing_annots",
+              "ok": true
+            },
+            {
+              "detail": "expected [('/Text', [50.0, 50.0, 60.0, 60.0]), ('/Highlight', [10.0, 10.0, 20.0, 20.0])], got [('/Text', [50.0, 50.0, 60.0, 60.0]), ('/Highlight', [10.0, 10.0, 20.0, 20.0])]",
+              "name": "control_existing_annots",
+              "ok": true
+            }
+          ]
+        },
+        "status": "verified_local_repair",
+        "upstream_regressions": [],
+        "validation": {
+          "checks": 7,
+          "failed": 0,
+          "passed": 7,
+          "results": [
+            {
+              "detail": "expected [('/Highlight', [10.0, 10.0, 20.0, 20.0])], got [('/Highlight', [10.0, 10.0, 20.0, 20.0])]",
+              "name": "null_roundtrip_geometry",
+              "ok": true
+            },
+            {
+              "detail": "expected [('/Highlight', [10.0, 10.0, 20.0, 20.0]), ('/Highlight', [11.0, 10.0, 21.0, 20.0])], got [('/Highlight', [10.0, 10.0, 20.0, 20.0]), ('/Highlight', [11.0, 10.0, 21.0, 20.0])]",
+              "name": "null_two_highlights_in_order",
+              "ok": true
+            },
+            {
+              "detail": "expected [('/Highlight', [10.0, 10.0, 20.0, 20.0])], got [('/Highlight', [10.0, 10.0, 20.0, 20.0])]",
+              "name": "indirect_null_annots",
+              "ok": true
+            },
+            {
+              "detail": "expected [('/Highlight', [10.0, 10.0, 20.0, 20.0])], got [('/Highlight', [10.0, 10.0, 20.0, 20.0])]",
+              "name": "empty_array_annots",
+              "ok": true
+            },
+            {
+              "detail": "expected [('/Text', [50.0, 50.0, 60.0, 60.0]), ('/Highlight', [10.0, 10.0, 20.0, 20.0])], got [('/Text', [50.0, 50.0, 60.0, 60.0]), ('/Highlight', [10.0, 10.0, 20.0, 20.0])]",
+              "name": "control_existing_roundtrip",
+              "ok": true
+            },
+            {
+              "detail": "expected [('/Highlight', [10.0, 10.0, 20.0, 20.0])], got [('/Highlight', [10.0, 10.0, 20.0, 20.0])]",
+              "name": "control_missing_roundtrip",
+              "ok": true
+            },
+            {
+              "detail": "expected [('/Text', [50.0, 50.0, 60.0, 60.0])], got [('/Text', [50.0, 50.0, 60.0, 60.0])]",
+              "name": "control_source_without_annots_keeps_target",
+              "ok": true
+            }
+          ]
+        }
+      },
+      "issue": "https://github.com/py-pdf/pypdf/issues/4335",
+      "live_selected_attempt": 1,
+      "live_status": "verified_local_repair",
+      "live_usage": {
+        "by_provider": {
+          "meta": {
+            "estimated_committed_usd": "0.00627875",
+            "request_attempts": 1,
+            "uncertain_requests": 0
+          }
+        },
+        "cost_kind": "Public-rate estimate; unknown outcomes retain their full reservation.",
+        "estimated_committed_usd": "0.00627875",
+        "pricing_checked": "2026-10-28",
+        "pricing_source": "https://dev.meta.ai/docs/pricing-rate-limits",
+        "reported_completion_tokens": 715,
+        "reported_prompt_tokens": 2592,
+        "request_attempts": 1,
+        "uncertain_requests": 0
+      },
+      "live_validation": {
+        "upstream": {
+          "outcomes": {
+            "failed": 6,
+            "passed": 313,
+            "skipped": 5
+          },
+          "pytest_exit": 1,
+          "tests": 324
+        },
+        "upstream_regressions": [],
+        "validation": {
+          "checks": 7,
+          "failed": 0,
+          "passed": 7,
+          "results": [
+            {
+              "detail": "expected [('/Highlight', [10.0, 10.0, 20.0, 20.0])], got [('/Highlight', [10.0, 10.0, 20.0, 20.0])]",
+              "name": "null_roundtrip_geometry",
+              "ok": true
+            },
+            {
+              "detail": "expected [('/Highlight', [10.0, 10.0, 20.0, 20.0]), ('/Highlight', [11.0, 10.0, 21.0, 20.0])], got [('/Highlight', [10.0, 10.0, 20.0, 20.0]), ('/Highlight', [11.0, 10.0, 21.0, 20.0])]",
+              "name": "null_two_highlights_in_order",
+              "ok": true
+            },
+            {
+              "detail": "expected [('/Highlight', [10.0, 10.0, 20.0, 20.0])], got [('/Highlight', [10.0, 10.0, 20.0, 20.0])]",
+              "name": "indirect_null_annots",
+              "ok": true
+            },
+            {
+              "detail": "expected [('/Highlight', [10.0, 10.0, 20.0, 20.0])], got [('/Highlight', [10.0, 10.0, 20.0, 20.0])]",
+              "name": "empty_array_annots",
+              "ok": true
+            },
+            {
+              "detail": "expected [('/Text', [50.0, 50.0, 60.0, 60.0]), ('/Highlight', [10.0, 10.0, 20.0, 20.0])], got [('/Text', [50.0, 50.0, 60.0, 60.0]), ('/Highlight', [10.0, 10.0, 20.0, 20.0])]",
+              "name": "control_existing_roundtrip",
+              "ok": true
+            },
+            {
+              "detail": "expected [('/Highlight', [10.0, 10.0, 20.0, 20.0])], got [('/Highlight', [10.0, 10.0, 20.0, 20.0])]",
+              "name": "control_missing_roundtrip",
+              "ok": true
+            },
+            {
+              "detail": "expected [('/Text', [50.0, 50.0, 60.0, 60.0])], got [('/Text', [50.0, 50.0, 60.0, 60.0])]",
+              "name": "control_source_without_annots_keeps_target",
+              "ok": true
+            }
+          ]
+        }
+      },
+      "prior_proposed_fixes": [
+        {
+          "state": "open",
+          "url": "https://github.com/py-pdf/pypdf/pull/4336"
+        }
+      ],
+      "reject_all_control": {
+        "search": {
+          "checks": 3,
+          "failed": 3,
+          "passed": 0,
+          "results": [
+            {
+              "detail": "RuntimeError: S10 reject-all control",
+              "name": "null_annots_receive_highlight",
+              "ok": false
+            },
+            {
+              "detail": "RuntimeError: S10 reject-all control",
+              "name": "control_missing_annots",
+              "ok": false
+            },
+            {
+              "detail": "RuntimeError: S10 reject-all control",
+              "name": "control_existing_annots",
+              "ok": false
+            }
+          ]
+        },
+        "status": "search_failed",
+        "validation": {
+          "checks": 7,
+          "failed": 7,
+          "passed": 0,
+          "results": [
+            {
+              "detail": "RuntimeError: S10 reject-all control",
+              "name": "null_roundtrip_geometry",
+              "ok": false
+            },
+            {
+              "detail": "RuntimeError: S10 reject-all control",
+              "name": "null_two_highlights_in_order",
+              "ok": false
+            },
+            {
+              "detail": "RuntimeError: S10 reject-all control",
+              "name": "indirect_null_annots",
+              "ok": false
+            },
+            {
+              "detail": "RuntimeError: S10 reject-all control",
+              "name": "empty_array_annots",
+              "ok": false
+            },
+            {
+              "detail": "RuntimeError: S10 reject-all control",
+              "name": "control_existing_roundtrip",
+              "ok": false
+            },
+            {
+              "detail": "RuntimeError: S10 reject-all control",
+              "name": "control_missing_roundtrip",
+              "ok": false
+            },
+            {
+              "detail": "RuntimeError: S10 reject-all control",
+              "name": "control_source_without_annots_keeps_target",
+              "ok": false
+            }
+          ]
+        }
+      },
+      "replay": {
+        "baseline_search_now": {
+          "checks": 3,
+          "failed": 1,
+          "passed": 2,
+          "results": [
+            {
+              "detail": "expected [('/Highlight', [10.0, 10.0, 20.0, 20.0])], got None",
+              "name": "null_annots_receive_highlight",
+              "ok": false
+            },
+            {
+              "detail": "expected [('/Highlight', [10.0, 10.0, 20.0, 20.0])], got [('/Highlight', [10.0, 10.0, 20.0, 20.0])]",
+              "name": "control_missing_annots",
+              "ok": true
+            },
+            {
+              "detail": "expected [('/Text', [50.0, 50.0, 60.0, 60.0]), ('/Highlight', [10.0, 10.0, 20.0, 20.0])], got [('/Text', [50.0, 50.0, 60.0, 60.0]), ('/Highlight', [10.0, 10.0, 20.0, 20.0])]",
+              "name": "control_existing_annots",
+              "ok": true
+            }
+          ]
+        },
+        "hypothesis": "Null /Annots on target leaves a NullObject so appends fail silently; treat null like missing by resetting to ArrayObject.",
+        "issue": "https://github.com/py-pdf/pypdf/issues/4335",
+        "new_paid_calls": 0,
+        "patch": "--- a/pypdf/_page.py\n+++ b/pypdf/_page.py\n@@ -1396,7 +1396,7 @@\n             arr.sort()\n \n         if not is_null_or_none(page2.get(PG.ANNOTS, None)):\n-            if PG.ANNOTS not in self:\n+            if PG.ANNOTS not in self or is_null_or_none(self.get(PG.ANNOTS)):\n                 self[NameObject(PG.ANNOTS)] = ArrayObject()\n             annots = cast(ArrayObject, self[PG.ANNOTS].get_object())\n             if ctm is None:\n",
+        "prior_proposed_fixes": [
+          {
+            "state": "open",
+            "url": "https://github.com/py-pdf/pypdf/pull/4336"
+          }
+        ],
+        "proposal_file": "N06/attempt-01-proposal.json",
+        "search": {
+          "checks": 3,
+          "failed": 0,
+          "passed": 3,
+          "results": [
+            {
+              "detail": "expected [('/Highlight', [10.0, 10.0, 20.0, 20.0])], got [('/Highlight', [10.0, 10.0, 20.0, 20.0])]",
+              "name": "null_annots_receive_highlight",
+              "ok": true
+            },
+            {
+              "detail": "expected [('/Highlight', [10.0, 10.0, 20.0, 20.0])], got [('/Highlight', [10.0, 10.0, 20.0, 20.0])]",
+              "name": "control_missing_annots",
+              "ok": true
+            },
+            {
+              "detail": "expected [('/Text', [50.0, 50.0, 60.0, 60.0]), ('/Highlight', [10.0, 10.0, 20.0, 20.0])], got [('/Text', [50.0, 50.0, 60.0, 60.0]), ('/Highlight', [10.0, 10.0, 20.0, 20.0])]",
+              "name": "control_existing_annots",
+              "ok": true
+            }
+          ]
+        },
+        "status": "verified_local_repair",
+        "upstream": {
+          "outcomes": {
+            "failed": 6,
+            "passed": 313,
+            "skipped": 5
+          },
+          "pytest_exit": 1,
+          "tests": 324
+        },
+        "upstream_regressions": [],
+        "validation": {
+          "checks": 7,
+          "failed": 0,
+          "passed": 7,
+          "results": [
+            {
+              "detail": "expected [('/Highlight', [10.0, 10.0, 20.0, 20.0])], got [('/Highlight', [10.0, 10.0, 20.0, 20.0])]",
+              "name": "null_roundtrip_geometry",
+              "ok": true
+            },
+            {
+              "detail": "expected [('/Highlight', [10.0, 10.0, 20.0, 20.0]), ('/Highlight', [11.0, 10.0, 21.0, 20.0])], got [('/Highlight', [10.0, 10.0, 20.0, 20.0]), ('/Highlight', [11.0, 10.0, 21.0, 20.0])]",
+              "name": "null_two_highlights_in_order",
+              "ok": true
+            },
+            {
+              "detail": "expected [('/Highlight', [10.0, 10.0, 20.0, 20.0])], got [('/Highlight', [10.0, 10.0, 20.0, 20.0])]",
+              "name": "indirect_null_annots",
+              "ok": true
+            },
+            {
+              "detail": "expected [('/Highlight', [10.0, 10.0, 20.0, 20.0])], got [('/Highlight', [10.0, 10.0, 20.0, 20.0])]",
+              "name": "empty_array_annots",
+              "ok": true
+            },
+            {
+              "detail": "expected [('/Text', [50.0, 50.0, 60.0, 60.0]), ('/Highlight', [10.0, 10.0, 20.0, 20.0])], got [('/Text', [50.0, 50.0, 60.0, 60.0]), ('/Highlight', [10.0, 10.0, 20.0, 20.0])]",
+              "name": "control_existing_roundtrip",
+              "ok": true
+            },
+            {
+              "detail": "expected [('/Highlight', [10.0, 10.0, 20.0, 20.0])], got [('/Highlight', [10.0, 10.0, 20.0, 20.0])]",
+              "name": "control_missing_roundtrip",
+              "ok": true
+            },
+            {
+              "detail": "expected [('/Text', [50.0, 50.0, 60.0, 60.0])], got [('/Text', [50.0, 50.0, 60.0, 60.0])]",
+              "name": "control_source_without_annots_keeps_target",
+              "ok": true
+            }
+          ]
+        }
+      },
+      "scope": [
+        [
+          "pypdf/_page.py",
+          "PageObject._merge_page_writer"
+        ]
+      ],
+      "scope_sha256": "98960442c30725a38bb28102eda06a4fe125a7dc043487acc417035d98398112",
+      "task_given_to_model": "With PdfWriter, target_page.merge_page(other) silently drops the other page's annotations when the target page has \"/Annots null\". ISO 32000 treats a null value like a missing entry, so the result should be an /Annots array containing the merged annotations.",
+      "upstream_tests": [
+        "tests/test_page.py",
+        "tests/test_writer.py"
+      ]
+    },
+    "N08": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "proposal": {
+            "edits": [
+              {
+                "new": "    else:\n        # Images without a filter (for example inline images) reach Pillow\n        # directly, so low-bit samples have to be expanded here as well.\n        mode, data = _expand_low_bit_samples(mode, size, data, color_space)\n        if isinstance(color_space, list) and len(color_space) > 0 and color_space[0] == \"/Indexed\":\n            img, image_format, extension, _ = _handle_flate(\n                size,\n                data,\n                mode,\n                color_space,\n                colors,\n                obj_as_text,\n            )\n            invert_color = False\n        else:\n            img, image_format, extension, invert_color = (\n                _image_from_bytes(mode, size, data),\n                \"PNG\",\n                \".png\",\n                False,\n            )",
+                "old": "    else:\n        # Images without a filter (for example inline images) reach Pillow\n        # directly, so low-bit samples have to be expanded here as well.\n        mode, data = _expand_low_bit_samples(mode, size, data, color_space)\n        img, image_format, extension, invert_color = (\n            _image_from_bytes(mode, size, data),\n            \"PNG\",\n            \".png\",\n            False,\n        )",
+                "path": "pypdf/generic/_image_xobject.py"
+              }
+            ],
+            "hypothesis": "Unfiltered path builds mode P image without applying /Indexed lookup, while Flate path via _handle_flate does. Delegate unfiltered Indexed to _handle_flate so palette is applied identically.",
+            "source_sha256": "fd1791ad376f5137225b28220dedaaac957d80967bbdb7012dedf5db1c52d91b"
+          },
+          "reply": "proposal",
+          "search_feedback": {
+            "checks": 3,
+            "failed": 0,
+            "passed": 3,
+            "results": [
+              {
+                "detail": "expected [(255, 0, 0), (0, 255, 0), (0, 0, 255)], got [(255, 0, 0), (0, 255, 0), (0, 0, 255)]",
+                "name": "unfiltered_indexed_rgb",
+                "ok": true
+              },
+              {
+                "detail": "expected [(255, 0, 0), (0, 255, 0), (0, 0, 255)], got [(255, 0, 0), (0, 255, 0), (0, 0, 255)]",
+                "name": "control_flate_indexed_rgb",
+                "ok": true
+              },
+              {
+                "detail": "expected [(255, 0, 0), (0, 255, 0), (0, 0, 255)], got [(255, 0, 0), (0, 255, 0), (0, 0, 255)]",
+                "name": "control_unfiltered_devicergb",
+                "ok": true
+              }
+            ]
+          }
+        }
+      ],
+      "baseline": {
+        "search": {
+          "checks": 3,
+          "failed": 1,
+          "passed": 2,
+          "results": [
+            {
+              "detail": "expected [(255, 0, 0), (0, 255, 0), (0, 0, 255)], got [(0, 0, 0), (0, 0, 0), (0, 0, 0)]",
+              "name": "unfiltered_indexed_rgb",
+              "ok": false
+            },
+            {
+              "detail": "expected [(255, 0, 0), (0, 255, 0), (0, 0, 255)], got [(255, 0, 0), (0, 255, 0), (0, 0, 255)]",
+              "name": "control_flate_indexed_rgb",
+              "ok": true
+            },
+            {
+              "detail": "expected [(255, 0, 0), (0, 255, 0), (0, 0, 255)], got [(255, 0, 0), (0, 255, 0), (0, 0, 255)]",
+              "name": "control_unfiltered_devicergb",
+              "ok": true
+            }
+          ]
+        },
+        "upstream": {
+          "outcomes": {
+            "failed": 12,
+            "passed": 98,
+            "skipped": 17
+          },
+          "pytest_exit": 1,
+          "tests": 127
+        },
+        "validation": {
+          "checks": 6,
+          "failed": 4,
+          "passed": 2,
+          "results": [
+            {
+              "detail": "expected [(0, 0, 255), (0, 0, 255), (255, 0, 0), (0, 255, 0), (255, 0, 0), (0, 255, 0)], got [(0, 0, 0), (0, 0, 0), (0, 0, 0), (0, 0, 0), (0, 0, 0), (0, 0, 0)]",
+              "name": "unfiltered_reordered_indices",
+              "ok": false
+            },
+            {
+              "detail": "expected [(0, 255, 0), (255, 0, 0), (0, 0, 255)], got [(0, 0, 0), (0, 0, 0), (0, 0, 0)]",
+              "name": "unfiltered_matches_flate_equivalent",
+              "ok": false
+            },
+            {
+              "detail": "expected [0, 128, 255], got [0, 1, 2]",
+              "name": "unfiltered_indexed_gray_base",
+              "ok": false
+            },
+            {
+              "detail": "expected [(0, 0, 255), (255, 0, 0), (0, 255, 0)], got [(0, 0, 0), (0, 0, 0), (0, 0, 0)]",
+              "name": "inline_image_named_indexed_cs",
+              "ok": false
+            },
+            {
+              "detail": "expected [0, 128, 255], got [0, 128, 255]",
+              "name": "control_unfiltered_devicegray",
+              "ok": true
+            },
+            {
+              "detail": "expected [(0, 0, 255), (0, 255, 0), (255, 0, 0)], got [(0, 0, 255), (0, 255, 0), (255, 0, 0)]",
+              "name": "control_flate_indexed_reordered",
+              "ok": true
+            }
+          ]
+        }
+      },
+      "checkout_commit": "dbe8728eb43380fa10bc338dc932d22b9c091251",
+      "claude_reference_control": {
+        "label": "Claude-written oracle-feasibility patch; not model output; never sent to the model.",
+        "search": {
+          "checks": 3,
+          "failed": 0,
+          "passed": 3,
+          "results": [
+            {
+              "detail": "expected [(255, 0, 0), (0, 255, 0), (0, 0, 255)], got [(255, 0, 0), (0, 255, 0), (0, 0, 255)]",
+              "name": "unfiltered_indexed_rgb",
+              "ok": true
+            },
+            {
+              "detail": "expected [(255, 0, 0), (0, 255, 0), (0, 0, 255)], got [(255, 0, 0), (0, 255, 0), (0, 0, 255)]",
+              "name": "control_flate_indexed_rgb",
+              "ok": true
+            },
+            {
+              "detail": "expected [(255, 0, 0), (0, 255, 0), (0, 0, 255)], got [(255, 0, 0), (0, 255, 0), (0, 0, 255)]",
+              "name": "control_unfiltered_devicergb",
+              "ok": true
+            }
+          ]
+        },
+        "status": "verified_local_repair",
+        "upstream_regressions": [],
+        "validation": {
+          "checks": 6,
+          "failed": 0,
+          "passed": 6,
+          "results": [
+            {
+              "detail": "expected [(0, 0, 255), (0, 0, 255), (255, 0, 0), (0, 255, 0), (255, 0, 0), (0, 255, 0)], got [(0, 0, 255), (0, 0, 255), (255, 0, 0), (0, 255, 0), (255, 0, 0), (0, 255, 0)]",
+              "name": "unfiltered_reordered_indices",
+              "ok": true
+            },
+            {
+              "detail": "expected [(0, 255, 0), (255, 0, 0), (0, 0, 255)], got [(0, 255, 0), (255, 0, 0), (0, 0, 255)]",
+              "name": "unfiltered_matches_flate_equivalent",
+              "ok": true
+            },
+            {
+              "detail": "expected [0, 128, 255], got [0, 128, 255]",
+              "name": "unfiltered_indexed_gray_base",
+              "ok": true
+            },
+            {
+              "detail": "expected [(0, 0, 255), (255, 0, 0), (0, 255, 0)], got [(0, 0, 255), (255, 0, 0), (0, 255, 0)]",
+              "name": "inline_image_named_indexed_cs",
+              "ok": true
+            },
+            {
+              "detail": "expected [0, 128, 255], got [0, 128, 255]",
+              "name": "control_unfiltered_devicegray",
+              "ok": true
+            },
+            {
+              "detail": "expected [(0, 0, 255), (0, 255, 0), (255, 0, 0)], got [(0, 0, 255), (0, 255, 0), (255, 0, 0)]",
+              "name": "control_flate_indexed_reordered",
+              "ok": true
+            }
+          ]
+        }
+      },
+      "issue": "https://github.com/py-pdf/pypdf/issues/4317",
+      "live_selected_attempt": 1,
+      "live_status": "verified_local_repair",
+      "live_usage": {
+        "by_provider": {
+          "meta": {
+            "estimated_committed_usd": "0.01761300",
+            "request_attempts": 1,
+            "uncertain_requests": 0
+          }
+        },
+        "cost_kind": "Public-rate estimate; unknown outcomes retain their full reservation.",
+        "estimated_committed_usd": "0.01761300",
+        "pricing_checked": "2026-10-28",
+        "pricing_source": "https://dev.meta.ai/docs/pricing-rate-limits",
+        "reported_completion_tokens": 3181,
+        "reported_prompt_tokens": 3275,
+        "request_attempts": 1,
+        "uncertain_requests": 0
+      },
+      "live_validation": {
+        "upstream": {
+          "outcomes": {
+            "failed": 12,
+            "passed": 98,
+            "skipped": 17
+          },
+          "pytest_exit": 1,
+          "tests": 127
+        },
+        "upstream_regressions": [],
+        "validation": {
+          "checks": 6,
+          "failed": 0,
+          "passed": 6,
+          "results": [
+            {
+              "detail": "expected [(0, 0, 255), (0, 0, 255), (255, 0, 0), (0, 255, 0), (255, 0, 0), (0, 255, 0)], got [(0, 0, 255), (0, 0, 255), (255, 0, 0), (0, 255, 0), (255, 0, 0), (0, 255, 0)]",
+              "name": "unfiltered_reordered_indices",
+              "ok": true
+            },
+            {
+              "detail": "expected [(0, 255, 0), (255, 0, 0), (0, 0, 255)], got [(0, 255, 0), (255, 0, 0), (0, 0, 255)]",
+              "name": "unfiltered_matches_flate_equivalent",
+              "ok": true
+            },
+            {
+              "detail": "expected [0, 128, 255], got [0, 128, 255]",
+              "name": "unfiltered_indexed_gray_base",
+              "ok": true
+            },
+            {
+              "detail": "expected [(0, 0, 255), (255, 0, 0), (0, 255, 0)], got [(0, 0, 255), (255, 0, 0), (0, 255, 0)]",
+              "name": "inline_image_named_indexed_cs",
+              "ok": true
+            },
+            {
+              "detail": "expected [0, 128, 255], got [0, 128, 255]",
+              "name": "control_unfiltered_devicegray",
+              "ok": true
+            },
+            {
+              "detail": "expected [(0, 0, 255), (0, 255, 0), (255, 0, 0)], got [(0, 0, 255), (0, 255, 0), (255, 0, 0)]",
+              "name": "control_flate_indexed_reordered",
+              "ok": true
+            }
+          ]
+        }
+      },
+      "prior_proposed_fixes": [
+        {
+          "state": "closed without merge",
+          "url": "https://github.com/py-pdf/pypdf/pull/4323"
+        }
+      ],
+      "reject_all_control": {
+        "search": {
+          "checks": 3,
+          "failed": 3,
+          "passed": 0,
+          "results": [
+            {
+              "detail": "RuntimeError: S10 reject-all control",
+              "name": "unfiltered_indexed_rgb",
+              "ok": false
+            },
+            {
+              "detail": "RuntimeError: S10 reject-all control",
+              "name": "control_flate_indexed_rgb",
+              "ok": false
+            },
+            {
+              "detail": "RuntimeError: S10 reject-all control",
+              "name": "control_unfiltered_devicergb",
+              "ok": false
+            }
+          ]
+        },
+        "status": "search_failed",
+        "validation": {
+          "checks": 6,
+          "failed": 6,
+          "passed": 0,
+          "results": [
+            {
+              "detail": "RuntimeError: S10 reject-all control",
+              "name": "unfiltered_reordered_indices",
+              "ok": false
+            },
+            {
+              "detail": "RuntimeError: S10 reject-all control",
+              "name": "unfiltered_matches_flate_equivalent",
+              "ok": false
+            },
+            {
+              "detail": "RuntimeError: S10 reject-all control",
+              "name": "unfiltered_indexed_gray_base",
+              "ok": false
+            },
+            {
+              "detail": "RuntimeError: S10 reject-all control",
+              "name": "inline_image_named_indexed_cs",
+              "ok": false
+            },
+            {
+              "detail": "RuntimeError: S10 reject-all control",
+              "name": "control_unfiltered_devicegray",
+              "ok": false
+            },
+            {
+              "detail": "RuntimeError: S10 reject-all control",
+              "name": "control_flate_indexed_reordered",
+              "ok": false
+            }
+          ]
+        }
+      },
+      "replay": {
+        "baseline_search_now": {
+          "checks": 3,
+          "failed": 1,
+          "passed": 2,
+          "results": [
+            {
+              "detail": "expected [(255, 0, 0), (0, 255, 0), (0, 0, 255)], got [(0, 0, 0), (0, 0, 0), (0, 0, 0)]",
+              "name": "unfiltered_indexed_rgb",
+              "ok": false
+            },
+            {
+              "detail": "expected [(255, 0, 0), (0, 255, 0), (0, 0, 255)], got [(255, 0, 0), (0, 255, 0), (0, 0, 255)]",
+              "name": "control_flate_indexed_rgb",
+              "ok": true
+            },
+            {
+              "detail": "expected [(255, 0, 0), (0, 255, 0), (0, 0, 255)], got [(255, 0, 0), (0, 255, 0), (0, 0, 255)]",
+              "name": "control_unfiltered_devicergb",
+              "ok": true
+            }
+          ]
+        },
+        "hypothesis": "Unfiltered path builds mode P image without applying /Indexed lookup, while Flate path via _handle_flate does. Delegate unfiltered Indexed to _handle_flate so palette is applied identically.",
+        "issue": "https://github.com/py-pdf/pypdf/issues/4317",
+        "new_paid_calls": 0,
+        "patch": "--- a/pypdf/generic/_image_xobject.py\n+++ b/pypdf/generic/_image_xobject.py\n@@ -677,12 +677,23 @@\n         # Images without a filter (for example inline images) reach Pillow\n         # directly, so low-bit samples have to be expanded here as well.\n         mode, data = _expand_low_bit_samples(mode, size, data, color_space)\n-        img, image_format, extension, invert_color = (\n-            _image_from_bytes(mode, size, data),\n-            \"PNG\",\n-            \".png\",\n-            False,\n-        )\n+        if isinstance(color_space, list) and len(color_space) > 0 and color_space[0] == \"/Indexed\":\n+            img, image_format, extension, _ = _handle_flate(\n+                size,\n+                data,\n+                mode,\n+                color_space,\n+                colors,\n+                obj_as_text,\n+            )\n+            invert_color = False\n+        else:\n+            img, image_format, extension, invert_color = (\n+                _image_from_bytes(mode, size, data),\n+                \"PNG\",\n+                \".png\",\n+                False,\n+            )\n \n     img = _apply_decode(img, x_object, last_filter, color_space, invert_color)\n     img, extension, image_format = _apply_alpha(\n",
+        "prior_proposed_fixes": [
+          {
+            "state": "closed without merge",
+            "url": "https://github.com/py-pdf/pypdf/pull/4323"
+          }
+        ],
+        "proposal_file": "N08/attempt-01-proposal.json",
+        "search": {
+          "checks": 3,
+          "failed": 0,
+          "passed": 3,
+          "results": [
+            {
+              "detail": "expected [(255, 0, 0), (0, 255, 0), (0, 0, 255)], got [(255, 0, 0), (0, 255, 0), (0, 0, 255)]",
+              "name": "unfiltered_indexed_rgb",
+              "ok": true
+            },
+            {
+              "detail": "expected [(255, 0, 0), (0, 255, 0), (0, 0, 255)], got [(255, 0, 0), (0, 255, 0), (0, 0, 255)]",
+              "name": "control_flate_indexed_rgb",
+              "ok": true
+            },
+            {
+              "detail": "expected [(255, 0, 0), (0, 255, 0), (0, 0, 255)], got [(255, 0, 0), (0, 255, 0), (0, 0, 255)]",
+              "name": "control_unfiltered_devicergb",
+              "ok": true
+            }
+          ]
+        },
+        "status": "verified_local_repair",
+        "upstream": {
+          "outcomes": {
+            "failed": 12,
+            "passed": 98,
+            "skipped": 17
+          },
+          "pytest_exit": 1,
+          "tests": 127
+        },
+        "upstream_regressions": [],
+        "validation": {
+          "checks": 6,
+          "failed": 0,
+          "passed": 6,
+          "results": [
+            {
+              "detail": "expected [(0, 0, 255), (0, 0, 255), (255, 0, 0), (0, 255, 0), (255, 0, 0), (0, 255, 0)], got [(0, 0, 255), (0, 0, 255), (255, 0, 0), (0, 255, 0), (255, 0, 0), (0, 255, 0)]",
+              "name": "unfiltered_reordered_indices",
+              "ok": true
+            },
+            {
+              "detail": "expected [(0, 255, 0), (255, 0, 0), (0, 0, 255)], got [(0, 255, 0), (255, 0, 0), (0, 0, 255)]",
+              "name": "unfiltered_matches_flate_equivalent",
+              "ok": true
+            },
+            {
+              "detail": "expected [0, 128, 255], got [0, 128, 255]",
+              "name": "unfiltered_indexed_gray_base",
+              "ok": true
+            },
+            {
+              "detail": "expected [(0, 0, 255), (255, 0, 0), (0, 255, 0)], got [(0, 0, 255), (255, 0, 0), (0, 255, 0)]",
+              "name": "inline_image_named_indexed_cs",
+              "ok": true
+            },
+            {
+              "detail": "expected [0, 128, 255], got [0, 128, 255]",
+              "name": "control_unfiltered_devicegray",
+              "ok": true
+            },
+            {
+              "detail": "expected [(0, 0, 255), (0, 255, 0), (255, 0, 0)], got [(0, 0, 255), (0, 255, 0), (255, 0, 0)]",
+              "name": "control_flate_indexed_reordered",
+              "ok": true
+            }
+          ]
+        }
+      },
+      "scope": [
+        [
+          "pypdf/generic/_image_xobject.py",
+          "_xobj_to_image"
+        ],
+        [
+          "pypdf/generic/_image_xobject.py",
+          "_expand_low_bit_samples"
+        ]
+      ],
+      "scope_sha256": "fd1791ad376f5137225b28220dedaaac957d80967bbdb7012dedf5db1c52d91b",
+      "task_given_to_model": "page.images extracts an /Indexed image (8-bit, /DeviceRGB base, lookup table) whose stream has NO filter as black pixels: the color lookup table is not applied. The same image compressed with /FlateDecode extracts correctly (red, green, blue). Unfiltered indexed images, including inline images referring to a named /Indexed color space, should use the lookup table too.",
+      "upstream_tests": [
+        "tests/test_images.py",
+        "tests/test_filters.py"
+      ]
+    },
+    "N09": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "proposal": {
+            "edits": [
+              {
+                "new": "    if color_space == \"/DeviceRGB\":\n        return \"RGB\", bits2byte(data, size, bits, colors=3, scale=True)\n    if color_space == \"/DeviceGray\":\n        return \"L\", bits2byte(data, size, bits, scale=True)\n    return \"P\", bits2byte(data, size, bits)",
+                "old": "    if color_space == \"/DeviceRGB\":\n        return \"RGB\", bits2byte(data, size, bits, colors=3, scale=True)\n    return \"P\", bits2byte(data, size, bits)",
+                "path": "pypdf/generic/_image_xobject.py"
+              }
+            ],
+            "hypothesis": "DeviceGray 2/4-bit samples are returned as unscaled palette indices, rendering all-black; scaling them to L mode gives correct gray levels while leaving Indexed palette path untouched.",
+            "source_sha256": "fd1791ad376f5137225b28220dedaaac957d80967bbdb7012dedf5db1c52d91b"
+          },
+          "reply": "proposal",
+          "search_feedback": {
+            "checks": 4,
+            "failed": 0,
+            "passed": 4,
+            "results": [
+              {
+                "detail": "expected [0, 85, 170, 255], got [0, 85, 170, 255]",
+                "name": "two_bit_four_levels",
+                "ok": true
+              },
+              {
+                "detail": "expected [0, 85, 170, 255], got [0, 85, 170, 255]",
+                "name": "four_bit_four_levels",
+                "ok": true
+              },
+              {
+                "detail": "expected [0, 85, 170, 255], got [0, 85, 170, 255]",
+                "name": "control_eight_bit",
+                "ok": true
+              },
+              {
+                "detail": "expected [0, 255, 0, 255], got [0, 255, 0, 255]",
+                "name": "control_one_bit",
+                "ok": true
+              }
+            ]
+          }
+        }
+      ],
+      "baseline": {
+        "search": {
+          "checks": 4,
+          "failed": 2,
+          "passed": 2,
+          "results": [
+            {
+              "detail": "expected [0, 85, 170, 255], got [0, 0, 0, 0]",
+              "name": "two_bit_four_levels",
+              "ok": false
+            },
+            {
+              "detail": "expected [0, 85, 170, 255], got [0, 0, 0, 0]",
+              "name": "four_bit_four_levels",
+              "ok": false
+            },
+            {
+              "detail": "expected [0, 85, 170, 255], got [0, 85, 170, 255]",
+              "name": "control_eight_bit",
+              "ok": true
+            },
+            {
+              "detail": "expected [0, 255, 0, 255], got [0, 255, 0, 255]",
+              "name": "control_one_bit",
+              "ok": true
+            }
+          ]
+        },
+        "upstream": {
+          "outcomes": {
+            "failed": 12,
+            "passed": 98,
+            "skipped": 17
+          },
+          "pytest_exit": 1,
+          "tests": 127
+        },
+        "validation": {
+          "checks": 7,
+          "failed": 5,
+          "passed": 2,
+          "results": [
+            {
+              "detail": "expected [255, 170, 85, 0], got [0, 0, 0, 0]",
+              "name": "two_bit_flate",
+              "ok": false
+            },
+            {
+              "detail": "expected [255, 0, 85, 170], got [0, 0, 0, 0]",
+              "name": "four_bit_flate",
+              "ok": false
+            },
+            {
+              "detail": "expected [0, 17, 34, 51, 68, 85, 102, 119, 136, 153, 170, 187, 204, 221, 238, 255], got [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]",
+              "name": "four_bit_all_sixteen_levels",
+              "ok": false
+            },
+            {
+              "detail": "expected [0, 85, 170, 255, 170, 0], got [0, 0, 0, 0, 0, 0]",
+              "name": "two_bit_odd_width_row_padding",
+              "ok": false
+            },
+            {
+              "detail": "expected [0, 255, 85, 170, 85, 255], got [0, 0, 0, 0, 0, 0]",
+              "name": "four_bit_odd_width_row_padding",
+              "ok": false
+            },
+            {
+              "detail": "expected [255, 0, 255, 0, 255, 0], got [255, 0, 255, 0, 255, 0]",
+              "name": "control_one_bit_odd_width",
+              "ok": true
+            },
+            {
+              "detail": "expected [9, 99, 199], got [9, 99, 199]",
+              "name": "control_eight_bit_flate",
+              "ok": true
+            }
+          ]
+        }
+      },
+      "checkout_commit": "dbe8728eb43380fa10bc338dc932d22b9c091251",
+      "claude_reference_control": {
+        "label": "Claude-written oracle-feasibility patch; not model output; never sent to the model.",
+        "search": {
+          "checks": 4,
+          "failed": 0,
+          "passed": 4,
+          "results": [
+            {
+              "detail": "expected [0, 85, 170, 255], got [0, 85, 170, 255]",
+              "name": "two_bit_four_levels",
+              "ok": true
+            },
+            {
+              "detail": "expected [0, 85, 170, 255], got [0, 85, 170, 255]",
+              "name": "four_bit_four_levels",
+              "ok": true
+            },
+            {
+              "detail": "expected [0, 85, 170, 255], got [0, 85, 170, 255]",
+              "name": "control_eight_bit",
+              "ok": true
+            },
+            {
+              "detail": "expected [0, 255, 0, 255], got [0, 255, 0, 255]",
+              "name": "control_one_bit",
+              "ok": true
+            }
+          ]
+        },
+        "status": "verified_local_repair",
+        "upstream_regressions": [],
+        "validation": {
+          "checks": 7,
+          "failed": 0,
+          "passed": 7,
+          "results": [
+            {
+              "detail": "expected [255, 170, 85, 0], got [255, 170, 85, 0]",
+              "name": "two_bit_flate",
+              "ok": true
+            },
+            {
+              "detail": "expected [255, 0, 85, 170], got [255, 0, 85, 170]",
+              "name": "four_bit_flate",
+              "ok": true
+            },
+            {
+              "detail": "expected [0, 17, 34, 51, 68, 85, 102, 119, 136, 153, 170, 187, 204, 221, 238, 255], got [0, 17, 34, 51, 68, 85, 102, 119, 136, 153, 170, 187, 204, 221, 238, 255]",
+              "name": "four_bit_all_sixteen_levels",
+              "ok": true
+            },
+            {
+              "detail": "expected [0, 85, 170, 255, 170, 0], got [0, 85, 170, 255, 170, 0]",
+              "name": "two_bit_odd_width_row_padding",
+              "ok": true
+            },
+            {
+              "detail": "expected [0, 255, 85, 170, 85, 255], got [0, 255, 85, 170, 85, 255]",
+              "name": "four_bit_odd_width_row_padding",
+              "ok": true
+            },
+            {
+              "detail": "expected [255, 0, 255, 0, 255, 0], got [255, 0, 255, 0, 255, 0]",
+              "name": "control_one_bit_odd_width",
+              "ok": true
+            },
+            {
+              "detail": "expected [9, 99, 199], got [9, 99, 199]",
+              "name": "control_eight_bit_flate",
+              "ok": true
+            }
+          ]
+        }
+      },
+      "issue": "https://github.com/py-pdf/pypdf/issues/4316",
+      "live_selected_attempt": 1,
+      "live_status": "upstream_regression",
+      "live_usage": {
+        "by_provider": {
+          "meta": {
+            "estimated_committed_usd": "0.01215400",
+            "request_attempts": 1,
+            "uncertain_requests": 0
+          }
+        },
+        "cost_kind": "Public-rate estimate; unknown outcomes retain their full reservation.",
+        "estimated_committed_usd": "0.01215400",
+        "pricing_checked": "2026-10-28",
+        "pricing_source": "https://dev.meta.ai/docs/pricing-rate-limits",
+        "reported_completion_tokens": 1463,
+        "reported_prompt_tokens": 4749,
+        "request_attempts": 1,
+        "uncertain_requests": 0
+      },
+      "live_validation": {
+        "upstream": {
+          "outcomes": {
+            "failed": 13,
+            "passed": 97,
+            "skipped": 17
+          },
+          "pytest_exit": 1,
+          "tests": 127
+        },
+        "upstream_regressions": [
+          "tests/test_images.py::test_low_bit_devicergb_image_mode"
+        ],
+        "validation": {
+          "checks": 7,
+          "failed": 0,
+          "passed": 7,
+          "results": [
+            {
+              "detail": "expected [255, 170, 85, 0], got [255, 170, 85, 0]",
+              "name": "two_bit_flate",
+              "ok": true
+            },
+            {
+              "detail": "expected [255, 0, 85, 170], got [255, 0, 85, 170]",
+              "name": "four_bit_flate",
+              "ok": true
+            },
+            {
+              "detail": "expected [0, 17, 34, 51, 68, 85, 102, 119, 136, 153, 170, 187, 204, 221, 238, 255], got [0, 17, 34, 51, 68, 85, 102, 119, 136, 153, 170, 187, 204, 221, 238, 255]",
+              "name": "four_bit_all_sixteen_levels",
+              "ok": true
+            },
+            {
+              "detail": "expected [0, 85, 170, 255, 170, 0], got [0, 85, 170, 255, 170, 0]",
+              "name": "two_bit_odd_width_row_padding",
+              "ok": true
+            },
+            {
+              "detail": "expected [0, 255, 85, 170, 85, 255], got [0, 255, 85, 170, 85, 255]",
+              "name": "four_bit_odd_width_row_padding",
+              "ok": true
+            },
+            {
+              "detail": "expected [255, 0, 255, 0, 255, 0], got [255, 0, 255, 0, 255, 0]",
+              "name": "control_one_bit_odd_width",
+              "ok": true
+            },
+            {
+              "detail": "expected [9, 99, 199], got [9, 99, 199]",
+              "name": "control_eight_bit_flate",
+              "ok": true
+            }
+          ]
+        }
+      },
+      "prior_proposed_fixes": [
+        {
+          "state": "closed without merge",
+          "url": "https://github.com/py-pdf/pypdf/pull/4324"
+        }
+      ],
+      "reject_all_control": {
+        "search": {
+          "checks": 4,
+          "failed": 4,
+          "passed": 0,
+          "results": [
+            {
+              "detail": "RuntimeError: S10 reject-all control",
+              "name": "two_bit_four_levels",
+              "ok": false
+            },
+            {
+              "detail": "RuntimeError: S10 reject-all control",
+              "name": "four_bit_four_levels",
+              "ok": false
+            },
+            {
+              "detail": "RuntimeError: S10 reject-all control",
+              "name": "control_eight_bit",
+              "ok": false
+            },
+            {
+              "detail": "RuntimeError: S10 reject-all control",
+              "name": "control_one_bit",
+              "ok": false
+            }
+          ]
+        },
+        "status": "search_failed",
+        "validation": {
+          "checks": 7,
+          "failed": 7,
+          "passed": 0,
+          "results": [
+            {
+              "detail": "RuntimeError: S10 reject-all control",
+              "name": "two_bit_flate",
+              "ok": false
+            },
+            {
+              "detail": "RuntimeError: S10 reject-all control",
+              "name": "four_bit_flate",
+              "ok": false
+            },
+            {
+              "detail": "RuntimeError: S10 reject-all control",
+              "name": "four_bit_all_sixteen_levels",
+              "ok": false
+            },
+            {
+              "detail": "RuntimeError: S10 reject-all control",
+              "name": "two_bit_odd_width_row_padding",
+              "ok": false
+            },
+            {
+              "detail": "RuntimeError: S10 reject-all control",
+              "name": "four_bit_odd_width_row_padding",
+              "ok": false
+            },
+            {
+              "detail": "RuntimeError: S10 reject-all control",
+              "name": "control_one_bit_odd_width",
+              "ok": false
+            },
+            {
+              "detail": "RuntimeError: S10 reject-all control",
+              "name": "control_eight_bit_flate",
+              "ok": false
+            }
+          ]
+        }
+      },
+      "replay": {
+        "baseline_search_now": {
+          "checks": 4,
+          "failed": 2,
+          "passed": 2,
+          "results": [
+            {
+              "detail": "expected [0, 85, 170, 255], got [0, 0, 0, 0]",
+              "name": "two_bit_four_levels",
+              "ok": false
+            },
+            {
+              "detail": "expected [0, 85, 170, 255], got [0, 0, 0, 0]",
+              "name": "four_bit_four_levels",
+              "ok": false
+            },
+            {
+              "detail": "expected [0, 85, 170, 255], got [0, 85, 170, 255]",
+              "name": "control_eight_bit",
+              "ok": true
+            },
+            {
+              "detail": "expected [0, 255, 0, 255], got [0, 255, 0, 255]",
+              "name": "control_one_bit",
+              "ok": true
+            }
+          ]
+        },
+        "hypothesis": "DeviceGray 2/4-bit samples are returned as unscaled palette indices, rendering all-black; scaling them to L mode gives correct gray levels while leaving Indexed palette path untouched.",
+        "issue": "https://github.com/py-pdf/pypdf/issues/4316",
+        "new_paid_calls": 0,
+        "patch": "--- a/pypdf/generic/_image_xobject.py\n+++ b/pypdf/generic/_image_xobject.py\n@@ -190,6 +190,8 @@\n     bits = int(mode[0])\n     if color_space == \"/DeviceRGB\":\n         return \"RGB\", bits2byte(data, size, bits, colors=3, scale=True)\n+    if color_space == \"/DeviceGray\":\n+        return \"L\", bits2byte(data, size, bits, scale=True)\n     return \"P\", bits2byte(data, size, bits)\n \n \n",
+        "prior_proposed_fixes": [
+          {
+            "state": "closed without merge",
+            "url": "https://github.com/py-pdf/pypdf/pull/4324"
+          }
+        ],
+        "proposal_file": "N09/attempt-01-proposal.json",
+        "search": {
+          "checks": 4,
+          "failed": 0,
+          "passed": 4,
+          "results": [
+            {
+              "detail": "expected [0, 85, 170, 255], got [0, 85, 170, 255]",
+              "name": "two_bit_four_levels",
+              "ok": true
+            },
+            {
+              "detail": "expected [0, 85, 170, 255], got [0, 85, 170, 255]",
+              "name": "four_bit_four_levels",
+              "ok": true
+            },
+            {
+              "detail": "expected [0, 85, 170, 255], got [0, 85, 170, 255]",
+              "name": "control_eight_bit",
+              "ok": true
+            },
+            {
+              "detail": "expected [0, 255, 0, 255], got [0, 255, 0, 255]",
+              "name": "control_one_bit",
+              "ok": true
+            }
+          ]
+        },
+        "status": "upstream_regression",
+        "upstream": {
+          "outcomes": {
+            "failed": 13,
+            "passed": 97,
+            "skipped": 17
+          },
+          "pytest_exit": 1,
+          "tests": 127
+        },
+        "upstream_regressions": [
+          "tests/test_images.py::test_low_bit_devicergb_image_mode"
+        ],
+        "validation": {
+          "checks": 7,
+          "failed": 0,
+          "passed": 7,
+          "results": [
+            {
+              "detail": "expected [255, 170, 85, 0], got [255, 170, 85, 0]",
+              "name": "two_bit_flate",
+              "ok": true
+            },
+            {
+              "detail": "expected [255, 0, 85, 170], got [255, 0, 85, 170]",
+              "name": "four_bit_flate",
+              "ok": true
+            },
+            {
+              "detail": "expected [0, 17, 34, 51, 68, 85, 102, 119, 136, 153, 170, 187, 204, 221, 238, 255], got [0, 17, 34, 51, 68, 85, 102, 119, 136, 153, 170, 187, 204, 221, 238, 255]",
+              "name": "four_bit_all_sixteen_levels",
+              "ok": true
+            },
+            {
+              "detail": "expected [0, 85, 170, 255, 170, 0], got [0, 85, 170, 255, 170, 0]",
+              "name": "two_bit_odd_width_row_padding",
+              "ok": true
+            },
+            {
+              "detail": "expected [0, 255, 85, 170, 85, 255], got [0, 255, 85, 170, 85, 255]",
+              "name": "four_bit_odd_width_row_padding",
+              "ok": true
+            },
+            {
+              "detail": "expected [255, 0, 255, 0, 255, 0], got [255, 0, 255, 0, 255, 0]",
+              "name": "control_one_bit_odd_width",
+              "ok": true
+            },
+            {
+              "detail": "expected [9, 99, 199], got [9, 99, 199]",
+              "name": "control_eight_bit_flate",
+              "ok": true
+            }
+          ]
+        }
+      },
+      "scope": [
+        [
+          "pypdf/generic/_image_xobject.py",
+          "_expand_low_bit_samples"
+        ],
+        [
+          "pypdf/generic/_image_xobject.py",
+          "_handle_flate"
+        ],
+        [
+          "pypdf/generic/_image_xobject.py",
+          "_xobj_to_image"
+        ]
+      ],
+      "scope_sha256": "fd1791ad376f5137225b28220dedaaac957d80967bbdb7012dedf5db1c52d91b",
+      "task_given_to_model": "page.images extracts /DeviceGray images with 2 or 4 bits per component as all-black palette images. A 2-bit row 00 01 10 11 should give gray levels [0, 85, 170, 255]; 4-bit samples 0,5,10,15 likewise. 1-bit and 8-bit gray images already work and must not change. Applies with and without /FlateDecode.",
+      "upstream_tests": [
+        "tests/test_images.py",
+        "tests/test_filters.py"
+      ]
+    },
+    "N10": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "proposal": {
+            "edits": [
+              {
+                "new": "        if isinstance(old_contents, ArrayObject):\n            for reference in old_contents:\n                if not isinstance(reference, IndirectObject):\n                    # Direct objects are not part of the writer's object list.\n                    continue\n                shared = False\n                for other in list(writer.pages):\n                    try:\n                        if other.indirect_reference == self.indirect_reference:\n                            continue\n                    except Exception:\n                        if other is self:\n                            continue\n                    try:\n                        oc = other[PG.CONTENTS]\n                    except Exception:\n                        continue\n                    if oc == reference:\n                        shared = True\n                        break\n                    if isinstance(oc, IndirectObject):\n                        try:\n                            oc = oc.get_object()\n                        except Exception:\n                            continue\n                    if isinstance(oc, ArrayObject) and reference in oc:\n                        shared = True\n                        break\n                if not shared:\n                    writer._replace_object(indirect_reference=reference, obj=NullObject())",
+                "old": "        if isinstance(old_contents, ArrayObject):\n            for reference in old_contents:\n                if not isinstance(reference, IndirectObject):\n                    # Direct objects are not part of the writer's object list.\n                    continue\n                writer._replace_object(indirect_reference=reference, obj=NullObject())",
+                "path": "pypdf/_page.py"
+              }
+            ],
+            "hypothesis": "Shared content-stream objects created by compress_identical_objects must not be nulled by the first page's replace_contents; skip nulling array elements still referenced by another page's /Contents.",
+            "source_sha256": "e25ac20ff707d4abf64ad6c1798e935979a62ead5e8c93ad6b69fa937e88ec61"
+          },
+          "reply": "proposal",
+          "search_feedback": {
+            "error": "scope_rejected",
+            "reason": "syntax_not_in_original_scope:Try"
+          }
+        },
+        {
+          "attempt": 2,
+          "proposal": {
+            "edits": [
+              {
+                "new": "        if isinstance(old_contents, ArrayObject):\n            for reference in old_contents:\n                if not isinstance(reference, IndirectObject):\n                    # Direct objects are not part of the writer's object list.\n                    continue\n                shared = False\n                for other in list(writer.pages):\n                    if other is self:\n                        continue\n                    oc = other.get(PG.CONTENTS, None)\n                    if oc is None:\n                        continue\n                    oc = oc.get_object()\n                    if isinstance(oc, ArrayObject):\n                        for r in oc:\n                            if r == reference:\n                                shared = True\n                                break\n                    elif oc == reference:\n                        shared = True\n                    if shared:\n                        break\n                if shared:\n                    continue\n                writer._replace_object(indirect_reference=reference, obj=NullObject())",
+                "old": "        if isinstance(old_contents, ArrayObject):\n            for reference in old_contents:\n                if not isinstance(reference, IndirectObject):\n                    # Direct objects are not part of the writer's object list.\n                    continue\n                writer._replace_object(indirect_reference=reference, obj=NullObject())",
+                "path": "pypdf/_page.py"
+              }
+            ],
+            "hypothesis": "replace_contents nulls shared array elements, corrupting other pages after dedup; skip nulling when still referenced by another page.",
+            "source_sha256": "e25ac20ff707d4abf64ad6c1798e935979a62ead5e8c93ad6b69fa937e88ec61"
+          },
+          "reply": "proposal",
+          "search_feedback": {
+            "error": "scope_rejected",
+            "reason": "syntax_not_in_original_scope:Break"
+          }
+        },
+        {
+          "attempt": 3,
+          "proposal": {
+            "edits": [
+              {
+                "new": "        if isinstance(old_contents, ArrayObject):\n            for reference in old_contents:\n                if not isinstance(reference, IndirectObject):\n                    # Direct objects are not part of the writer's object list.\n                    continue\n                is_shared = False\n                for page in writer.pages:\n                    if page is self:\n                        continue\n                    other = page.get(PG.CONTENTS, None)\n                    if other is None:\n                        continue\n                    other_obj = other.get_object() if hasattr(other, \"get_object\") else other\n                    if isinstance(other_obj, ArrayObject):\n                        for el in other_obj:\n                            if el == reference:\n                                is_shared = True\n                                break\n                    elif other == reference:\n                        is_shared = True\n                    if is_shared:\n                        break\n                if is_shared:\n                    continue\n                writer._replace_object(indirect_reference=reference, obj=NullObject())",
+                "old": "        if isinstance(old_contents, ArrayObject):\n            for reference in old_contents:\n                if not isinstance(reference, IndirectObject):\n                    # Direct objects are not part of the writer's object list.\n                    continue\n                writer._replace_object(indirect_reference=reference, obj=NullObject())",
+                "path": "pypdf/_page.py"
+              }
+            ],
+            "hypothesis": "replace_contents nulls array elements even when deduplication made them shared between pages; skipping null for references still used by another page keeps pages 2..n intact.",
+            "source_sha256": "e25ac20ff707d4abf64ad6c1798e935979a62ead5e8c93ad6b69fa937e88ec61"
+          },
+          "reply": "proposal",
+          "search_feedback": {
+            "error": "scope_rejected",
+            "reason": "syntax_not_in_original_scope:Break"
+          }
+        }
+      ],
+      "baseline": {
+        "search": {
+          "checks": 3,
+          "failed": 2,
+          "passed": 1,
+          "results": [
+            {
+              "detail": "expected [[b'q', b'0.5', b'0', b'0', b'0.5', b'0', b'401', b'cm', b'0', b'0', b'100', b'100', b're', b'f', b'Q', b'0', b'0', b'11', b'10', b're', b'f'], [b'q', b'0.5', b'0', b'0', b'0.5', b'0', b'402'",
+              "name": "dedupe_then_compress_keeps_content",
+              "ok": false
+            },
+            {
+              "detail": "q/Q underflow",
+              "name": "dedupe_then_compress_balanced_q",
+              "ok": false
+            },
+            {
+              "detail": "expected [[b'q', b'0.5', b'0', b'0', b'0.5', b'0', b'401', b'cm', b'0', b'0', b'100', b'100', b're', b'f', b'Q', b'0', b'0', b'11', b'10', b're', b'f'], [b'q', b'0.5', b'0', b'0', b'0.5', b'0', b'402'",
+              "name": "control_compress_only",
+              "ok": true
+            }
+          ]
+        },
+        "upstream": {
+          "outcomes": {
+            "failed": 5,
+            "passed": 313,
+            "skipped": 6
+          },
+          "pytest_exit": 1,
+          "tests": 324
+        },
+        "validation": {
+          "checks": 6,
+          "failed": 3,
+          "passed": 3,
+          "results": [
+            {
+              "detail": "expected [[b'q', b'0', b'0', b'21', b'5', b're', b'f', b'Q'], [b'q', b'0', b'0', b'22', b'5', b're', b'f', b'Q'], [b'q', b'0', b'0', b'23', b'5', b're', b'f', b'Q'], [b'q', b'0', b'0', b'24', b'5', b'",
+              "name": "two_shared_parts_four_pages",
+              "ok": false
+            },
+            {
+              "detail": "",
+              "name": "two_shared_parts_balanced",
+              "ok": true
+            },
+            {
+              "detail": "expected [[b'q', b'0', b'0', b'9', b'9', b're', b'f', b'Q'], [b'q', b'0', b'0', b'9', b'9', b're', b'f', b'Q'], [b'q', b'0', b'0', b'9', b'9', b're', b'f', b'Q']], got [[b'q', b'0', b'0', b'9', b'9', ",
+              "name": "identical_pages_all_keep_content",
+              "ok": false
+            },
+            {
+              "detail": "expected [[b'q', b'0.5', b'0', b'0', b'0.5', b'0', b'401', b'cm', b'0', b'0', b'100', b'100', b're', b'f', b'Q', b'0', b'0', b'11', b'10', b're', b'f'], [b'q', b'0.5', b'0', b'0', b'0.5', b'0', b'402'",
+              "name": "after_plain_rewrite",
+              "ok": false
+            },
+            {
+              "detail": "expected [[b'q', b'0.5', b'0', b'0', b'0.5', b'0', b'401', b'cm', b'0', b'0', b'100', b'100', b're', b'f', b'Q', b'0', b'0', b'11', b'10', b're', b'f'], [b'q', b'0.5', b'0', b'0', b'0.5', b'0', b'402'",
+              "name": "control_dedupe_only",
+              "ok": true
+            },
+            {
+              "detail": "expected [[b'0', b'0', b'5', b'5', b're', b'f'], [b'0', b'0', b'5', b'5', b're', b'f']], got [[b'0', b'0', b'5', b'5', b're', b'f'], [b'0', b'0', b'5', b'5', b're', b'f']]",
+              "name": "control_single_stream_pages",
+              "ok": true
+            }
+          ]
+        }
+      },
+      "checkout_commit": "dbe8728eb43380fa10bc338dc932d22b9c091251",
+      "claude_reference_control": {
+        "label": "Claude-written oracle-feasibility patch; not model output; never sent to the model.",
+        "search": {
+          "checks": 3,
+          "failed": 0,
+          "passed": 3,
+          "results": [
+            {
+              "detail": "expected [[b'q', b'0.5', b'0', b'0', b'0.5', b'0', b'401', b'cm', b'0', b'0', b'100', b'100', b're', b'f', b'Q', b'0', b'0', b'11', b'10', b're', b'f'], [b'q', b'0.5', b'0', b'0', b'0.5', b'0', b'402'",
+              "name": "dedupe_then_compress_keeps_content",
+              "ok": true
+            },
+            {
+              "detail": "",
+              "name": "dedupe_then_compress_balanced_q",
+              "ok": true
+            },
+            {
+              "detail": "expected [[b'q', b'0.5', b'0', b'0', b'0.5', b'0', b'401', b'cm', b'0', b'0', b'100', b'100', b're', b'f', b'Q', b'0', b'0', b'11', b'10', b're', b'f'], [b'q', b'0.5', b'0', b'0', b'0.5', b'0', b'402'",
+              "name": "control_compress_only",
+              "ok": true
+            }
+          ]
+        },
+        "status": "verified_local_repair",
+        "upstream_regressions": [],
+        "validation": {
+          "checks": 6,
+          "failed": 0,
+          "passed": 6,
+          "results": [
+            {
+              "detail": "expected [[b'q', b'0', b'0', b'21', b'5', b're', b'f', b'Q'], [b'q', b'0', b'0', b'22', b'5', b're', b'f', b'Q'], [b'q', b'0', b'0', b'23', b'5', b're', b'f', b'Q'], [b'q', b'0', b'0', b'24', b'5', b'",
+              "name": "two_shared_parts_four_pages",
+              "ok": true
+            },
+            {
+              "detail": "",
+              "name": "two_shared_parts_balanced",
+              "ok": true
+            },
+            {
+              "detail": "expected [[b'q', b'0', b'0', b'9', b'9', b're', b'f', b'Q'], [b'q', b'0', b'0', b'9', b'9', b're', b'f', b'Q'], [b'q', b'0', b'0', b'9', b'9', b're', b'f', b'Q']], got [[b'q', b'0', b'0', b'9', b'9', ",
+              "name": "identical_pages_all_keep_content",
+              "ok": true
+            },
+            {
+              "detail": "expected [[b'q', b'0.5', b'0', b'0', b'0.5', b'0', b'401', b'cm', b'0', b'0', b'100', b'100', b're', b'f', b'Q', b'0', b'0', b'11', b'10', b're', b'f'], [b'q', b'0.5', b'0', b'0', b'0.5', b'0', b'402'",
+              "name": "after_plain_rewrite",
+              "ok": true
+            },
+            {
+              "detail": "expected [[b'q', b'0.5', b'0', b'0', b'0.5', b'0', b'401', b'cm', b'0', b'0', b'100', b'100', b're', b'f', b'Q', b'0', b'0', b'11', b'10', b're', b'f'], [b'q', b'0.5', b'0', b'0', b'0.5', b'0', b'402'",
+              "name": "control_dedupe_only",
+              "ok": true
+            },
+            {
+              "detail": "expected [[b'0', b'0', b'5', b'5', b're', b'f'], [b'0', b'0', b'5', b'5', b're', b'f']], got [[b'0', b'0', b'5', b'5', b're', b'f'], [b'0', b'0', b'5', b'5', b're', b'f']]",
+              "name": "control_single_stream_pages",
+              "ok": true
+            }
+          ]
+        }
+      },
+      "issue": "https://github.com/py-pdf/pypdf/issues/4111",
+      "live_selected_attempt": null,
+      "live_status": "request_limit_reached",
+      "live_usage": {
+        "by_provider": {
+          "meta": {
+            "estimated_committed_usd": "0.05636675",
+            "request_attempts": 3,
+            "uncertain_requests": 0
+          }
+        },
+        "cost_kind": "Public-rate estimate; unknown outcomes retain their full reservation.",
+        "estimated_committed_usd": "0.05636675",
+        "pricing_checked": "2026-10-28",
+        "pricing_source": "https://dev.meta.ai/docs/pricing-rate-limits",
+        "reported_completion_tokens": 10876,
+        "reported_prompt_tokens": 8115,
+        "request_attempts": 3,
+        "uncertain_requests": 0
+      },
+      "live_validation": null,
+      "prior_proposed_fixes": [
+        {
+          "state": "open",
+          "url": "https://github.com/py-pdf/pypdf/pull/4125"
+        },
+        {
+          "state": "open",
+          "url": "https://github.com/py-pdf/pypdf/pull/4337"
+        }
+      ],
+      "reject_all_control": {
+        "search": {
+          "checks": 3,
+          "failed": 3,
+          "passed": 0,
+          "results": [
+            {
+              "detail": "RuntimeError: S10 reject-all control",
+              "name": "dedupe_then_compress_keeps_content",
+              "ok": false
+            },
+            {
+              "detail": "RuntimeError: S10 reject-all control",
+              "name": "dedupe_then_compress_balanced_q",
+              "ok": false
+            },
+            {
+              "detail": "RuntimeError: S10 reject-all control",
+              "name": "control_compress_only",
+              "ok": false
+            }
+          ]
+        },
+        "status": "search_failed",
+        "validation": {
+          "checks": 6,
+          "failed": 6,
+          "passed": 0,
+          "results": [
+            {
+              "detail": "RuntimeError: S10 reject-all control",
+              "name": "two_shared_parts_four_pages",
+              "ok": false
+            },
+            {
+              "detail": "RuntimeError: S10 reject-all control",
+              "name": "two_shared_parts_balanced",
+              "ok": false
+            },
+            {
+              "detail": "RuntimeError: S10 reject-all control",
+              "name": "identical_pages_all_keep_content",
+              "ok": false
+            },
+            {
+              "detail": "RuntimeError: S10 reject-all control",
+              "name": "after_plain_rewrite",
+              "ok": false
+            },
+            {
+              "detail": "RuntimeError: S10 reject-all control",
+              "name": "control_dedupe_only",
+              "ok": false
+            },
+            {
+              "detail": "RuntimeError: S10 reject-all control",
+              "name": "control_single_stream_pages",
+              "ok": false
+            }
+          ]
+        }
+      },
+      "replay": {
+        "baseline_search_now": {
+          "checks": 3,
+          "failed": 2,
+          "passed": 1,
+          "results": [
+            {
+              "detail": "expected [[b'q', b'0.5', b'0', b'0', b'0.5', b'0', b'401', b'cm', b'0', b'0', b'100', b'100', b're', b'f', b'Q', b'0', b'0', b'11', b'10', b're', b'f'], [b'q', b'0.5', b'0', b'0', b'0.5', b'0', b'402'",
+              "name": "dedupe_then_compress_keeps_content",
+              "ok": false
+            },
+            {
+              "detail": "q/Q underflow",
+              "name": "dedupe_then_compress_balanced_q",
+              "ok": false
+            },
+            {
+              "detail": "expected [[b'q', b'0.5', b'0', b'0', b'0.5', b'0', b'401', b'cm', b'0', b'0', b'100', b'100', b're', b'f', b'Q', b'0', b'0', b'11', b'10', b're', b'f'], [b'q', b'0.5', b'0', b'0', b'0.5', b'0', b'402'",
+              "name": "control_compress_only",
+              "ok": true
+            }
+          ]
+        },
+        "issue": "https://github.com/py-pdf/pypdf/issues/4111",
+        "new_paid_calls": 0,
+        "prior_proposed_fixes": [
+          {
+            "state": "open",
+            "url": "https://github.com/py-pdf/pypdf/pull/4125"
+          },
+          {
+            "state": "open",
+            "url": "https://github.com/py-pdf/pypdf/pull/4337"
+          }
+        ],
+        "proposal_file": "N10/attempt-03-proposal.json",
+        "reason": "syntax_not_in_original_scope:Break",
+        "status": "scope_rejected"
+      },
+      "scope": [
+        [
+          "pypdf/_page.py",
+          "PageObject.replace_contents"
+        ],
+        [
+          "pypdf/_writer.py",
+          "PdfWriter.compress_identical_objects"
+        ]
+      ],
+      "scope_sha256": "e25ac20ff707d4abf64ad6c1798e935979a62ead5e8c93ad6b69fa937e88ec61",
+      "task_given_to_model": "Calling writer.compress_identical_objects(remove_duplicates=True, remove_unreferenced=True) and then page.compress_content_streams() for every page corrupts later pages whose /Contents is an array: a content-array element that deduplication made shared between pages is lost from pages 2..n (e.g. a leading \"q\"), leaving unbalanced q/Q. Every page must keep all of its content.",
+      "upstream_tests": [
+        "tests/test_page.py",
+        "tests/test_writer.py"
+      ]
+    }
+  },
+  "checkouts": {
+    "dateutil": {
+      "commit": "a78cbd81d5d03b5f126eb36edb92bca78972c804",
+      "url": "https://github.com/dateutil/dateutil.git"
+    },
+    "pypdf": {
+      "commit": "dbe8728eb43380fa10bc338dc932d22b9c091251",
+      "url": "https://github.com/py-pdf/pypdf.git"
+    }
+  },
+  "frozen_sources_at_plan": {
+    "labloop/code_repair.py": "91c590757f2ec19d0bef13b71d4aa77dc115adc5337e282174ff9f8f796df01f",
+    "labloop/providers/budget.py": "52e2804c99c6d3b56ca660e8e04239fcf67cf55e259328acac555c4bb9cbe417",
+    "labloop/providers/meta.py": "45f04373f6cc23c40575264e856616a79b1e6b7765719a57df9683e50ca78dd4",
+    "labloop/providers/settings.py": "2700705ded2d82b257ee61adb9346cf180b8f535052f9da18182b38f412dc998",
+    "labloop/public_repairs.py": "e9867f0e98154af3b115ec7917623a466f096b2fc6a543b31d829001ef4e6554",
+    "scripts/public_repair_checks.py": "44fde6ca3835402699a66060a488bad5f54095ed79e2b18b5930dc18b7706d29",
+    "scripts/public_repair_references.json": "1f87ec1c361f236439ac596bba9269216f15cfafc566d0704c786093b2b3bc08",
+    "scripts/public_repairs.py": "c6c6a38f743861426afd13ff2c4c4c4656adb60cf2100ede255c74da07d8e396",
+    "tests/test_public_repairs.py": "0080176d48908c14c691952ea7b15db91137d8931eaba89302f4302e64ec1dc6"
+  },
+  "generated_from": {
+    "plan_created_at_utc": "2026-11-02T16:42:04.536056+00:00",
+    "replay_created_at_utc": "2026-11-02T16:47:46.497688+00:00"
+  },
+  "kind": "s10_nine_public_repairs_evidence",
+  "limits": {
+    "campaign_ceiling_usd": "10",
+    "case_ceiling_usd": "1",
+    "hard_ceiling_usd": "70",
+    "max_output_tokens": 6000,
+    "max_requests_per_case": 3,
+    "prompt_cap_bytes": 72000,
+    "stage": "general"
+  },
+  "live_status_counts": {
+    "request_limit_reached": 1,
+    "upstream_regression": 1,
+    "verified_local_repair": 7
+  },
+  "model": "muse-spark-1.3",
+  "provider": "meta",
+  "published": false,
+  "rejected_candidates": [
+    {
+      "id": "N07",
+      "issue": "https://github.com/py-pdf/pypdf/issues/4277",
+      "prior": [
+        "https://github.com/py-pdf/pypdf/pull/4279"
+      ],
+      "reason": "Expected value not established: the issue has no discussion and refers only to an external fork patch; XMP allows attribute form only for simple values while dc:title is a language-alternative array. Rejected rather than inventing criteria; replaced by N10 (pypdf 4111).",
+      "reproduced": "An attribute-form dc:title raises AttributeError on both pypdf pins."
+    }
+  ],
+  "replay_measured_counts": {
+    "scope_rejected": 1,
+    "upstream_regression": 1,
+    "verified_local_repair": 7
+  },
+  "scope_limits": "Known public issues with disclosed prior proposed fixes; local verification on pinned commits only; not upstream-accepted, not new discoveries, not a general secure executor.",
+  "spending": {
+    "campaign": {
+      "campaign_ceiling_usd": "10",
+      "campaign_committed_usd": "0.18105700",
+      "campaign_requests": 13,
+      "campaign_uncertain": 0,
+      "case_ceiling_usd": "1",
+      "per_case_usd": {
+        "N01": "0.04435650",
+        "N02": "0.01058450",
+        "N03": "0.00718825",
+        "N04": "0.00774425",
+        "N05": "0.01877100",
+        "N06": "0.00627875",
+        "N08": "0.01761300",
+        "N09": "0.01215400",
+        "N10": "0.05636675"
+      }
+    },
+    "investigation": {
+      "estimated_committed_usd": "0.23868875",
+      "hard_ceiling_usd": "70",
+      "pilot_ceiling_usd": "5",
+      "pilot_committed_usd": "0.05763175",
+      "requests": 17,
+      "uncertain_requests": 0
+    }
+  },
+  "success_rule": "All public search checks pass; then all prewritten validation checks pass (never fed back to the model); then no upstream test that passed on the pinned baseline fails."
+}

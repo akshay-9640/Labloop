@@ -1,0 +1,227 @@
+{
+  "kind": "nine_additional_public_repair_candidates_not_results",
+  "researched_at_utc": "2026-11-02T16:15:25.596523+00:00",
+  "timezone": "America/New_York",
+  "owner": "User-selected external Claude tool",
+  "head_snapshots": {
+    "dateutil_head": {
+      "sha": "a78cbd81d5d03b5f126eb36edb92bca78972c804",
+      "date": "2026-11-01T05:25:00Z"
+    },
+    "pypdf_head": {
+      "sha": "dbe8728eb43380fa10bc338dc932d22b9c091251",
+      "date": "2026-11-02T15:53:48Z"
+    }
+  },
+  "candidates": [
+    {
+      "id": "N01",
+      "repository": "dateutil/dateutil",
+      "issue": 1653,
+      "title": "tz.tzstr rejects valid POSIX TZ strings with a seconds component in the offset (hh:mm:ss)",
+      "url": "https://github.com/dateutil/dateutil/issues/1653",
+      "state_at_lookup": "open",
+      "issue_updated_at": "2026-10-28T22:37:18Z",
+      "status": "research_candidate_not_reproduced_or_solved",
+      "prior_proposed_fixes": [
+        {
+          "number": 1658,
+          "title": "fix: accept a seconds component in a POSIX TZ offset in tzstr",
+          "state": "open",
+          "url": "https://github.com/dateutil/dateutil/pull/1658"
+        },
+        {
+          "number": 1654,
+          "title": "Fix tzstr parsing of TZ offsets with a seconds component",
+          "state": "open",
+          "url": "https://github.com/dateutil/dateutil/pull/1654"
+        }
+      ],
+      "public_input": "Minimal reproduction or input specification in linked report; generate test data locally.",
+      "next_step": "Reproduce on a pinned baseline and write independent regressions before any model request."
+    },
+    {
+      "id": "N02",
+      "repository": "dateutil/dateutil",
+      "issue": 1611,
+      "title": "rrulestr drops TZID when VALUE follows it on DTSTART",
+      "url": "https://github.com/dateutil/dateutil/issues/1611",
+      "state_at_lookup": "open",
+      "issue_updated_at": "2026-10-14T09:06:41Z",
+      "status": "research_candidate_not_reproduced_or_solved",
+      "prior_proposed_fixes": [
+        {
+          "number": 1612,
+          "title": "Fix rrulestr dropping TZID when followed by other parameters (#1611)",
+          "state": "open",
+          "url": "https://github.com/dateutil/dateutil/pull/1612"
+        }
+      ],
+      "public_input": "Minimal reproduction or input specification in linked report; generate test data locally.",
+      "next_step": "Reproduce on a pinned baseline and write independent regressions before any model request."
+    },
+    {
+      "id": "N03",
+      "repository": "dateutil/dateutil",
+      "issue": 1591,
+      "title": "rrulestr(unfold=True) rejects RFC 5545 HTAB-folded recurrence rules",
+      "url": "https://github.com/dateutil/dateutil/issues/1591",
+      "state_at_lookup": "open",
+      "issue_updated_at": "2026-10-02T10:31:35Z",
+      "status": "research_candidate_not_reproduced_or_solved",
+      "prior_proposed_fixes": [
+        {
+          "number": 1592,
+          "title": "Accept tab-folded recurrence rules",
+          "state": "open",
+          "url": "https://github.com/dateutil/dateutil/pull/1592"
+        }
+      ],
+      "public_input": "Minimal reproduction or input specification in linked report; generate test data locally.",
+      "next_step": "Reproduce on a pinned baseline and write independent regressions before any model request."
+    },
+    {
+      "id": "N04",
+      "repository": "dateutil/dateutil",
+      "issue": 1441,
+      "title": "Infinite loop in rrule.py",
+      "url": "https://github.com/dateutil/dateutil/issues/1441",
+      "state_at_lookup": "open",
+      "issue_updated_at": "2025-10-02T19:28:06Z",
+      "status": "research_candidate_not_reproduced_or_solved",
+      "prior_proposed_fixes": [
+        {
+          "number": 1495,
+          "title": "Reject zero rrule intervals",
+          "state": "open",
+          "url": "https://github.com/dateutil/dateutil/pull/1495"
+        },
+        {
+          "number": 1456,
+          "title": "Raise ValueError for rrule interval less than 1",
+          "state": "closed",
+          "url": "https://github.com/dateutil/dateutil/pull/1456"
+        }
+      ],
+      "public_input": "Minimal reproduction or input specification in linked report; generate test data locally.",
+      "next_step": "Reproduce on a pinned baseline and write independent regressions before any model request."
+    },
+    {
+      "id": "N05",
+      "repository": "dateutil/dateutil",
+      "issue": 1588,
+      "title": "rrule: BYDAY mixing plain and ordinal weekdays (e.g. MO,1FR) returns the intersection instead of the union",
+      "url": "https://github.com/dateutil/dateutil/issues/1588",
+      "state_at_lookup": "open",
+      "issue_updated_at": "2026-10-14T04:12:55Z",
+      "status": "research_candidate_not_reproduced_or_solved",
+      "prior_proposed_fixes": [
+        {
+          "number": 1589,
+          "title": "Treat a BYDAY list mixing plain and ordinal weekdays as a union",
+          "state": "open",
+          "url": "https://github.com/dateutil/dateutil/pull/1589"
+        },
+        {
+          "number": 1610,
+          "title": "Fix rrule BYDAY treating mixed plain/ordinal weekdays as an intersection",
+          "state": "closed",
+          "url": "https://github.com/dateutil/dateutil/pull/1610"
+        }
+      ],
+      "public_input": "Minimal reproduction or input specification in linked report; generate test data locally.",
+      "next_step": "Reproduce on a pinned baseline and write independent regressions before any model request."
+    },
+    {
+      "id": "N06",
+      "repository": "py-pdf/pypdf",
+      "issue": 4335,
+      "title": "merge_page() drops the annotations of the merged page if the target page has /Annots null",
+      "url": "https://github.com/py-pdf/pypdf/issues/4335",
+      "state_at_lookup": "open",
+      "issue_updated_at": "2026-11-01T20:39:48Z",
+      "status": "research_candidate_not_reproduced_or_solved",
+      "prior_proposed_fixes": [
+        {
+          "number": 4336,
+          "title": "BUG: Treat /Annots null as missing when merging annotations",
+          "state": "open",
+          "url": "https://github.com/py-pdf/pypdf/pull/4336"
+        }
+      ],
+      "public_input": "Minimal reproduction or input specification in linked report; generate test data locally.",
+      "next_step": "Reproduce on a pinned baseline and write independent regressions before any model request."
+    },
+    {
+      "id": "N07",
+      "repository": "py-pdf/pypdf",
+      "issue": 4277,
+      "title": "XMP: Allow dc:title to be an attribute instead of an element",
+      "url": "https://github.com/py-pdf/pypdf/issues/4277",
+      "state_at_lookup": "open",
+      "issue_updated_at": "2026-10-27T20:00:33Z",
+      "status": "research_candidate_not_reproduced_or_solved",
+      "prior_proposed_fixes": [
+        {
+          "number": 4279,
+          "title": "ROB: Read XMP language-alternative properties stored as attributes",
+          "state": "open",
+          "url": "https://github.com/py-pdf/pypdf/pull/4279"
+        }
+      ],
+      "public_input": "Minimal reproduction or input specification in linked report; generate test data locally.",
+      "next_step": "Reproduce on a pinned baseline and write independent regressions before any model request."
+    },
+    {
+      "id": "N08",
+      "repository": "py-pdf/pypdf",
+      "issue": 4317,
+      "title": "/Indexed images without a filter are extracted as black images",
+      "url": "https://github.com/py-pdf/pypdf/issues/4317",
+      "state_at_lookup": "open",
+      "issue_updated_at": "2026-10-30T07:24:11Z",
+      "status": "research_candidate_not_reproduced_or_solved",
+      "prior_proposed_fixes": [
+        {
+          "number": 4323,
+          "title": "BUG: Apply Indexed lookup table to images without a filter",
+          "state": "closed",
+          "url": "https://github.com/py-pdf/pypdf/pull/4323",
+          "merged": false,
+          "merged_at": null
+        }
+      ],
+      "public_input": "Minimal reproduction or input specification in linked report; generate test data locally.",
+      "next_step": "Reproduce on a pinned baseline and write independent regressions before any model request."
+    },
+    {
+      "id": "N09",
+      "repository": "py-pdf/pypdf",
+      "issue": 4316,
+      "title": "2-bit and 4-bit /DeviceGray images are extracted as black images",
+      "url": "https://github.com/py-pdf/pypdf/issues/4316",
+      "state_at_lookup": "open",
+      "issue_updated_at": "2026-10-31T07:07:22Z",
+      "status": "research_candidate_not_reproduced_or_solved",
+      "prior_proposed_fixes": [
+        {
+          "number": 4324,
+          "title": "BUG: Decode low-bit DeviceGray samples as grayscale",
+          "state": "closed",
+          "url": "https://github.com/py-pdf/pypdf/pull/4324",
+          "merged": false,
+          "merged_at": null
+        }
+      ],
+      "public_input": "Minimal reproduction or input specification in linked report; generate test data locally.",
+      "next_step": "Reproduce on a pinned baseline and write independent regressions before any model request."
+    }
+  ],
+  "new_paid_calls": 0,
+  "api_keys_read": false,
+  "hard_total_investigation_ceiling_usd": "70",
+  "initial_new_campaign_ceiling_usd": "10",
+  "initial_per_case_ceiling_usd": "1",
+  "counting": "Nine distinct new issues; do not count C29/dateutil1508 or C33/pypdf3978 as new cases.",
+  "prior_work": "Known public issues, matching proposed fixes disclosed; proposed patch sources not read during research. No new-discovery or no-prior-fix claim."
+}
