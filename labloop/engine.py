@@ -32,8 +32,11 @@ class RunConfig:
     max_output_tokens: int = 2048
     max_prompt_bytes: int = 24000
     transient_retry_limit: int = 0
+    plateau_patience: int = None
 
     def validate(self):
+        if self.plateau_patience is not None and (type(self.plateau_patience) is not int or self.plateau_patience < 1):
+            raise ValueError("Plateau patience must be a positive integer or None.")
         if type(self.transient_retry_limit) is not int or not 0 <= self.transient_retry_limit <= 2:
             raise ValueError("Transient retry limit must be 0, 1 or 2.")
         if self.transient_retry_limit and self.planner != "auto":
@@ -90,6 +93,33 @@ def best_observation(state):
     return max(eligible, key=lambda o: sign * o["result"][item["name"]]) if eligible else None
 
 
+def verified_improvements(state):
+    """Count observations that set a new best feasible value when they were recorded.
+
+    Feasibility is judged under the state's current constraints, matching
+    best_observation. An improvement is verified because the measurement came
+    from the independent executor/simulator, never from the proposer.
+    """
+    item = objective(state)
+    sign = 1 if item["direction"] == "maximize" else -1
+    best, count = None, 0
+    for observation in sorted(state["observations"], key=lambda o: o["attempt"]):
+        if not feasible(observation, state):
+            continue
+        value = sign * observation["result"][item["name"]]
+        if best is None or value > best:
+            best, count = value, count + 1
+    return count
+
+
+def attempts_since_improvement(state):
+    """Attempts since the attempt that produced the current best feasible value."""
+    best = best_observation(state)
+    if best is None:
+        return state["attempts"]
+    return state["attempts"] - best["attempt"]
+
+
 def observed_target_twice(state):
     if len(state["observations"]) < 2:
         return False
@@ -143,7 +173,7 @@ def advance(store, steps, planner=None, benchmark=None, allow_paid=False):
     recovering = recovering_auth or recovering_response
     if recovering and not (allow_paid or getattr(planner, "allow_paid", False)):
         raise ValueError("Continuing after a rejected provider request requires --allow-paid; no request was sent.")
-    if state["status"] in ("budget_exhausted", "target_observed_twice", "planner_exhausted",
+    if state["status"] in ("budget_exhausted", "target_observed_twice", "planner_exhausted", "plateau_reached",
                            "model_budget_exhausted", "provider_error", "model_stopped") and not recovering:
         return state
     native = scientific(state)
@@ -251,7 +281,10 @@ def advance(store, steps, planner=None, benchmark=None, allow_paid=False):
             state["status"] = "target_observed_twice"
         elif attempt == config["experiment_budget"]:
             state["status"] = "budget_exhausted"
-        if state["status"] in ("target_observed_twice", "budget_exhausted"):
+        elif (config.get("plateau_patience") and best_observation(state) is not None
+              and attempts_since_improvement(state) >= config["plateau_patience"]):
+            state["status"] = "plateau_reached"
+        if state["status"] in ("target_observed_twice", "budget_exhausted", "plateau_reached"):
             events.append({"type": "termination", "attempt": attempt, "reason": state["status"]})
         store.checkpoint(state, events, expected)
         if state["status"] != "paused":
@@ -279,7 +312,11 @@ def report(state):
              "- Objective: " + item["name"] + " [" + item["unit"] + "]",
              "- Target: " + str(state["config"]["target"]),
              "- Model request attempts: " + str(state["model_calls"])
-             + "; estimated committed cost: $" + format(state["model_cost_usd"], ".6f"), "",
+             + "; estimated committed cost: $" + format(state["model_cost_usd"], ".6f"),
+             "- Verified improvements (new best feasible readings): " + str(verified_improvements(state)),
+             "- Estimated model cost per verified improvement: " + (
+                 "$" + format(state["model_cost_usd"] / verified_improvements(state), ".6f")
+                 if verified_improvements(state) and state["model_cost_usd"] > 0 else "n/a"), "",
              "## Best measurement feasible under current constraints", "", "```json", best_text, "```", "",
              "Two target-reaching readings are a smoke-test stopping rule, not statistical confirmation, "
              "proof of an optimum, or evidence of physical-process performance. "
