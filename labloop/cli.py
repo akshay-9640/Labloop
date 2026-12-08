@@ -4,6 +4,7 @@ import sqlite3
 import sys
 from pathlib import Path
 
+from .campaigns import campaign_summary, preset_names
 from .context import build_packet
 from .engine import RunConfig, advance, export_run, new_state
 from .domains import objective
@@ -29,6 +30,11 @@ def show_state(state, events=()):
     item = objective(state)
     print("Target: " + str(state["config"]["target"]) + " " + item["unit"])
     print("Model request attempts: " + str(state["model_calls"]) + "; estimated committed cost: $" + format(state["model_cost_usd"], ".6f"))
+    summary = campaign_summary(state)
+    print("Verified improvements: " + str(summary["verified_improvements"])
+          + "; estimated cost per verified improvement: "
+          + ("$" + format(summary["cost_per_verified_improvement_usd"], ".6f")
+             if summary["cost_per_verified_improvement_usd"] is not None else "n/a"))
     if state["status"] in ("provider_error", "model_budget_exhausted"):
         termination = next((e for e in reversed(events) if e["type"] == "termination"), {})
         if termination.get("details"):
@@ -42,23 +48,35 @@ def main(argv=None):
     commands = parser.add_subparsers(dest="command", required=True)
     run = commands.add_parser("run", help="Start a bounded experimental campaign")
     run.add_argument("--run-dir", required=True)
-    run.add_argument("--steps", type=int, default=8, help="Attempt at most this many additional experiments")
-    run.add_argument("--budget", type=int, default=20, help="Lifetime attempt limit, including failures and rejections")
-    run.add_argument("--seed", type=int, default=7)
+    run.add_argument("--preset", choices=preset_names(),
+                     help="Named campaign preset (see the campaigns command); explicit flags below override it")
+    run.add_argument("--steps", type=int, help="Attempt at most this many additional experiments (default 8, or the preset's steps)")
+    run.add_argument("--budget", type=int, help="Lifetime attempt limit, including failures and rejections (default 20)")
+    run.add_argument("--seed", type=int)
     run.add_argument("--benchmark", choices=["synthetic", "snar"], default="synthetic")
     run.add_argument("--target", type=float, help="Native objective target; defaults: synthetic 0.82, SnAr 6000, unattainable 13000")
-    run.add_argument("--max-waste", type=float, default=0.42)
+    run.add_argument("--max-waste", type=float)
     run.add_argument("--planner", choices=["local-adaptive", "random", "compass-search", "baseten", "fireworks", "meta", "auto"])
-    run.add_argument("--scenario", choices=["clean", "recovery", "unattainable"], default="recovery")
-    run.add_argument("--noise", type=float, default=0.0, help="SnAr concentration noise, in percent")
-    run.add_argument("--max-e-factor", type=float, default=20.0, help="SnAr waste limit in kg/kg")
+    run.add_argument("--scenario", choices=["clean", "recovery", "unattainable"])
+    run.add_argument("--noise", type=float, help="SnAr concentration noise, in percent")
+    run.add_argument("--max-e-factor", type=float, help="SnAr waste limit in kg/kg")
     run.add_argument("--fixed-budget", action="store_true", help="Do not stop after two target-reaching readings")
     run.add_argument("--allow-paid", action="store_true", help="Explicitly allow paid model requests on this invocation")
-    run.add_argument("--model-budget-usd", type=float, default=0.0, help="Explicit per-run estimated model cost ceiling")
-    run.add_argument("--max-model-calls", type=int, default=3)
-    run.add_argument("--max-output-tokens", type=int, default=2048, help="Includes reasoning tokens")
-    run.add_argument("--max-prompt-bytes", type=int, default=24000)
-    run.add_argument("--transient-retries", type=int, default=0, help="Explicit auto-planner HTTP429/503 retries per experiment (0-2); full reservations retained")
+    run.add_argument("--model-budget-usd", type=float, help="Explicit per-run estimated model cost ceiling")
+    run.add_argument("--max-model-calls", type=int)
+    run.add_argument("--max-output-tokens", type=int, help="Includes reasoning tokens")
+    run.add_argument("--max-prompt-bytes", type=int)
+    run.add_argument("--transient-retries", type=int, help="Explicit auto-planner HTTP429/503 retries per experiment (0-2); full reservations retained")
+    run.add_argument("--plateau-patience", type=int,
+                     help="Stop after this many attempts without a new best feasible reading (default: off)")
+    campaigns = commands.add_parser("campaigns", help="List named campaign presets, their budgets and the safety ceiling")
+    curve = commands.add_parser("learning-curve", help="Render a best-so-far learning curve (SVG) from campaign logs; no model calls")
+    curve.add_argument("--series", action="append", required=True,
+                       help="LABEL=PATH for a run directory, state.json or dashboard snapshot; repeat per series")
+    curve.add_argument("--output", required=True, help="New .svg file to write")
+    curve.add_argument("--data-output", help="Also write the curve points and provenance as JSON")
+    curve.add_argument("--title", default="LabLoop learning curve (simulated SnAr)")
+    curve.add_argument("--caption", default="")
     resume = commands.add_parser("resume", help="Continue from the last committed experiment")
     resume.add_argument("--run-dir", required=True)
     resume.add_argument("--steps", type=int, default=20)
@@ -223,24 +241,81 @@ def main(argv=None):
             result = evaluate(args.output, args.seeds, args.budget, args.benchmark, args.seed_start, args.noise)
             print(json.dumps(result["summary"], indent=2))
             print("Integration comparison saved. Independent held-out evaluation and LLM benefit remain unestablished.")
+        elif args.command == "campaigns":
+            from .campaigns import SAFETY_CEILING_USD, describe_preset
+            print("Safety ceiling (never crossed by any campaign): $" + str(SAFETY_CEILING_USD))
+            for name in preset_names():
+                info = describe_preset(name)
+                config = info["config"]
+                print(name + ": " + info["description"])
+                print("  steps per invocation: " + str(info["steps"])
+                      + "; experiment budget: " + str(config["experiment_budget"])
+                      + "; model budget: $" + str(config["model_budget_usd"])
+                      + "; max model calls: " + str(config["max_model_calls"])
+                      + "; plateau patience: " + str(config.get("plateau_patience")))
+        elif args.command == "learning-curve":
+            from .learning_curve import load_series, render_svg, series_payload
+            series, payloads, item = [], [], None
+            for spec in args.series:
+                label, separator, path = spec.partition("=")
+                if not separator or not label or not path:
+                    raise ValueError("--series must be LABEL=PATH.")
+                points, item = load_series(path)
+                series.append((label, points))
+                payloads.append(series_payload(label, points, path))
+            svg = render_svg(series, args.title, "Experiments run (attempts)",
+                             "Best feasible " + item["name"] + " (" + item["unit"] + ")", args.caption)
+            Path(args.output).write_text(svg, encoding="utf-8")
+            print("Learning curve written to " + args.output)
+            if args.data_output:
+                Path(args.data_output).write_text(json.dumps({"objective": item, "series": payloads}, indent=2) + "\n",
+                                                  encoding="utf-8")
+                print("Curve data written to " + args.data_output)
         elif args.command == "run":
-            if args.steps < 1:
+            if args.steps is not None and args.steps < 1:
                 raise ValueError("Steps must be positive.")
-            planner = args.planner or ("compass-search" if args.benchmark == "snar" else "local-adaptive")
-            target = args.target if args.target is not None else (13000.0 if args.scenario == "unattainable" else
-                                                                 6000.0 if args.benchmark == "snar" else 0.82)
-            config = RunConfig(seed=args.seed, experiment_budget=args.budget, target=target, max_waste=args.max_waste,
-                               planner=planner, scenario=args.scenario, stop_on_target=not args.fixed_budget,
-                               benchmark=args.benchmark, noise_level_percent=args.noise, max_e_factor=args.max_e_factor,
-                               model_budget_usd=args.model_budget_usd, max_model_calls=args.max_model_calls,
-                               max_output_tokens=args.max_output_tokens, max_prompt_bytes=args.max_prompt_bytes,
-                               transient_retry_limit=args.transient_retries)
+            steps = args.steps if args.steps is not None else 8
+            if args.preset:
+                from .campaigns import build_config
+                overrides = {key: value for key, value in {
+                    "seed": args.seed, "experiment_budget": args.budget, "target": args.target,
+                    "max_waste": args.max_waste, "planner": args.planner, "scenario": args.scenario,
+                    "noise_level_percent": args.noise, "max_e_factor": args.max_e_factor,
+                    "model_budget_usd": args.model_budget_usd, "max_model_calls": args.max_model_calls,
+                    "max_output_tokens": args.max_output_tokens, "max_prompt_bytes": args.max_prompt_bytes,
+                    "transient_retry_limit": args.transient_retries,
+                    "plateau_patience": args.plateau_patience}.items() if value is not None}
+                if args.fixed_budget:
+                    overrides["stop_on_target"] = False
+                config, preset_steps = build_config(args.preset, **overrides)
+                if args.steps is None:
+                    steps = preset_steps
+                planner = config.planner
+            else:
+                scenario = args.scenario or "recovery"
+                planner = args.planner or ("compass-search" if args.benchmark == "snar" else "local-adaptive")
+                target = args.target if args.target is not None else (13000.0 if scenario == "unattainable" else
+                                                                     6000.0 if args.benchmark == "snar" else 0.82)
+                config = RunConfig(seed=args.seed if args.seed is not None else 7,
+                                   experiment_budget=args.budget if args.budget is not None else 20,
+                                   target=target,
+                                   max_waste=args.max_waste if args.max_waste is not None else 0.42,
+                                   planner=planner, scenario=scenario, stop_on_target=not args.fixed_budget,
+                                   benchmark=args.benchmark,
+                                   noise_level_percent=args.noise if args.noise is not None else 0.0,
+                                   max_e_factor=args.max_e_factor if args.max_e_factor is not None else 20.0,
+                                   model_budget_usd=args.model_budget_usd if args.model_budget_usd is not None else 0.0,
+                                   max_model_calls=args.max_model_calls if args.max_model_calls is not None else 3,
+                                   max_output_tokens=args.max_output_tokens if args.max_output_tokens is not None else 2048,
+                                   max_prompt_bytes=args.max_prompt_bytes if args.max_prompt_bytes is not None else 24000,
+                                   transient_retry_limit=args.transient_retries if args.transient_retries is not None else 0,
+                                   plateau_patience=args.plateau_patience)
             state = new_state(config)
             if planner in ("baseten", "fireworks", "meta", "auto") and not args.allow_paid:
                 raise ValueError(planner.title() + " requires --allow-paid; the default remains offline.")
             with RunStore(args.run_dir) as store:
                 store.initialize(state)
-                advance(store, args.steps, allow_paid=args.allow_paid)
+                advance(store, steps, allow_paid=args.allow_paid)
                 show_state(export_run(store), store.events())
         else:
             with existing_store(args.run_dir) as store:

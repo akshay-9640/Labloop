@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="560" viewBox="0 0 920 560" role="img" font-family="Helvetica, Arial, sans-serif">
+<rect width="920" height="560" fill="#ffffff"/>
+<text x="92" y="30" font-size="17" font-weight="bold" fill="#111827">LabLoop learning curve: simulated SnAr, recovery scenario, seed 56000</text>
+<line x1="92" y1="444.0" x2="724" y2="444.0" stroke="#e5e7eb"/>
+<text x="84" y="448.0" font-size="11" fill="#374151" text-anchor="end">0</text>
+<line x1="92" y1="366.8" x2="724" y2="366.8" stroke="#e5e7eb"/>
+<text x="84" y="370.8" font-size="11" fill="#374151" text-anchor="end">2,469</text>
+<line x1="92" y1="289.6" x2="724" y2="289.6" stroke="#e5e7eb"/>
+<text x="84" y="293.6" font-size="11" fill="#374151" text-anchor="end">4,937</text>
+<line x1="92" y1="212.4" x2="724" y2="212.4" stroke="#e5e7eb"/>
+<text x="84" y="216.4" font-size="11" fill="#374151" text-anchor="end">7,406</text>
+<line x1="92" y1="135.2" x2="724" y2="135.2" stroke="#e5e7eb"/>
+<text x="84" y="139.2" font-size="11" fill="#374151" text-anchor="end">9,875</text>
+<line x1="92" y1="58.0" x2="724" y2="58.0" stroke="#e5e7eb"/>
+<text x="84" y="62.0" font-size="11" fill="#374151" text-anchor="end">12,344</text>
+<text x="92.0" y="462" font-size="11" fill="#374151" text-anchor="middle">1</text>
+<text x="149.5" y="462" font-size="11" fill="#374151" text-anchor="middle">2</text>
+<text x="206.9" y="462" font-size="11" fill="#374151" text-anchor="middle">3</text>
+<text x="264.4" y="462" font-size="11" fill="#374151" text-anchor="middle">4</text>
+<text x="321.8" y="462" font-size="11" fill="#374151" text-anchor="middle">5</text>
+<text x="379.3" y="462" font-size="11" fill="#374151" text-anchor="middle">6</text>
+<text x="436.7" y="462" font-size="11" fill="#374151" text-anchor="middle">7</text>
+<text x="494.2" y="462" font-size="11" fill="#374151" text-anchor="middle">8</text>
+<text x="551.6" y="462" font-size="11" fill="#374151" text-anchor="middle">9</text>
+<text x="609.1" y="462" font-size="11" fill="#374151" text-anchor="middle">10</text>
+<text x="666.5" y="462" font-size="11" fill="#374151" text-anchor="middle">11</text>
+<text x="724.0" y="462" font-size="11" fill="#374151" text-anchor="middle">12</text>
+<rect x="92" y="58" width="632" height="386" fill="none" stroke="#9ca3af"/>
+<text x="408" y="484" font-size="12" fill="#111827" text-anchor="middle">Experiments run (attempts)</text>
+<text x="20" y="251" font-size="12" fill="#111827" text-anchor="middle" transform="rotate(-90 20 251)">Best feasible sty (kg m^-3 h^-1)</text>
+<polyline points="379.3,101.0 436.7,101.0 494.2,94.6 551.6,86.6 609.1,86.6 666.5,86.6 724.0,86.6" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+<circle cx="379.3" cy="101.0" r="3" fill="#2563eb"/>
+<circle cx="436.7" cy="101.0" r="3" fill="#2563eb"/>
+<circle cx="494.2" cy="94.6" r="3" fill="#2563eb"/>
+<circle cx="551.6" cy="86.6" r="3" fill="#2563eb"/>
+<circle cx="609.1" cy="86.6" r="3" fill="#2563eb"/>
+<circle cx="666.5" cy="86.6" r="3" fill="#2563eb"/>
+<circle cx="724.0" cy="86.6" r="3" fill="#2563eb"/>
+<line x1="740" y1="60" x2="764" y2="60" stroke="#2563eb" stroke-width="3"/>
+<text x="770" y="64" font-size="12" fill="#111827">Muse (LabLoop agent)</text>
+<text x="770" y="80" font-size="12" font-weight="bold" fill="#2563eb">11,429.2</text>
+<polyline points="92.0,368.2 149.5,368.2 206.9,368.2 264.4,333.0 321.8,240.5 379.3,238.6 436.7,238.6 494.2,238.6 551.6,183.5 609.1,183.5 666.5,183.5 724.0,178.4" fill="none" stroke="#d97706" stroke-width="2.5"/>
+<circle cx="92.0" cy="368.2" r="3" fill="#d97706"/>
+<circle cx="149.5" cy="368.2" r="3" fill="#d97706"/>
+<circle cx="206.9" cy="368.2" r="3" fill="#d97706"/>
+<circle cx="264.4" cy="333.0" r="3" fill="#d97706"/>
+<circle cx="321.8" cy="240.5" r="3" fill="#d97706"/>
+<circle cx="379.3" cy="238.6" r="3" fill="#d97706"/>
+<circle cx="436.7" cy="238.6" r="3" fill="#d97706"/>
+<circle cx="494.2" cy="238.6" r="3" fill="#d97706"/>
+<circle cx="551.6" cy="183.5" r="3" fill="#d97706"/>
+<circle cx="609.1" cy="183.5" r="3" fill="#d97706"/>
+<circle cx="666.5" cy="183.5" r="3" fill="#d97706"/>
+<circle cx="724.0" cy="178.4" r="3" fill="#d97706"/>
+<line x1="740" y1="100" x2="764" y2="100" stroke="#d97706" stroke-width="3"/>
+<text x="770" y="104" font-size="12" fill="#111827">Compass search</text>
+<text x="770" y="120" font-size="12" font-weight="bold" fill="#d97706">8,494.2</text>
+<polyline points="92.0,296.5 149.5,241.4 206.9,241.4 264.4,241.4 321.8,241.4 379.3,241.4 436.7,241.4 494.2,241.4 551.6,241.4 609.1,241.4 666.5,241.4 724.0,241.4" fill="none" stroke="#6b7280" stroke-width="2.5"/>
+<circle cx="92.0" cy="296.5" r="3" fill="#6b7280"/>
+<circle cx="149.5" cy="241.4" r="3" fill="#6b7280"/>
+<circle cx="206.9" cy="241.4" r="3" fill="#6b7280"/>
+<circle cx="264.4" cy="241.4" r="3" fill="#6b7280"/>
+<circle cx="321.8" cy="241.4" r="3" fill="#6b7280"/>
+<circle cx="379.3" cy="241.4" r="3" fill="#6b7280"/>
+<circle cx="436.7" cy="241.4" r="3" fill="#6b7280"/>
+<circle cx="494.2" cy="241.4" r="3" fill="#6b7280"/>
+<circle cx="551.6" cy="241.4" r="3" fill="#6b7280"/>
+<circle cx="609.1" cy="241.4" r="3" fill="#6b7280"/>
+<circle cx="666.5" cy="241.4" r="3" fill="#6b7280"/>
+<circle cx="724.0" cy="241.4" r="3" fill="#6b7280"/>
+<line x1="740" y1="140" x2="764" y2="140" stroke="#6b7280" stroke-width="3"/>
+<text x="770" y="144" font-size="12" fill="#111827">Random search</text>
+<text x="770" y="160" font-size="12" font-weight="bold" fill="#6b7280">6,477.2</text>
+<text x="92" y="504" font-size="11" fill="#4b5563">Best feasible STY vs experiments run, simulated SnAr recovery scenario, seed 56000, 2% noise, 12-attempt budget for</text>
+<text x="92" y="517" font-size="11" fill="#4b5563">every series. Muse: recorded final-study campaign (12 model requests, estimated $0.07914400), best 11,429.2. Compass</text>
+<text x="92" y="530" font-size="11" fill="#4b5563">and random: this repository's local planners run on the same simulator settings, no model calls. All values are</text>
+<text x="92" y="543" font-size="11" fill="#4b5563">simulated, not physical measurements.</text>
+</svg>
