@@ -1,0 +1,166 @@
+{
+  "objective": {
+    "name": "sty",
+    "unit": "kg m^-3 h^-1",
+    "direction": "maximize",
+    "sentinel": 1e-06
+  },
+  "kind": "simulated",
+  "scenario": "recovery",
+  "seed": 56000,
+  "noise_level_percent": 2.0,
+  "experiment_budget": 12,
+  "series": [
+    {
+      "label": "Muse (LabLoop agent)",
+      "source": "docs/dashboard-fixtures/muse-final-recovery.json",
+      "points": [
+        {
+          "attempt": 6,
+          "best": 10969.008344258631
+        },
+        {
+          "attempt": 7,
+          "best": 10969.008344258631
+        },
+        {
+          "attempt": 8,
+          "best": 11174.188407707084
+        },
+        {
+          "attempt": 9,
+          "best": 11429.214710172599
+        },
+        {
+          "attempt": 10,
+          "best": 11429.214710172599
+        },
+        {
+          "attempt": 11,
+          "best": 11429.214710172599
+        },
+        {
+          "attempt": 12,
+          "best": 11429.214710172599
+        }
+      ],
+      "final_best": 11429.214710172599,
+      "experiments": 12,
+      "provenance": "Recorded final-study campaign snapshot, docs/dashboard-fixtures/muse-final-recovery.json; seed 56000, recovery scenario, 2% noise, 12 attempts, 12 model requests, estimated model cost $0.07914400 (public-rate estimate, not an invoice)."
+    },
+    {
+      "label": "Compass search",
+      "source": "runs/learning-curve/compass-search-56000/state.json",
+      "points": [
+        {
+          "attempt": 1,
+          "best": 2423.571462792675
+        },
+        {
+          "attempt": 2,
+          "best": 2423.571462792675
+        },
+        {
+          "attempt": 3,
+          "best": 2423.571462792675
+        },
+        {
+          "attempt": 4,
+          "best": 3550.139176073318
+        },
+        {
+          "attempt": 5,
+          "best": 6507.871153155184
+        },
+        {
+          "attempt": 6,
+          "best": 6566.843613875486
+        },
+        {
+          "attempt": 7,
+          "best": 6566.843613875486
+        },
+        {
+          "attempt": 8,
+          "best": 6566.843613875486
+        },
+        {
+          "attempt": 9,
+          "best": 8329.134816542808
+        },
+        {
+          "attempt": 10,
+          "best": 8329.134816542808
+        },
+        {
+          "attempt": 11,
+          "best": 8329.134816542808
+        },
+        {
+          "attempt": 12,
+          "best": 8494.210855916894
+        }
+      ],
+      "final_best": 8494.210855916894,
+      "experiments": 12,
+      "provenance": "Local planner run by scripts/build_learning_curve.py on the repository's SnAr simulator: planner compass-search, seed 56000, recovery scenario, 2% noise, 12-attempt budget, no model calls. Run journal under runs/learning-curve/ (not committed)."
+    },
+    {
+      "label": "Random search",
+      "source": "runs/learning-curve/random-56000/state.json",
+      "points": [
+        {
+          "attempt": 1,
+          "best": 4717.035944466752
+        },
+        {
+          "attempt": 2,
+          "best": 6477.207193927977
+        },
+        {
+          "attempt": 3,
+          "best": 6477.207193927977
+        },
+        {
+          "attempt": 4,
+          "best": 6477.207193927977
+        },
+        {
+          "attempt": 5,
+          "best": 6477.207193927977
+        },
+        {
+          "attempt": 6,
+          "best": 6477.207193927977
+        },
+        {
+          "attempt": 7,
+          "best": 6477.207193927977
+        },
+        {
+          "attempt": 8,
+          "best": 6477.207193927977
+        },
+        {
+          "attempt": 9,
+          "best": 6477.207193927977
+        },
+        {
+          "attempt": 10,
+          "best": 6477.207193927977
+        },
+        {
+          "attempt": 11,
+          "best": 6477.207193927977
+        },
+        {
+          "attempt": 12,
+          "best": 6477.207193927977
+        }
+      ],
+      "final_best": 6477.207193927977,
+      "experiments": 12,
+      "provenance": "Local planner run by scripts/build_learning_curve.py on the repository's SnAr simulator: planner random, seed 56000, recovery scenario, 2% noise, 12-attempt budget, no model calls. Run journal under runs/learning-curve/ (not committed)."
+    }
+  ]
+}

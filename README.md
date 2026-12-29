@@ -1,41 +1,64 @@
 # LabLoop
 
-An AI experiment agent that proposes a step, runs independent measurements,
-records what happened and uses the evidence to plan again. Built for the Meta
-Global AI Developer Hackathon by Akshay Kumar Boddu with Claude and Codex help.
+**LabLoop is a self-improving simulated chemistry laboratory.** An AI
+experiment agent proposes reaction conditions, an independent simulator
+measures them, the evidence is recorded in a persistent notebook, and the
+agent plans again. In the recorded final comparison on the Summit SnAr
+benchmark, the Muse planner's locked candidates validated at a higher mean
+space-time yield than compass search and random search given the same
+budget, and its best recorded campaign reached a feasible STY of
+11,429.2 kg m^-3 h^-1. The loop was calibrated first on problems with known
+answers (Phase 1), then pointed at search problems whose optimum was not
+handed to it (Phase 2). All chemistry results are simulated; no physical
+experiment is claimed.
 
-## What the demo shows
+Built for the Meta Global AI Developer Hackathon by Akshay Kumar Boddu with
+Claude and Codex help.
 
-**Ten selected known public software bugs have locally verified Muse patches:**
-one earlier pypdf spacing repair, plus nine additional dateutil/pypdf cases.
-Muse Spark 1.3 through Meta's direct API generated the counted repair proposals;
-the test executors, not the model, produced the measurements.
+![Learning curve: best feasible STY vs experiments run for the Muse agent, compass search and random search on the simulated SnAr recovery scenario, seed 56000](docs/assets/learning-curve.svg)
 
-| Investigation | Outcome | Requests | Estimated model cost |
-|---|---|---:|---:|
-| Earlier PDF spacing task | Verified after a filter integration correction | 3 | $0.05003650 |
-| Nine additional bugs | 7 verified in S10, N10 in S11, N09 in S12 | 16 | $0.24250050 |
-| **These ten selected tasks** | **Verified locally after disclosed iteration** | **19** | **$0.29253700** |
+*Best feasible STY vs experiments run, simulated SnAr recovery scenario,
+seed 56000, 2% noise, the same 12-attempt budget for every series. The Muse
+agent reached 11,429.2 in 12 attempts (12 model requests, estimated
+$0.07914400); compass search reached 8,494.2 and random search 6,477.2 with
+no model calls. The Muse series is the recorded final-study campaign; the
+baseline series are this repository's own local planners run on the same
+simulator settings. Curve data and provenance:
+[learning-curve-data.json](docs/assets/learning-curve-data.json), rebuildable
+with `python3 -B scripts/build_learning_curve.py`.*
 
-All earlier failed attempts remain in the published evidence. These are known
-issues with prior proposed fixes. This is a small application evaluation, not
-new bug discovery, a blind/first-pass benchmark or upstream-accepted fixes.
-The older dateutil offset pilot is documented separately and is outside this
-demo's ten-case total. Costs are local token-rate estimates, not invoices.
+## How it works
 
-The same engine also supports simulated chemical-process experiments. Final
-chemistry campaigns used Muse Spark Open via Fireworks; software repairs use
-direct Muse Spark 1.3. The chemistry dashboard is an evidence viewer; physical
-lab results and general optimizer superiority are not established.
+1. **Propose.** A planner suggests the next experiment's conditions. The
+   planner may be the Muse model (via Meta's direct API or Fireworks) or a
+   local algorithm (compass search, random search).
+2. **Measure.** An independent executor measures it: the SnAr simulator for
+   chemistry, the test suites for software repairs. The proposer never
+   grades its own work.
+3. **Record.** Every attempt, measurement, failure and rejection is written
+   to a persistent notebook (SQLite run journal plus readable exports).
+   Failed attempts are kept, not deleted.
+4. **Plan again.** The next proposal is made from the recorded evidence,
+   including the failures.
 
-## Demo
+Budgets are explicit campaign settings, not hidden harness limits: a named
+preset fixes the experiment budget, the model-request cap and the campaign
+model budget, and every campaign reports experiments run, model requests,
+estimated cost, verified improvements and cost per verified improvement. A
+single safety ceiling ($100, the hackathon credit) bounds every preset; see
+`python3 -B -m labloop campaigns` and `labloop/campaigns.py`.
 
-The **subtitled 2:45.7 video** uses the builder's real voice and recorded evidence.
-The builder has reviewed and approved it. The video is uploaded separately;
-its public URL will be added after upload. Raw recordings, transcripts and
-video-editing assets are deliberately excluded from this source repository.
+## Phase 2: discovery campaigns
 
-## Run offline — no key or dependency installation
+Phase 2 points the calibrated loop at targets it has not been given the
+answer to. The flagship campaign is designed in
+[docs/DISCOVERY_CAMPAIGN.md](docs/DISCOVERY_CAMPAIGN.md): 300 simulated SnAr
+experiments on a held-out target, a plateau stopping rule instead of a bare
+step count, compass and random baselines at the same budget, and one exact
+paid command still to run. Its curve will be generated by that run; nothing
+about it is pre-claimed here.
+
+## Run the lab — offline, no key or dependency installation
 
 Python 3.9+; run from this repository root:
 
@@ -46,7 +69,10 @@ python3 -B -m labloop dashboard --run-dir runs/local-demo --port 8000
 ```
 
 Open the printed localhost URL. Measurements in this example are simulated;
-budget exhaustion is a stopping condition rather than success.
+budget exhaustion is a stopping condition rather than success. The same run
+is available as a preset: `--preset demo-offline`. Named presets for the
+final-study settings and the flagship discovery campaign are listed by
+`python3 -B -m labloop campaigns`.
 
 ```sh
 python3 -B -m unittest discover -s tests -v
@@ -57,7 +83,42 @@ Tests use no paid API calls. Tests that require explicitly installed optional
 repair sources/tools skip in a clean checkout; see PUBLICATION.md for the
 verified source snapshot and what remains outside this repository.
 
-## Inspect and reproduce the software evidence
+## What the recorded campaigns found
+
+Final frozen comparison (Fireworks Muse Spark Open, low reasoning; twelve
+search experiments per policy/case/seed; locked candidates validated with
+five separate readings). Values are mean validation STY in kg m^-3 h^-1 over
+three campaigns per entry:
+
+| Case | Muse | Compass search | Random search |
+|---|---:|---:|---:|
+| Clean, 2% noise | 11203.32 | 9587.71 | 6217.15 |
+| Recovery, 2% noise | 11184.16 | 8958.91 | 6782.62 |
+
+The first completed final recovery campaign is the verified application
+case: 12 attempts, 11 measurements and 12 Muse requests (estimated
+$0.07914400); its best feasible search reading was STY 11429.2 and its
+separately locked candidate validated at mean STY 11304.48 with E-factor
+8.64, all five readings feasible and above the 6000 target. Full detail,
+including failures and cost accounting, is in
+[docs/FINAL_RESULTS.md](docs/FINAL_RESULTS.md).
+
+## Phase 1: calibration on known answers
+
+Before the loop was trusted on search problems, it was proved on answers
+that could be checked independently. **Ten selected known public software
+bugs have locally verified Muse patches:** one earlier pypdf spacing
+repair, plus nine additional dateutil/pypdf cases. Muse Spark 1.3 through
+Meta's direct API generated the counted repair proposals; the test
+executors, not the model, produced the measurements.
+
+| Investigation | Outcome | Requests | Estimated model cost |
+|---|---|---:|---:|
+| Earlier PDF spacing task | Verified after a filter integration correction | 3 | $0.05003650 |
+| Nine additional bugs | 7 verified in S10, N10 in S11, N09 in S12 | 16 | $0.24250050 |
+| **These ten selected tasks** | **Verified locally after disclosed iteration** | **19** | **$0.29253700** |
+
+All earlier failed attempts remain in the published evidence.
 
 - [Nine-case results and disclosures](docs/NINE_REPAIRS_RESULTS.md)
 - [Pinned sources, optional tools and offline replay commands](docs/NINE_REPAIRS_RUNBOOK.md)
@@ -78,21 +139,59 @@ execution uses the tested macOS sandbox and Python 3.11; the base application
 remains standard-library Python 3.9. Third-party source trees, test packages
 and issue PDF samples are not redistributed in this repository.
 
+## Demo
+
+The **subtitled 2:45.7 video** uses the builder's real voice and recorded evidence.
+The builder has reviewed and approved it. The video is uploaded separately;
+its public URL will be added after upload. Raw recordings, transcripts and
+video-editing assets are deliberately excluded from this source repository.
+
+The dashboard remains the provenance surface for recorded campaigns: every
+charted result is one click from the full record of how it was produced.
+
 ## Optional paid model use
 
 Provider adapters are retained as working application features. Paid execution
-requires explicit opt-in and enforced request/token/spend limits. Existing
-results need no new paid calls. Keys belong in environment variables or private,
-ignored `.local/keys/`, never in Git or a shared transcript.
+requires explicit opt-in (`--allow-paid`) and enforced request/token/spend
+limits; campaign presets add a campaign budget under one safety ceiling.
+Existing results need no new paid calls. Keys belong in environment variables
+or private, ignored `.local/keys/`, never in Git or a shared transcript.
 
 | Provider | Environment variable | Recorded role |
 |---|---|---|
 | Direct Meta | `MODEL_API_KEY` | Muse Spark 1.3 software-repair proposals |
 | Fireworks | `FIREWORKS_API_KEY` | Muse Spark Open chemistry planner |
-| Baseten | `BASETEN_API_KEY` | Optional adapter; hackathon checks returned401, route disabled |
+| Baseten | `BASETEN_API_KEY` | Optional adapter; hackathon checks returned 401, route disabled |
 
 Environment variables override saved keys. Modal is not connected as an
 execution adapter. See [provider setup](docs/PROVIDERS.md).
+
+## Limitations
+
+Every caveat from the original write-up, kept and moved here rather than
+deleted:
+
+- The ten software tasks are known issues with prior proposed fixes. The
+  calibration demo is a small application evaluation, not new bug discovery,
+  a blind/first-pass benchmark or upstream-accepted fixes.
+- The older dateutil offset pilot is documented separately and is outside
+  the ten-case total.
+- Costs are local token-rate estimates, not invoices. Provider billing
+  remains authoritative; uncertain requests retain their full reservation.
+- All chemistry results are mechanistic simulator results, not physical
+  experiments. Physical lab results and general optimizer superiority are
+  not established: the final comparison is a small descriptive study (three
+  campaigns per entry) and does not establish statistical significance. The
+  compass comparator is specifically the single-reading baseline, which can
+  chase noise.
+- Solver agreement with upstream Summit is checked at 38 reference points,
+  not throughout the domain; upstream mid-run concentration clamping differs
+  and its isolated effect is unmeasured.
+- The chemistry dashboard is an evidence viewer for recorded campaigns;
+  the flagship discovery campaign in docs/DISCOVERY_CAMPAIGN.md is designed
+  and configured but has not been run yet.
+- No physical lab, customer-savings, global-optimum, drug or cure claim is
+  made anywhere in this project.
 
 ## Contributions and attribution
 
@@ -104,5 +203,4 @@ as Muse repairs. Muse supplied the runtime proposals described in the evidence.
 SnAr equations come from attributed MIT-licensed Summit; dateutil and pypdf
 excerpts retain their upstream notices. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
-MIT license for original LabLoop code. No physical lab/customer-savings/global-
-optimum claim, upstream PR or acceptance is implied by local verification.
+MIT license for original LabLoop code.
